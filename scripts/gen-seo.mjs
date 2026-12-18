@@ -121,8 +121,8 @@ html = html.replace(
   /(<meta\s+(?:property|name)="(?:og|twitter):description"\s+content=")[^"]*(")/g,
   `$1${esc(DESC)}$2`,
 );
-html = html.replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${abs("/og-image.png")}$2`);
-html = html.replace(/(<meta name="twitter:image" content=")[^"]*(")/, `$1${abs("/og-image.png")}$2`);
+html = html.replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${abs("/og-image.jpg")}$2`);
+html = html.replace(/(<meta name="twitter:image" content=")[^"]*(")/, `$1${abs("/og-image.jpg")}$2`);
 html = html.replace(/\n?    <link rel="canonical" href="[^"]*" \/>/, "");
 if (SITE_URL) {
   html = html.replace(/(<meta name="theme-color"[^>]*\/>)/, `$1\n    <link rel="canonical" href="${SITE_URL}" />`);
