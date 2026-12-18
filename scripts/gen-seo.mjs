@@ -17,7 +17,7 @@ const SITE = "Abiting's DigiDex";
 // When set: absolute og:image, canonical, sitemap.xml and robots.txt are generated. Unset: relative URLs, no sitemap.
 const SITE_URL = (process.env.SITE_URL || "").trim() ? process.env.SITE_URL.trim().replace(/\/?$/, "/") : "";
 const abs = p => (SITE_URL ? SITE_URL + String(p).replace(/^\//, "") : p);
-const DESC = `歡迎來到 Abiting's DigiDex，這是一個繁體中文的《數碼寶貝物語：時空異客》資料庫，共收錄 ${data.length} 隻數碼獸。每隻數碼獸同時列出中文名與官方英文名，方便自行查證對照。進化關係以分層路線圖呈現，條件、能力值一目瞭然。`;
+const DESC = `歡迎來到 Abiting's DigiDex，這是繁體中文《數碼寶貝物語：時空異客》的圖鑑資料庫，收錄 ${data.length} 隻數碼獸。每隻數碼獸都並列中文名與官方英文名，方便與遊戲、攻略或官方資料互相查證。進化關係以分層路線圖呈現，進化條件與能力值一目瞭然。`;
 
 const graph = {
   "@context": "https://schema.org",
@@ -114,11 +114,11 @@ const put = (name, content) => {
 put("schema", schemaBlock);
 put("fallback", fallback);
 html = html.replace(
-  /(<meta name="description" content=")[^"]*(")/,
+  /(<meta\s+name="description"\s+content=")[^"]*(")/,
   `$1${esc(DESC)}$2`,
 );
 html = html.replace(
-  /(<meta property="og:description" content=")[^"]*(")/,
+  /(<meta\s+(?:property|name)="(?:og|twitter):description"\s+content=")[^"]*(")/g,
   `$1${esc(DESC)}$2`,
 );
 html = html.replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${abs("/og-image.png")}$2`);

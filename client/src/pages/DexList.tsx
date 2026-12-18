@@ -120,8 +120,8 @@ export default function DexList() {
           </span>
         </h1>
         <p className="mt-4 max-w-2xl text-sm md:text-base text-muted-foreground leading-relaxed">
-          歡迎來到 Abiting's DigiDex，這是一個繁體中文的《數碼寶貝物語：時空異客》資料庫，共收錄 475 隻數碼獸。每隻數碼獸同時列出中文名與<strong className="text-cyan-200 font-medium">官方英文名</strong>，方便自行查證對照；
-          進化關係以分層路線圖呈現，條件、能力值一目瞭然。
+          歡迎來到 Abiting's DigiDex，這是繁體中文《數碼寶貝物語：時空異客》的圖鑑資料庫，收錄 475 隻數碼獸。每隻數碼獸都並列中文名與<strong className="text-cyan-200 font-medium">官方英文名</strong>，方便與遊戲、攻略或官方資料互相查證；
+          進化關係以分層路線圖呈現，進化條件與能力值一目瞭然。
         </p>
       </section>
 
