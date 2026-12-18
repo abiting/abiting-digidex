@@ -38,7 +38,7 @@ for (const k of Object.keys(FROM)) {
 }
 
 export const STAGE_ORDER = [
-  "幼年期Ⅰ", "幼年期Ⅱ", "成長期", "裝甲體", "黃金裝甲體", "混合體（人型）", "混合體（獸型）",
+  "幼年期 I", "幼年期 II", "成長期", "裝甲體", "黃金裝甲體", "混合體（人型）", "混合體（獸型）",
   "成熟期", "完全體", "混合體（融合）", "究極體", "混合體（超越）", "超究極體",
 ];
 export const STAGE_LIST = Array.from(new Set(MONS.map(m => m.stageZh))).sort(
@@ -139,7 +139,7 @@ export function buildTree(slug: string, depth = 0, path: string[] = []): TreeNod
 }
 
 export const LINEAGES: Record<string, string> = {
-  "In-Training I": "幼年期Ⅰ", "In-Training II": "幼年期Ⅱ", Rookie: "成長期", Champion: "成熟期",
+  "In-Training I": "幼年期 I", "In-Training II": "幼年期 II", Rookie: "成長期", Champion: "成熟期",
   Ultimate: "完全體", Mega: "究極體", "Mega+": "超究極體",
 };
 
