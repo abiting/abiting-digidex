@@ -134,7 +134,7 @@ export function terminalForms(slug: string): Mon[] {
   return out.sort((a, b) => a.num - b.num);
 }
 
-export type TreeNode = { slug: string; reqs: Req[]; children: TreeNode[]; depth: number; viaCycle?: boolean };
+export type TreeNode = { slug: string; reqs: Req[]; children: TreeNode[]; depth: number; cycle?: boolean };
 
 /** Expandable descendant tree (guards against cycles). */
 export function buildTree(slug: string, depth = 0, path: string[] = []): TreeNode[] {
@@ -142,12 +142,16 @@ export function buildTree(slug: string, depth = 0, path: string[] = []): TreeNod
   if (!m) return [];
   return m.into
     .filter(e => BY_SLUG[e.slug])
-    .map(e => ({
-      slug: e.slug,
-      reqs: e.reqs,
-      depth: depth + 1,
-      children: path.includes(e.slug) || depth > 8 ? [] : buildTree(e.slug, depth + 1, [...path, slug]),
-    }));
+    .map(e => {
+      const cycle = path.includes(e.slug);
+      return {
+        slug: e.slug,
+        reqs: e.reqs,
+        depth: depth + 1,
+        cycle,
+        children: cycle || depth > 8 ? [] : buildTree(e.slug, depth + 1, [...path, slug]),
+      };
+    });
 }
 
 export const LINEAGES: Record<string, string> = {

@@ -1,6 +1,6 @@
 import { BY_SLUG, buildTree, type Mon, type TreeNode } from "@/lib/data";
 import { cn } from "@/lib/utils";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronDown, ChevronRight, RotateCcw } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
 import { MonThumb, ReqChips, StageChip } from "./Badges";
@@ -70,6 +70,20 @@ export default function LineageTree({ root }: { root: Mon }) {
 
   const render = (ns: TreeNode[], depth: number) =>
     ns.map(n => {
+      if (n.cycle) {
+        const cm = BY_SLUG[n.slug];
+        return (
+          <div key={n.slug + depth + "c"} className={cn("flex items-center gap-2 flex-wrap px-2 py-1", depth > 0 && "ml-3 sm:ml-5 pl-3 sm:pl-4 tree-line")}>
+            <span className="mono text-[11px] text-muted-foreground inline-flex items-center gap-1">
+              <RotateCcw className="h-3 w-3 shrink-0 text-cyan-300" />
+              轉換回
+              <Link href={`/dex/${n.slug}`} className="text-cyan-200 hover:text-cyan-50 underline underline-offset-2 decoration-cyan-400/40">{cm?.zh ?? n.slug}</Link>
+              （已於上方列出）
+            </span>
+            <ReqChips reqs={n.reqs} max={2} />
+          </div>
+        );
+      }
       const isOpen = open.has(n.slug);
       return (
         <div key={n.slug + depth} className={cn(depth > 0 && "ml-3 sm:ml-5 pl-3 sm:pl-4 tree-line")}>
