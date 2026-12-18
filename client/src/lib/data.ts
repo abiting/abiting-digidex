@@ -22,7 +22,19 @@ export type Mon = {
   img: boolean;
 };
 
-export const MONS = raw as unknown as Mon[];
+/** Insert a space at every CJK <-> Latin boundary in names (e.g. "XV獸" -> "XV 獸"). */
+const spaceNames = (s: string) =>
+  s
+    .replace(/([\u4e00-\u9fff])([A-Za-z])/g, "$1 $2")
+    .replace(/([A-Za-z])([\u4e00-\u9fff])/g, "$1 $2")
+    .replace(/ {2,}/g, " ");
+
+export const MONS = (raw as unknown as Mon[]).map(m => ({
+  ...m,
+  zh: spaceNames(m.zh),
+  en: spaceNames(m.en),
+  into: m.into.map(e => ({ ...e, zh: spaceNames(e.zh), en: spaceNames(e.en), reqs: e.reqs.map(r => ({ ...r, zh: spaceNames(r.zh) })) })),
+}));
 export const BY_SLUG: Record<string, Mon> = Object.fromEntries(MONS.map(m => [m.slug, m]));
 export const FROM: Record<string, Edge[]> = Object.fromEntries(MONS.map(m => [m.slug, []]));
 for (const m of MONS) {
