@@ -47,7 +47,7 @@ export default function About() {
           <li>• 收錄 <span className="mono text-cyan-200">{MONS.length}</span> 隻數碼獸，其中 DLC 追加 <span className="mono text-cyan-200">{dlc}</span> 隻。</li>
           <li>• 每隻數碼獸都並列<strong className="text-cyan-200 font-medium">中文名</strong>與<strong className="text-cyan-200 font-medium">官方英文名</strong>，方便與遊戲、攻略或官方資料互相查證。</li>
           <li>• 進化條件都附「原文」，在條件標籤上停留即可看到英文原文（例如 Agent Rank 3+、DNA Digivolution）。</li>
-          <li>• 3 隻數碼獸（紅蓮騎士獸X、大古拉獸、小妖精獸）在兩個資料來源都找不到圖片，因此顯示 NO IMG。</li>
+          <li>• {MONS.length} 隻數碼獸全部都有圖片。</li>
         </ul>
       </section>
 
