@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"圖鑑"},{"path":"/dex/:slug","title":"數碼獸詳情"},{"path":"/compare","title":"比較"},{"path":"/favorites","title":"收藏"},{"path":"/about","title":"關於"}]}

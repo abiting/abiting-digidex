@@ -79,38 +79,48 @@
 }
 
 .dark {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.85 0.005 65);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.85 0.005 65);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.85 0.005 65);
-  --secondary: oklch(0.24 0.006 286.033);
-  --secondary-foreground: oklch(0.7 0.005 65);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground:  oklch(0.92 0.005 65);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.488 0.243 264.376);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.85 0.005 65);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground:  oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.488 0.243 264.376);
+  --primary: oklch(0.86 0.16 205);
+  --primary-foreground: oklch(0.14 0.02 240);
+  --sidebar-primary: oklch(0.86 0.16 205);
+  --sidebar-primary-foreground: oklch(0.14 0.02 240);
+  --background: #05090f;
+  --foreground: #cfe9ee;
+  --card: #0a1119;
+  --card-foreground: #cfe9ee;
+  --popover: #0a1119;
+  --popover-foreground: #cfe9ee;
+  --secondary: #0f1a24;
+  --secondary-foreground: #9fc4cc;
+  --muted: #0f1a24;
+  --muted-foreground: #6d8a93;
+  --accent: #12222d;
+  --accent-foreground: #e6fbff;
+  --destructive: oklch(0.65 0.24 20);
+  --destructive-foreground: #fff;
+  --border: #17323c;
+  --input: #17323c;
+  --ring: #35e6ff;
+  --chart-1: #35e6ff;
+  --chart-2: #b6ff3b;
+  --chart-3: #ff3fd8;
+  --chart-4: #ffb020;
+  --chart-5: #9d7bff;
+  --sidebar: #070d14;
+  --sidebar-foreground: #cfe9ee;
+  --sidebar-accent: #12222d;
+  --sidebar-accent-foreground: #e6fbff;
+  --sidebar-border: #17323c;
+  --sidebar-ring: #35e6ff;
+}
+
+:root {
+  --cy: #35e6ff;
+  --mg: #ff3fd8;
+  --lm: #b6ff3b;
+  --am: #ffb020;
+  --vi: #9d7bff;
+  --mono: "Share Tech Mono", "Chakra Petch", "Noto Sans TC", ui-monospace, monospace;
+  --display: "Chakra Petch", "Noto Sans TC", sans-serif;
 }
 
 @layer base {
@@ -175,3 +185,96 @@
     }
   }
 }
+
+/* ============ digital terminal skin ============ */
+html { color-scheme: dark; }
+body {
+  font-family: "Noto Sans TC", var(--display);
+  background: var(--background);
+  letter-spacing: 0.01em;
+  overflow-x: hidden;
+}
+.mono { font-family: var(--mono); }
+.display { font-family: var(--display); }
+
+/* grid + scanlines + vignette */
+.bg-deck { position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(53,230,255,.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(255,63,216,.08), transparent 60%),
+    linear-gradient(rgba(53,230,255,.05) 1px, transparent 1px) 0 0/32px 32px,
+    linear-gradient(90deg, rgba(53,230,255,.05) 1px, transparent 1px) 0 0/32px 32px,
+    #05090f; }
+.bg-scan { position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .55;
+  background: repeating-linear-gradient(to bottom, rgba(0,0,0,0) 0 2px, rgba(0,0,0,.22) 2px 3px);
+  mix-blend-mode: multiply; }
+.bg-flicker { position: fixed; inset: 0; z-index: 51; pointer-events: none;
+  background: linear-gradient(to bottom, transparent 0, rgba(53,230,255,.05) 50%, transparent 100%);
+  height: 30%; animation: sweep 9s linear infinite; opacity: .5 }
+@keyframes sweep { 0% { transform: translateY(-40vh) } 100% { transform: translateY(120vh) } }
+
+/* panels with corner brackets */
+.panel { position: relative; background: linear-gradient(180deg, rgba(12,22,32,.92), rgba(8,14,22,.92));
+  border: 1px solid var(--border); }
+.panel::before, .panel::after { content: ""; position: absolute; width: 12px; height: 12px; pointer-events: none;
+  border-color: var(--cy); opacity: .8 }
+.panel::before { top: -1px; left: -1px; border-top: 2px solid; border-left: 2px solid; }
+.panel::after { bottom: -1px; right: -1px; border-bottom: 2px solid; border-right: 2px solid; }
+.panel-hover { transition: border-color .2s, box-shadow .2s, transform .2s; }
+.panel-hover:hover { border-color: rgba(53,230,255,.55); box-shadow: 0 0 0 1px rgba(53,230,255,.25), 0 10px 30px -12px rgba(53,230,255,.35); transform: translateY(-2px); }
+
+/* section label */
+.slabel { font-family: var(--mono); font-size: .72rem; letter-spacing: .18em; color: var(--cy); text-transform: uppercase; display: flex; align-items: center; gap: .5rem }
+.slabel::before { content: "▸"; color: var(--mg) }
+.slabel::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(53,230,255,.45), transparent) }
+
+/* cut corners */
+.cut { clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px) }
+.cut-sm { clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px) }
+
+/* glitch text */
+.glitch { position: relative; display: inline-block; }
+.glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; pointer-events: none; }
+.glitch::before { color: var(--mg); transform: translate(-2px,0); mix-blend-mode: screen; animation: gl1 4s infinite steps(2); opacity: .55 }
+.glitch::after { color: var(--cy); transform: translate(2px,0); mix-blend-mode: screen; animation: gl2 3.2s infinite steps(2); opacity: .55 }
+@keyframes gl1 { 0%,92% { clip-path: inset(0 0 100% 0) } 93% { clip-path: inset(10% 0 55% 0) } 96% { clip-path: inset(60% 0 15% 0) } 100% { clip-path: inset(0 0 100% 0) } }
+@keyframes gl2 { 0%,90% { clip-path: inset(100% 0 0 0) } 91% { clip-path: inset(40% 0 30% 0) } 95% { clip-path: inset(70% 0 5% 0) } 100% { clip-path: inset(100% 0 0 0) } }
+
+/* chips */
+.chip { font-family: var(--mono); font-size: .72rem; line-height: 1; padding: .32rem .45rem; border: 1px solid; letter-spacing: .04em; white-space: nowrap; display: inline-flex; gap: .3rem; align-items: center }
+.a-Vaccine { color: var(--cy); border-color: rgba(53,230,255,.5); background: rgba(53,230,255,.08) }
+.a-Data { color: var(--lm); border-color: rgba(182,255,59,.45); background: rgba(182,255,59,.07) }
+.a-Virus { color: var(--mg); border-color: rgba(255,63,216,.45); background: rgba(255,63,216,.08) }
+.a-Free { color: var(--am); border-color: rgba(255,176,32,.45); background: rgba(255,176,32,.07) }
+.a-Variable { color: var(--vi); border-color: rgba(157,123,255,.5); background: rgba(157,123,255,.08) }
+.a-None { color: #7f97a0; border-color: rgba(127,151,160,.35); background: rgba(127,151,160,.06) }
+
+/* pixel-ish image frame */
+.dexframe { position: relative; background:
+  radial-gradient(circle at 50% 60%, rgba(53,230,255,.14), transparent 70%),
+  repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 6px, transparent 6px 12px), #070e16; }
+.dexframe img { filter: drop-shadow(0 8px 18px rgba(0,0,0,.6)); image-rendering: auto }
+
+/* evolution route */
+.route-col { position: relative }
+.route-line-v { position: absolute; left: 19px; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, rgba(53,230,255,.0), rgba(53,230,255,.45), rgba(53,230,255,.0)) }
+.hl { box-shadow: 0 0 0 1px var(--cy), 0 0 24px -4px rgba(53,230,255,.6) }
+
+/* stat bar */
+.sbar { height: 6px; background: #0f1d27; position: relative; overflow: hidden }
+.sbar > i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, rgba(53,230,255,.4), var(--cy)); }
+.sbar.b2 > i { background: linear-gradient(90deg, rgba(255,63,216,.35), var(--mg)); }
+
+/* tree */
+.tree-line { border-left: 1px dashed rgba(53,230,255,.28); }
+
+/* scrollbars */
+*::-webkit-scrollbar { width: 10px; height: 10px }
+*::-webkit-scrollbar-track { background: #070d14 }
+*::-webkit-scrollbar-thumb { background: #17323c; border: 2px solid #070d14 }
+*::-webkit-scrollbar-thumb:hover { background: #2a5560 }
+
+.no-scrollbar::-webkit-scrollbar { display: none }
+.no-scrollbar { scrollbar-width: none }
+
+@media (prefers-reduced-motion: reduce) { .glitch::before, .glitch::after, .bg-flicker { animation: none } }
