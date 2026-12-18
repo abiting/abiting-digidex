@@ -130,7 +130,8 @@ if (SITE_URL) {
 fs.writeFileSync(htmlPath, html);
 
 if (SITE_URL) {
-  const urls = ["", "compare", "about", ...data.map(m => `dex/${m.slug}`)];
+  // trailing-slash URLs (GitHub Pages folder indexes)
+  const urls = ["", "compare/", "about/", ...data.map(m => `dex/${m.slug}/`)];
   const today = new Date().toISOString().slice(0, 10);
   const sm = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
     .map(u => `  <url><loc>${SITE_URL}${u}</loc><lastmod>${today}</lastmod></url>`)

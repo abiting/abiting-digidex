@@ -18,6 +18,7 @@ The site is a Vite + React SPA with no backend and no database. All data ships i
 | `node scripts/gen-seo.mjs` with `SITE_URL` | Absolute `og:image` / `twitter:image`, `<link rel="canonical">`, absolute JSON-LD URLs, `sitemap.xml` (478 URLs) and `robots.txt`. |
 | `vite build` with `VITE_BASE=<path>` | Project sites are served under `/<repo>/`; assets, icons, manifest and image URLs are prefixed with that base. |
 | Removes `/api/platform/config.js` | Manus-hosting-only script; not used on Pages. |
+| `node scripts/prerender.mjs` | Static HTML per route: `dex/<slug>/index.html` ×475, `compare/`, `about/`, `favorites/` (noindex), plus home. Each has its own title, description, trailing-slash canonical, OG tags, BreadcrumbList JSON-LD and crawler-visible text (name, stage, attribute, type, traits, Lv.99 stats, evolution requirements). The SPA replaces `#root` on load, so behaviour is unchanged. |
 | `index.html` → `404.html` | Pages serves `404.html` for unknown paths, so deep links such as `/dex/agumon` still boot the SPA (with a real 404 status). |
 | `.nojekyll` | Stops Jekyll from filtering files/folders that start with `_`. |
 

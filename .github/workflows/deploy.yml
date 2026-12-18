@@ -31,7 +31,7 @@ jobs:
 
       - run: pnpm build:ghpages
         env:
-          SITE_URL: https://你的網域
+          SITE_URL: https://digidex.abiting.cc
 
       - uses: actions/upload-pages-artifact@v3
         with:
