@@ -23,7 +23,7 @@ export default function EndingsPanel({ root }: { root: Mon }) {
         <span className="min-w-0">
           <span className="slabel">ENDINGS · 終點形態與路線</span>
           <span className="block text-xs text-muted-foreground mt-1.5">
-            這隻最終可以進化成 <span className="mono text-cyan-200">{ends.length}</span> 種究極／超究極體{open ? "，以下每種列出一條主要路線" : ""}。
+            這隻最終可以進化成 <span className="mono text-cyan-200">{ends.length}</span> 種究極／超究極體{open ? "，以下每種列出一條主要路線" : ""}
           </span>
         </span>
         <span className="flex -space-x-2 ml-auto">
