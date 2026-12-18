@@ -89,7 +89,7 @@ export default function LineageTree({ root }: { root: Mon }) {
     <div>
       <div className="flex items-center justify-between gap-3 mb-3 flex-wrap">
         <p className="mono text-xs text-muted-foreground">
-          共 <span className="text-cyan-200">{total}</span> 個分支節點 · 每一列＝一次進化，右側小標籤＝進化條件
+          共 <span className="text-cyan-200">{total}</span> 個分支節點
         </p>
         <div className="flex gap-2">
           <button type="button" onClick={() => allOpen(true)} className="mono text-[11px] px-2 py-1 border border-border hover:border-cyan-400/50 text-cyan-200 cut-sm">展開全部</button>

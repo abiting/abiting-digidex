@@ -3,7 +3,6 @@ import LineageTree from "@/components/LineageTree";
 import EndingsPanel from "@/components/EndingsPanel";
 import RouteBoard from "@/components/RouteBoard";
 import { BY_SLUG, MONS, STAT_KEYS, STAT_ZH, STAGE_ORDER, ancestors, descendants, terminalForms, type Mon } from "@/lib/data";
-import { cn } from "@/lib/utils";
 import NotFound from "@/pages/NotFound";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect } from "react";
@@ -131,7 +130,6 @@ export default function DexDetail() {
       <section className="mb-10">
         <div className="mb-4">
           <div className="slabel">EVOLUTION ROUTE · 進化路線圖</div>
-          <p className="text-xs text-muted-foreground mt-1.5">左：可進化成這隻的前置數碼獸；右：由這隻可進化成的目標（依成長期分欄）。點卡片可切換。</p>
         </div>
         <RouteBoard mon={mon} />
       </section>
@@ -163,11 +161,6 @@ export default function DexDetail() {
           </div>
         </section>
       )}
-
-      <p className={cn("mono text-[11px] text-muted-foreground leading-relaxed border-t border-border pt-4")}>
-        // 名稱來源：中文名參考繁體中文社群資料（部分為 DLC 譯名，可能與遊戲內譯名略有差異）；英文名為官方本地化名稱。
-        進化條件與 Lv.99 能力值來自社群拆包資料。詳細說明見 <Link href="/about" className="text-cyan-300 underline underline-offset-2">資料來源頁</Link>。
-      </p>
     </div>
   );
 }

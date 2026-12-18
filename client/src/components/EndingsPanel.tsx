@@ -92,7 +92,6 @@ export default function EndingsPanel({ root }: { root: Mon }) {
                 再顯示 {Math.min(PAGE, ends.length - limit)} 種（共 {ends.length} 種）
               </button>
             )}
-            <span className="mono text-[10px] text-muted-foreground">將滑鼠停在每隻數碼獸上，可看那一步的進化條件</span>
           </div>
         </div>
       )}
