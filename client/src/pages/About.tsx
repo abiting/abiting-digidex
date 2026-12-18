@@ -63,7 +63,7 @@ export default function About() {
         <h2 className="slabel mb-4">COVERAGE</h2>
         <ul className="text-sm text-muted-foreground space-y-2 leading-relaxed">
           <li>• 收錄 <span className="mono text-cyan-200">{MONS.length}</span> 隻數碼獸，其中 DLC 追加 <span className="mono text-cyan-200">{dlc}</span> 隻。</li>
-          <li>• 每隻數碼獸都並列<strong className="text-cyan-200 font-medium">中文名</strong>與<strong className="text-cyan-200 font-medium">官方英文名</strong>，方便與遊戲、攻略或官方資料互相查證。</li>
+          <li>• 每隻數碼獸都提供<strong className="text-cyan-200 font-medium">中英雙語名稱</strong>，方便與遊戲、攻略、官方資料互相查證。</li>
           <li>• 進化條件都附「原文」，在條件標籤上停留即可看到英文原文（例如 Agent Rank 3+、DNA Digivolution）。</li>
           <li>• {MONS.length} 隻數碼獸全部都有圖片。</li>
         </ul>
