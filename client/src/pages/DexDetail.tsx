@@ -36,9 +36,7 @@ export default function DexDetail() {
 
   useEffect(() => {
     if (mon) document.title = `${mon.zh} ${mon.en}｜Abiting's DigiDex 時空異客圖鑑`;
-    return () => {
-      document.title = "找不到這隻數碼獸｜Abiting's DigiDex 時空異客圖鑑";
-    };
+    // 離開時不清除標題，由 Layout 依下一個頁面設定
   }, [mon]);
 
   if (!mon) return <NotFound />;
