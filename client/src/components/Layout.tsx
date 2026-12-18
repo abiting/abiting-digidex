@@ -8,7 +8,6 @@ const NAV = [
   { href: "/", label: "圖鑑", code: "DEX" },
   { href: "/favorites", label: "收藏", code: "FAV" },
   { href: "/compare", label: "比較", code: "CMP" },
-  { href: "/about", label: "關於", code: "INF" },
 ];
 
 const SITE = "Abiting's DigiDex";
@@ -26,7 +25,7 @@ function Mark() {
       alt=""
       width={117}
       height={128}
-      className="h-10 w-auto shrink-0 drop-shadow-[0_0_6px_rgba(53,230,255,.45)] transition-transform duration-200 group-hover:scale-105"
+      className="h-9 sm:h-10 w-auto shrink-0 drop-shadow-[0_0_6px_rgba(53,230,255,.45)] transition-transform duration-200 group-hover:scale-105"
     />
   );
 }
@@ -50,12 +49,11 @@ export default function Layout({ children }: { children: ReactNode }) {
           <Link href="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
             <Mark />
             <span className="leading-none min-w-0">
-              <span className="display block text-[14px] sm:text-[16px] font-bold tracking-[0.06em] text-cyan-50 group-hover:text-white whitespace-nowrap">
-                <span className="hidden sm:inline">Abiting's </span>
-                <span className="text-cyan-300">Digi</span><span className="text-fuchsia-300">Dex</span>
+              <span className="display block text-[13px] sm:text-[16px] font-bold tracking-[0.04em] sm:tracking-[0.06em] text-cyan-50 group-hover:text-white whitespace-nowrap">
+                Abiting's <span className="text-cyan-300">Digi</span><span className="text-fuchsia-300">Dex</span>
               </span>
-              <span className="mono block text-[11px] tracking-[0.14em] text-muted-foreground mt-1 whitespace-nowrap">
-                時空異客 <span className="text-fuchsia-400/80">//</span> 繁中<span className="hidden sm:inline">全圖鑑</span>
+              <span className="mono block text-[9px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.14em] text-muted-foreground mt-1 whitespace-nowrap">
+                時空異客 <span className="text-fuchsia-400/80">//</span> 繁中全圖鑑
               </span>
             </span>
           </Link>
