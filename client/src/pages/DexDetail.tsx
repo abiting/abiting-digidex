@@ -1,6 +1,6 @@
 import { AttrChip, CompareButton, FavButton, MonThumb, StageChip, TraitChip } from "@/components/Badges";
 import LineageTree from "@/components/LineageTree";
-import RoutesToEnds from "@/components/RoutesToEnds";
+import EndingsPanel from "@/components/EndingsPanel";
 import RouteBoard from "@/components/RouteBoard";
 import { BY_SLUG, MONS, STAT_KEYS, STAT_ZH, STAGE_ORDER, ancestors, descendants, terminalForms, type Mon } from "@/lib/data";
 import { cn } from "@/lib/utils";
@@ -136,30 +136,10 @@ export default function DexDetail() {
         <RouteBoard mon={mon} />
       </section>
 
-      {/* routes to terminal forms */}
+      {/* endings: terminal forms + routes (collapsed by default) */}
       {terminals.length > 0 && (
         <section className="mb-10">
-          <div className="slabel mb-3">ROUTES TO ENDINGS · 如何進化到終點形態</div>
-          <p className="text-xs text-muted-foreground mb-3">從這隻出發，一路進化到究極／超究極體的最快路線（每條終點最多列出 2 條路線）。</p>
-          <RoutesToEnds root={mon} />
-        </section>
-      )}
-
-      {/* terminal forms */}
-      {terminals.length > 0 && (
-        <section className="mb-10">
-          <div className="slabel mb-3">TERMINAL FORMS · 可到達的終點形態 · {terminals.length}</div>
-          <div className="flex flex-wrap gap-2">
-            {terminals.map(t => (
-              <Link key={t.slug} href={`/dex/${t.slug}`} className="panel panel-hover flex items-center gap-2 pr-3 py-1.5 pl-1.5">
-                <MonThumb m={t} size={36} />
-                <span className="min-w-0">
-                  <span className="display block text-xs text-cyan-50 truncate max-w-[160px]">{t.zh}</span>
-                  <span className="mono block text-[9px] text-muted-foreground truncate max-w-[160px]">{t.en}</span>
-                </span>
-              </Link>
-            ))}
-          </div>
+          <EndingsPanel root={mon} />
         </section>
       )}
 
