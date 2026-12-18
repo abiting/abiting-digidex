@@ -1,10 +1,11 @@
+import Fireworks from "@/components/Fireworks";
 import { MonCard } from "@/components/MonCard";
 import {
   ATTR_LIST, MONS, STAGE_LIST, TRAIT_LIST, matches, type Mon,
 } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Search, SlidersHorizontal, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useSearch } from "wouter";
 
 const PAGE_SIZE = 36;
@@ -104,14 +105,18 @@ export default function DexList() {
 
   const attrItems = [...ATTR_LIST, "無屬性"];
 
+  const heroRef = useRef<HTMLElement>(null);
+  const h1Ref = useRef<HTMLHeadingElement>(null);
+
   return (
     <div className="container py-8 md:py-10">
       {/* hero */}
-      <section className="mb-8 md:mb-10">
+      <section ref={heroRef} className="relative mb-8 md:mb-10">
+        <Fireworks anchorRef={h1Ref} boxRef={heroRef} />
         <p className="mono text-[11px] tracking-[0.25em] text-fuchsia-300 mb-3">
           &gt; FIELD GUIDE LOADED // {MONS.length} ENTRIES · {MONS.reduce((n, m) => n + m.into.length, 0)} EVOLUTION LINKS
         </p>
-        <h1 className="text-cyan-50">
+        <h1 ref={h1Ref} className="text-cyan-50">
           <span className="display block text-4xl md:text-6xl font-bold tracking-tight leading-[1.05]">
             <span className="glitch" data-text="Abiting's DigiDex">Abiting's DigiDex</span>
           </span>
