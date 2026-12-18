@@ -111,11 +111,16 @@ export default function DexList() {
         <p className="mono text-[11px] tracking-[0.25em] text-fuchsia-300 mb-3">
           &gt; FIELD GUIDE LOADED // {MONS.length} ENTRIES · {MONS.reduce((n, m) => n + m.into.length, 0)} EVOLUTION LINKS
         </p>
-        <h1 className="display text-4xl md:text-6xl font-bold tracking-tight text-cyan-50 leading-[1.05]">
-          <span className="glitch" data-text="時空異客圖鑑">時空異客圖鑑</span>
+        <h1 className="text-cyan-50">
+          <span className="display block text-4xl md:text-6xl font-bold tracking-tight leading-[1.05]">
+            <span className="glitch" data-text="Abiting's DigiDex">Abiting's DigiDex</span>
+          </span>
+          <span className="display block text-xl md:text-3xl font-semibold tracking-[0.12em] mt-3 text-cyan-200">
+            時空異客全圖鑑
+          </span>
         </h1>
-        <p className="mt-3 max-w-2xl text-sm md:text-base text-muted-foreground leading-relaxed">
-          繁體中文數碼獸資料庫。每隻數碼獸同時列出中文名與<strong className="text-cyan-200 font-medium">官方英文名</strong>，方便自行查證對照；
+        <p className="mt-4 max-w-2xl text-sm md:text-base text-muted-foreground leading-relaxed">
+          歡迎來到 Abiting's DigiDex，這是一個繁體中文的《數碼寶貝物語：時空異客》資料庫，共收錄 475 隻數碼獸。每隻數碼獸同時列出中文名與<strong className="text-cyan-200 font-medium">官方英文名</strong>，方便自行查證對照；
           進化關係以分層路線圖呈現，條件、能力值一目瞭然。
         </p>
       </section>

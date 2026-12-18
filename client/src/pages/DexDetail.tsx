@@ -36,9 +36,9 @@ export default function DexDetail() {
   const mon = BY_SLUG[slug];
 
   useEffect(() => {
-    if (mon) document.title = `${mon.zh} ${mon.en}｜時空異客圖鑑`;
+    if (mon) document.title = `${mon.zh} ${mon.en}｜Abiting's DigiDex 時空異客圖鑑`;
     return () => {
-      document.title = "時空異客圖鑑 // DIGITAL DEX";
+      document.title = "找不到這隻數碼獸｜Abiting's DigiDex 時空異客圖鑑";
     };
   }, [mon]);
 

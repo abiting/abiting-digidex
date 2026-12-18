@@ -42,6 +42,23 @@ export default function About() {
       </section>
 
       <section className="panel p-5 mt-5">
+        <h2 className="slabel mb-4">ABOUT THE AUTHOR · 關於作者</h2>
+        <div className="flex flex-col sm:flex-row gap-4 sm:items-center text-sm text-muted-foreground leading-relaxed">
+          <img src="/icon-192.png" alt="阿比丁" width={72} height={72} className="h-[72px] w-[72px] border border-border cut-sm shrink-0" />
+          <div className="space-y-2">
+            <p>
+              <strong className="text-cyan-200 font-medium">阿比丁（Abiting）</strong>：熱愛 ACG 與數碼寶貝系列的開發者，製作各種免費線上工具與粉絲資料庫。
+            </p>
+            <p className="mono text-xs flex flex-wrap gap-x-4 gap-y-1">
+              <a href="https://abiting.cc" rel="me noopener" target="_blank" className="text-cyan-300 hover:text-cyan-100 underline underline-offset-2">abiting.cc</a>
+              <a href="https://abiurl.me" rel="me noopener" target="_blank" className="text-cyan-300 hover:text-cyan-100 underline underline-offset-2">abiurl.me</a>
+              <a href="https://github.com/abiting" rel="me noopener" target="_blank" className="text-cyan-300 hover:text-cyan-100 underline underline-offset-2">github.com/abiting</a>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="panel p-5 mt-5">
         <h2 className="slabel mb-4">COVERAGE</h2>
         <ul className="text-sm text-muted-foreground space-y-2 leading-relaxed">
           <li>• 收錄 <span className="mono text-cyan-200">{MONS.length}</span> 隻數碼獸，其中 DLC 追加 <span className="mono text-cyan-200">{dlc}</span> 隻。</li>

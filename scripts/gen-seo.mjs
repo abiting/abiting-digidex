@@ -1,0 +1,120 @@
+// Regenerates SEO blocks in client/index.html from the dataset.
+// Usage: node scripts/gen-seo.mjs
+// Blocks are delimited by <!--seo:*--> markers so the rest of index.html stays editable.
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const htmlPath = path.join(root, "client/index.html");
+const data = JSON.parse(fs.readFileSync(path.join(root, "client/src/data/digimon.json"), "utf8"));
+
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const escJs = s => JSON.stringify(s).replace(/</g, "\\u003c");
+
+const SITE = "Abiting's DigiDex";
+const DESC = `歡迎來到 Abiting's DigiDex，這是一個繁體中文的《數碼寶貝物語：時空異客》資料庫，共收錄 ${data.length} 隻數碼獸。每隻數碼獸同時列出中文名與官方英文名，方便自行查證對照。進化關係以分層路線圖呈現，條件、能力值一目瞭然。`;
+
+const graph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://abiting.cc/#person",
+      name: "阿比丁",
+      alternateName: ["Abiting", "abiting1998"],
+      url: "https://abiting.cc",
+      sameAs: ["https://abiting.cc", "https://abiurl.me", "https://github.com/abiting"],
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "#webapp",
+      name: SITE,
+      alternateName: ["Abiting's DigiDex 時空異客圖鑑", "Abiting DigiDex"],
+      description: DESC,
+      applicationCategory: "GameApplication",
+      applicationSubCategory: "Game guide / database",
+      operatingSystem: "Web Browser",
+      browserRequirements: "Requires JavaScript.",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "TWD" },
+      inLanguage: "zh-Hant",
+      author: { "@id": "https://abiting.cc/#person" },
+      about: { "@id": "#videogame" },
+      mainEntity: { "@id": "#digimon-list" },
+      featureList: [
+        `${data.length} 隻數碼獸圖鑑`,
+        "中文名與官方英文名對照",
+        "分層進化路線圖與進化條件",
+        "Lv.99 能力值比較",
+        "收藏清單",
+      ],
+    },
+    {
+      "@type": "VideoGame",
+      "@id": "#videogame",
+      name: "數碼寶貝物語：時空異客",
+      alternateName: ["Digimon Story: Time Stranger", "デジモンストーリー タイムストレンジャー"],
+      genre: "Role-playing game",
+      gamePlatform: ["PlayStation 5", "Xbox Series X/S", "Windows PC", "Nintendo Switch", "Nintendo Switch 2"],
+      inLanguage: "zh-TW",
+      publisher: { "@type": "Organization", name: "Bandai Namco Entertainment" },
+      creator: { "@type": "Organization", name: "Media.Vision" },
+    },
+    {
+      "@type": "ItemList",
+      "@id": "#digimon-list",
+      name: "《數碼寶貝物語：時空異客》數碼獸列表",
+      description: `《數碼寶貝物語：時空異客》全部 ${data.length} 隻數碼獸，含中文名與官方英文名。`,
+      numberOfItems: data.length,
+      itemListOrder: "https://schema.org/ItemListOrderAscending",
+      itemListElement: data.map(m => ({
+        "@type": "ListItem",
+        position: m.num,
+        name: `${m.zh} ${m.en}`,
+        url: `/dex/${m.slug}`,
+      })),
+    },
+  ],
+};
+
+const schemaBlock = `    <script type="application/ld+json">
+${JSON.stringify(graph, null, 2)}
+    </script>`;
+
+const links = data
+  .map(
+    m =>
+      `        <li><a href="/dex/${m.slug}">${esc(m.zh)} ${esc(m.en)}</a>（${esc(m.stageZh)}・${esc(m.attrZh ?? "無屬性")}）</li>`,
+  )
+  .join("\n");
+
+const fallback = `      <!-- Static fallback for crawlers and no-JS visitors; replaced when the app mounts. -->
+      <div id="seo-fallback" style="max-width:960px;margin:0 auto;padding:32px 16px;color:#c9f3ff;background:#05090f;font-family:system-ui,'Noto Sans TC',sans-serif;line-height:1.7">
+        <h1>Abiting's DigiDex 時空異客全圖鑑</h1>
+        <p>${esc(DESC)}</p>
+        <nav><a href="/favorites">收藏</a>・<a href="/compare">能力值比較</a>・<a href="/about">資料來源與說明</a></nav>
+        <h2>數碼獸列表（${data.length} 隻）</h2>
+        <ul>
+${links}
+        </ul>
+      </div>`;
+
+let html = fs.readFileSync(htmlPath, "utf8");
+const put = (name, content) => {
+  const re = new RegExp(`(<!--seo:${name}-->)[\\s\\S]*?(<!--/seo:${name}-->)`);
+  if (!re.test(html)) throw new Error(`marker ${name} not found in index.html`);
+  html = html.replace(re, `$1\n${content}\n    $2`);
+};
+put("schema", schemaBlock);
+put("fallback", fallback);
+html = html.replace(
+  /(<meta name="description" content=")[^"]*(")/,
+  `$1${esc(DESC)}$2`,
+);
+html = html.replace(
+  /(<meta property="og:description" content=")[^"]*(")/,
+  `$1${esc(DESC)}$2`,
+);
+fs.writeFileSync(htmlPath, html);
+console.log(`index.html updated: ${data.length} items, description ${[...DESC].length} chars`);
