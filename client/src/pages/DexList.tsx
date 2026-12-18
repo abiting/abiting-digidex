@@ -114,7 +114,7 @@ export default function DexList() {
       <section ref={heroRef} className="relative mb-8 md:mb-10">
         <Fireworks anchorRef={h1Ref} boxRef={heroRef} />
         <p className="mono text-[11px] tracking-[0.25em] text-fuchsia-300 mb-3">
-          &gt; FIELD GUIDE LOADED // {MONS.length} ENTRIES · {MONS.reduce((n, m) => n + m.into.length, 0)} EVOLUTION LINKS
+          https://digidex.abiting.cc
         </p>
         <h1 ref={h1Ref} className="text-cyan-50">
           <span className="display block text-4xl md:text-6xl font-bold tracking-tight leading-[1.05]">
