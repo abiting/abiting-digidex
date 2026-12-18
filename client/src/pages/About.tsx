@@ -1,4 +1,5 @@
 import { MONS } from "@/lib/data";
+import { asset } from "@/lib/data";
 import { Link } from "wouter";
 
 const SOURCES = [
@@ -44,7 +45,7 @@ export default function About() {
       <section className="panel p-5 mt-5">
         <h2 className="slabel mb-4">ABOUT THE AUTHOR · 關於作者</h2>
         <div className="flex flex-col sm:flex-row gap-4 sm:items-center text-sm text-muted-foreground leading-relaxed">
-          <img src="/icon-192.png" alt="阿比丁" width={72} height={72} className="h-[72px] w-[72px] border border-border cut-sm shrink-0" />
+          <img src={asset("icon-192.png")} alt="阿比丁" width={72} height={72} className="h-[72px] w-[72px] border border-border cut-sm shrink-0" />
           <div className="space-y-2">
             <p>
               <strong className="text-cyan-200 font-medium">阿比丁（Abiting）</strong>：熱愛 ACG 與數碼寶貝系列的開發者，製作各種免費線上工具與粉絲資料庫。

@@ -13,6 +13,10 @@ const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
 const escJs = s => JSON.stringify(s).replace(/</g, "\\u003c");
 
 const SITE = "Abiting's DigiDex";
+// Public origin, e.g. SITE_URL=https://abiting.github.io/abiting-digidex
+// When set: absolute og:image, canonical, sitemap.xml and robots.txt are generated. Unset: relative URLs, no sitemap.
+const SITE_URL = (process.env.SITE_URL || "").trim() ? process.env.SITE_URL.trim().replace(/\/?$/, "/") : "";
+const abs = p => (SITE_URL ? SITE_URL + String(p).replace(/^\//, "") : p);
 const DESC = `歡迎來到 Abiting's DigiDex，這是一個繁體中文的《數碼寶貝物語：時空異客》資料庫，共收錄 ${data.length} 隻數碼獸。每隻數碼獸同時列出中文名與官方英文名，方便自行查證對照。進化關係以分層路線圖呈現，條件、能力值一目瞭然。`;
 
 const graph = {
@@ -28,7 +32,7 @@ const graph = {
     },
     {
       "@type": "WebApplication",
-      "@id": "#webapp",
+      "@id": SITE_URL ? SITE_URL : "#webapp",
       name: SITE,
       alternateName: ["Abiting's DigiDex 時空異客圖鑑", "Abiting DigiDex"],
       description: DESC,
@@ -39,6 +43,7 @@ const graph = {
       isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "TWD" },
       inLanguage: "zh-Hant",
+      ...(SITE_URL ? { url: SITE_URL } : {}),
       author: { "@id": "https://abiting.cc/#person" },
       about: { "@id": "#videogame" },
       mainEntity: { "@id": "#digimon-list" },
@@ -72,7 +77,7 @@ const graph = {
         "@type": "ListItem",
         position: m.num,
         name: `${m.zh} ${m.en}`,
-        url: `/dex/${m.slug}`,
+        url: abs(`/dex/${m.slug}`),
       })),
     },
   ],
@@ -116,5 +121,27 @@ html = html.replace(
   /(<meta property="og:description" content=")[^"]*(")/,
   `$1${esc(DESC)}$2`,
 );
+html = html.replace(/(<meta property="og:image" content=")[^"]*(")/, `$1${abs("/og-image.png")}$2`);
+html = html.replace(/(<meta name="twitter:image" content=")[^"]*(")/, `$1${abs("/og-image.png")}$2`);
+html = html.replace(/\n?    <link rel="canonical" href="[^"]*" \/>/, "");
+if (SITE_URL) {
+  html = html.replace(/(<meta name="theme-color"[^>]*\/>)/, `$1\n    <link rel="canonical" href="${SITE_URL}" />`);
+}
 fs.writeFileSync(htmlPath, html);
+
+if (SITE_URL) {
+  const urls = ["", "compare", "about", ...data.map(m => `dex/${m.slug}`)];
+  const today = new Date().toISOString().slice(0, 10);
+  const sm = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
+    .map(u => `  <url><loc>${SITE_URL}${u}</loc><lastmod>${today}</lastmod></url>`)
+    .join("\n")}\n</urlset>\n`;
+  fs.writeFileSync(path.join(root, "client/public/sitemap.xml"), sm);
+  fs.writeFileSync(
+    path.join(root, "client/public/robots.txt"),
+    `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}sitemap.xml\n`,
+  );
+  console.log(`sitemap.xml (${urls.length} urls) + robots.txt written for ${SITE_URL}`);
+} else {
+  console.log("SITE_URL not set: skipping sitemap/robots and canonical (relative URLs only)");
+}
 console.log(`index.html updated: ${data.length} items, description ${[...DESC].length} chars`);

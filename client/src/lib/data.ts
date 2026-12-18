@@ -66,7 +66,10 @@ export function matches(m: Mon, q: string) {
   return norm(m.zh).includes(nq) || norm(m.en).includes(nq) || String(m.num).padStart(3, "0").includes(q.trim());
 }
 
-export const imgUrl = (m: Mon) => (m.img ? `/digimon/${m.slug}.webp` : null);
+/** Vite base URL (ends with "/"); "/" on Manus, "/<repo>/" on GitHub Pages project sites. */
+export const BASE: string = import.meta.env.BASE_URL || "/";
+export const asset = (path: string) => BASE + path.replace(/^\//, "");
+export const imgUrl = (m: Mon) => (m.img ? asset(`digimon/${m.slug}.webp`) : null);
 
 /** Minimal requirement summary for compact chips. */
 export function reqShort(r: Req): string {

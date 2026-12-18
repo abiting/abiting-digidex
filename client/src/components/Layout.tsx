@@ -1,4 +1,5 @@
 import { useCompare, useFav } from "@/lib/store";
+import { asset } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Link, useLocation } from "wouter";
 import { useEffect, type ReactNode } from "react";
@@ -21,7 +22,7 @@ const PAGE_TITLE: Record<string, string> = {
 function Mark() {
   return (
     <img
-      src="/logo.webp"
+      src={asset("logo.webp")}
       alt=""
       width={117}
       height={128}

@@ -171,6 +171,8 @@ function vitePluginPublicPlatformConfig(): Plugin {
 const plugins = [vitePluginPublicPlatformConfig(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusDebugCollector()];
 
 export default defineConfig({
+  // "/" on Manus hosting; set VITE_BASE=/<repo>/ for GitHub Pages project sites.
+  base: process.env.VITE_BASE || "/",
   plugins,
   resolve: {
     alias: {
@@ -183,7 +185,7 @@ export default defineConfig({
   root: path.resolve(import.meta.dirname, "client"),
   publicDir: path.resolve(import.meta.dirname, "client", "public"),
   build: {
-    outDir: path.resolve(import.meta.dirname, "dist/public"),
+    outDir: path.resolve(import.meta.dirname, process.env.VITE_OUT_DIR || "dist/public"),
     emptyOutDir: true,
   },
   server: {
