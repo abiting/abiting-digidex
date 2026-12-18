@@ -36,13 +36,13 @@ export default function Fireworks({
       if (window.innerWidth >= 1024 && a.right - b.left + 140 < b.width) {
         x = a.right - b.left + 90;
         y = a.top - b.top + a.height * 0.42;
-        size = 72;
-        rise = Math.min(b.height - y - 8, 150);
+        size = 112;
+        rise = Math.min(b.height - y - 8, 170);
       } else {
         x = a.left - b.left + a.width / 2;
         y = a.top - b.top + a.height * 0.3;
-        size = 44;
-        rise = 120;
+        size = 76;
+        rise = 140;
       }
       n.current += 1;
       setBurst({ id: n.current, x, y, rise, size });
