@@ -90,13 +90,14 @@ export default function Layout({ children }: { children: ReactNode }) {
       <main className="flex-1">{children}</main>
 
       <footer className="border-t border-border mt-16">
-        <div className="container py-8 flex flex-col md:flex-row gap-4 md:items-center text-xs text-muted-foreground">
-          <p className="mono leading-relaxed max-w-3xl">
-            <span className="text-cyan-300">// NOTICE</span> {SITE} 為 阿比丁 製作的非官方、非商業粉絲作品。資料來自社群拆包資料與 DAPI，圖片版權屬各自權利人。Digimon™ 為
-            Akiyoshi Hongo、東映動畫、Bandai Namco 之商標。</p>
-          <Link href="/about" className="mono text-cyan-300 hover:text-cyan-100 md:ml-auto whitespace-nowrap">
-            ▸ 資料來源與說明
-          </Link>
+        <div className="container py-8">
+          <p className="mono text-xs leading-relaxed max-w-4xl text-muted-foreground">
+            <span className="text-cyan-300">// NOTICE</span> {SITE} 為
+            <a href="https://abiting.cc" rel="me noopener" target="_blank" className="text-cyan-300 hover:text-cyan-100 underline underline-offset-2">
+              阿比丁
+            </a>
+            製作的非官方、非商業向粉絲作品。資料來自玩家社群與 DAPI，圖片版權屬各自權利人。Digimon™ 商標歸屬於日本萬代株式會社，非阿比丁本人所有。
+          </p>
         </div>
       </footer>
     </div>
