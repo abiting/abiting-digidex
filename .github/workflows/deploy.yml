@@ -1,4 +1,4 @@
-name: Deploy client to GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -29,13 +29,13 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm build:static
-
-      - run: cp dist/public/index.html dist/public/404.html
+      - run: pnpm build:ghpages
+        env:
+          SITE_URL: https://你的網域
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ./dist/public
+          path: ./dist/ghpages
 
   deploy:
     needs: build
