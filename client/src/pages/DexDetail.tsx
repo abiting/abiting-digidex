@@ -90,7 +90,6 @@ export default function DexDetail() {
             {mon.typeZh && (
               <span className="chip a-None" title={mon.type ?? undefined}>{mon.typeZh}<span className="opacity-45">{mon.type}</span></span>
             )}
-            {mon.traits.map(t => <TraitChip key={t.en} t={t} />)}
           </div>
 
           <div className="flex flex-wrap gap-2 mt-5">

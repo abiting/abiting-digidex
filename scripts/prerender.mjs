@@ -104,7 +104,7 @@ function monPage(m) {
 
   const body = wrap(`        <nav aria-label="breadcrumb"><a href="${esc(siteUrl)}">Abiting's DigiDex</a> ／ ${esc(m.zh)}</nav>
         <h1>${esc(m.zh)} ${esc(m.en)}</h1>
-        <p>${GAME}的${esc(m.stageZh)}・${esc(m.attrZh ?? "無屬性")}數碼獸${m.type ? `，${esc(m.typeZh ?? "")}${esc(m.type ? `（${m.type}）` : "")}` : ""}。圖鑑編號 #${String(m.num).padStart(3, "0")}。${traits ? `個性：${traits}。` : ""}${m.dlc ? "（DLC 追加）" : ""}</p>
+        <p>${GAME}的${esc(m.stageZh)}・${esc(m.attrZh ?? "無屬性")}數碼獸${m.type ? `，${esc(m.typeZh ?? "")}${esc(m.type ? `（${m.type}）` : "")}` : ""}。圖鑑編號 #${String(m.num).padStart(3, "0")}。${m.dlc ? "（DLC 追加）" : ""}</p>
         <h2>Lv.99 能力值</h2>
         <table><tbody>${stats}</tbody></table>
         <h2>進化條件：可進化成這隻的數碼獸</h2>

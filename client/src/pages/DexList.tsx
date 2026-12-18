@@ -1,7 +1,7 @@
 import Fireworks from "@/components/Fireworks";
 import { MonCard } from "@/components/MonCard";
 import {
-  ATTR_LIST, MONS, STAGE_LIST, TRAIT_LIST, matches, type Mon,
+  ATTR_LIST, MONS, STAGE_LIST, matches, type Mon,
 } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Search, SlidersHorizontal, X } from "lucide-react";
@@ -180,7 +180,6 @@ export default function DexList() {
           </div>
           <FilterGroup title="成長期 STAGE" items={STAGE_LIST} active={stages} onToggle={v => setStages(toggleIn(stages, v))} />
           <FilterGroup title="屬性 ATTRIBUTE" items={attrItems} active={attrs} onToggle={v => setAttrs(toggleIn(attrs, v))} />
-          <FilterGroup title="個性 TRAIT" items={TRAIT_LIST.map(t => t.zh)} active={traits} onToggle={v => setTraits(toggleIn(traits, v))} />
           <div>
             <div className="mono text-[10px] tracking-[0.2em] text-muted-foreground mb-2">DLC</div>
             <div className="flex gap-1.5">

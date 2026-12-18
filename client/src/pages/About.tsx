@@ -6,7 +6,7 @@ const SOURCES = [
   {
     name: "社群拆包資料（Time Stranger Complete Digimon List）",
     url: "https://digimondex-production.up.railway.app/",
-    desc: "本圖鑑的核心資料：475 隻數碼獸、1,116 條進化線、成長期、屬性、個性、類型、Lv.99 能力值與進化條件（幹員等級、能力值門檻、DNA 合體進化、型態轉換、道具需求）。英文名沿用官方式本地化名稱。",
+    desc: "本圖鑑的核心資料：475 隻數碼獸、1,116 條進化線、成長期、屬性、類型、Lv.99 能力值與進化條件（幹員等級、能力值門檻、DNA 合體進化、型態轉換、道具需求）。英文名沿用官方式本地化名稱。",
   },
   {
     name: "DAPI（digi-api.com）",
@@ -73,7 +73,6 @@ export default function About() {
         <h2 className="slabel mb-4">KNOWN CAVEATS</h2>
         <ul className="text-sm text-muted-foreground space-y-2 leading-relaxed">
           <li>• <strong className="text-cyan-100 font-medium">中文譯名</strong>：以繁中社群資料為準，少數 DLC 數碼獸（例如 24 隻 DLC 追加角色）的譯名是依系列慣例翻譯，可能與遊戲內實際譯名不同。</li>
-          <li>• <strong className="text-cyan-100 font-medium">個性（Trait）</strong>：社群整理的分類名稱，中文為直譯（例如 Daring＝勇敢），僅供參考。</li>
           <li>• <strong className="text-cyan-100 font-medium">幹員等級（Agent Rank）</strong>：原文是 Agent Rank，遊戲內實際稱呼請以繁中版本為準。</li>
           <li>• <strong className="text-cyan-100 font-medium">絆技能條件</strong>：例如「46 Bonds of Valor skills」，依原文直譯為絆技能條件。</li>
           <li>• 拆包資料無法保證 100% 正確；若有錯誤，歡迎回報 Digimondex 的 GitHub 或自行修正本專案資料檔。</li>
