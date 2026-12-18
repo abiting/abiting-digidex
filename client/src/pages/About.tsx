@@ -6,7 +6,7 @@ const SOURCES = [
   {
     name: "社群拆包資料（Time Stranger Complete Digimon List）",
     url: "https://digimondex-production.up.railway.app/",
-    desc: "本圖鑑的核心資料：475 隻數碼獸、1,116 條進化線、成長期、屬性、個性、類型、Lv.99 能力值與進化條件（幹員等級、能力值門檻、DNA 合體進化、模式變化、道具需求）。英文名沿用官方式本地化名稱。",
+    desc: "本圖鑑的核心資料：475 隻數碼獸、1,116 條進化線、成長期、屬性、個性、類型、Lv.99 能力值與進化條件（幹員等級、能力值門檻、DNA 合體進化、型態轉換、道具需求）。英文名沿用官方式本地化名稱。",
   },
   {
     name: "DAPI（digi-api.com）",
