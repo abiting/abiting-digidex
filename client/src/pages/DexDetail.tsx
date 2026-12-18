@@ -134,12 +134,8 @@ export default function DexDetail() {
         <RouteBoard mon={mon} />
       </section>
 
-      {/* endings: terminal forms + routes (collapsed by default) */}
-      {terminals.length > 0 && (
-        <section className="mb-10">
-          <EndingsPanel root={mon} />
-        </section>
-      )}
+      {/* endings: terminal forms + routes — temporarily hidden to keep the page compact.
+          To restore, re-enable this block and <EndingsPanel root={mon} />. */}
 
       {/* lineage tree */}
       <section className="mb-10">
