@@ -23,7 +23,7 @@ export function StageChip({ m, className }: { m: Mon; className?: string }) {
 
 export function TraitChip({ t }: { t: { en: string; zh: string } }) {
   return (
-    <span className="chip a-Variable" title={`個性（社群整理）：${t.en}`}>
+    <span className="chip a-Variable" title={`基礎個性 Base Personality：${t.en}`}>
       {t.zh}
       <span className="opacity-45">{t.en}</span>
     </span>
