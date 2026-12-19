@@ -23,7 +23,7 @@
 - **Animation**：掃描線緩慢向下移動、標題偶發 glitch，其餘皆無動畫以保持資訊清晰；尊重 prefers-reduced-motion。
 - **Typography System**：Chakra Petch（顯示標題）＋ Share Tech Mono（代碼、編號、條件）＋ Noto Sans TC（中文內文）。
 - **Brand Essence**：給繁體中文玩家的時空異客進化規劃圖鑑；冷靜、精確、終端感。
-  - 2026-12-19：共 34 隻（24 隻 DLC 全數＋9 隻非 DLC 的官方立繪圖）暫時改為「IMAGE PENDING」替代圖，待 Digimondex 更新後換回：aegiochusmon-holy、agumon-yuki-no-kizuna、banchogolemon、gallantmon-x-antibody、megalo-growmon、omnimon-alter-b、omnimon-alter-s、omnimon-mm-merciful-mode、omnimon-x-antibody、piccolomon、gabumon-yujo-no-kizuna、ulforceveedramon-x-antibody、unimon、weregarurumon-black
+  - 2026-12-19：共 32 隻（24 隻 DLC 全數＋9 隻非 DLC 的官方立繪圖）暫時改為「IMAGE PENDING」替代圖，待 Digimondex 更新後換回：aegiochusmon-holy、agumon-yuki-no-kizuna、banchogolemon、gallantmon-x-antibody、omnimon-alter-b、omnimon-alter-s、omnimon-mm-merciful-mode、omnimon-x-antibody、gabumon-yujo-no-kizuna、ulforceveedramon-x-antibody、unimon、weregarurumon-black
 - **Brand Voice**：「> FIELD GUIDE LOADED」式的狀態訊息。
 - **Signature Brand Color**：時空青 #35e6ff。
 - **Wordmark & Logo**：雙層菱形框內「D」，青＋洋紅描邊（assets/images/icon.png）。
