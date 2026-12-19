@@ -39,7 +39,7 @@ export default function DexDetail() {
     let to = "/";
     try {
       const v = sessionStorage.getItem("dd-dex-url");
-      if (v && !v.startsWith("/dex/")) to = v;
+      if (v && v.startsWith("/") && !v.startsWith("/dex/") && !v.startsWith("/404")) to = v;
     } catch { /* ignore */ }
     navigate(to);
   };

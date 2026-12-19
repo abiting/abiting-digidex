@@ -64,7 +64,7 @@ export default function DexList() {
   const [location, navigate] = useLocation();
   // 離開清單（unmount）時 window.location 已是下一個頁面，改用清單自己的網址
   const listUrlRef = useRef("/");
-  if (location === "/") listUrlRef.current = "/" + (search || "");
+  if (location === "/") listUrlRef.current = "/" + (search ? (search.startsWith("?") ? search : "?" + search) : "");
   const params = new URLSearchParams(search);
   const initialStage = params.get("stage");
   // 從怪獸頁返回時，還原上次的篩選、分頁與捲動位置
