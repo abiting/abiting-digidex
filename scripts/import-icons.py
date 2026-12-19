@@ -12,17 +12,32 @@ norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 by = {}
 for m in mons:
     by[norm(m["en"])] = m["slug"]; by[norm(m["slug"])] = m["slug"]
+ALIASES = {
+    "bacchusmon-dm": "bacchusmon-drunk", "beelzemon-bm": "beelzebumon-blast-mode",
+    "belphemon-rm": "belphemon-rage-mode", "belphemon-sm": "belphemon-sleep-mode",
+    "chronomon-dm": "chronomon-destroy", "chronomon-hm": "chronomon",
+    "craniamon-plus-enbarrmon": "enbarrmon-craniummon", "gallantmon-cm": "dukemon-crimson-mode",
+    "imperialdramon-dm": "imperialdramon-dragon-mode", "imperialdramon-fm": "imperialdramon-fighter-mode",
+    "imperialdramon-pm": "imperialdramon-paladin-mode", "junomon-hm": "junomon-hysteric-mode",
+    "jupitermon-wm": "jupitermon-wrath-mode", "leopardmon-lm": "duftmon-leopard-mode",
+    "lucemon-cm": "lucemon-falldown-mode", "lucemon-sm": "lucemon-satan-mode",
+    "miragegaogamon-bm": "mirage-gaogamon-burst-mode", "omnimon-mm": "omnimon-mm-merciful-mode",
+    "ravemon-bm": "ravmon-burst-mode", "rosemon-bm": "rosemon-burst-mode",
+    "shinegreymon-bm": "shine-greymon-burst-mode", "titamon-plus-skullbaluchimon": "skull-baluchimon-titamon",
+    "cerberusmon-wm": "cerberumon-werewolf-mode",
+}
 src = sys.argv[1]; dry = "--dry" in sys.argv
 files = [f for f in glob.glob(f"{src}/**/*", recursive=True) if os.path.isfile(f) and "/__MACOSX/" not in f and not os.path.basename(f).startswith("._")]
 ok, miss = [], []
 for f in sorted(files):
-    n = norm(os.path.basename(f).split("-icon")[0])
-    s = by.get(n)
+    raw = os.path.basename(f).split("-icon")[0].lower().replace("_", "-")
+    n = norm(raw)
+    s = ALIASES.get(raw) or by.get(n)
     if not s: miss.append(os.path.basename(f)); continue
     if not dry:
         im = Image.open(f).convert("RGBA")
         if max(im.size) > 256: im.thumbnail((256, 256), Image.LANCZOS)
-        im.save(f"{root}/client/public/digimon/{s}.webp", "WEBP", quality=92, method=6)
+        im.save(f"{root}/client/public/digimon/{s}.webp", "WEBP", quality=92, method=4)
     ok.append((os.path.basename(f), s))
 print(f"ok {len(ok)}  miss {len(miss)}")
 for a, b in ok: print("  ", a, "->", b)
