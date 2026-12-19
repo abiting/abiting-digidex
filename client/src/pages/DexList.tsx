@@ -61,7 +61,10 @@ function FilterGroup({ title, items, active, onToggle }: { title: string; items:
 
 export default function DexList() {
   const search = useSearch();
-  const [, navigate] = useLocation();
+  const [location, navigate] = useLocation();
+  // 離開清單（unmount）時 window.location 已是下一個頁面，改用清單自己的網址
+  const listUrlRef = useRef("/");
+  if (location === "/") listUrlRef.current = "/" + (search || "");
   const params = new URLSearchParams(search);
   const initialStage = params.get("stage");
   // 從怪獸頁返回時，還原上次的篩選、分頁與捲動位置
@@ -104,7 +107,7 @@ export default function DexList() {
   const writeSaved = () => {
     try {
       sessionStorage.setItem(STORE_KEY, JSON.stringify({ ...stateRef.current, scroll: window.scrollY }));
-      sessionStorage.setItem("dd-dex-url", window.location.pathname + window.location.search);
+      sessionStorage.setItem("dd-dex-url", listUrlRef.current);
     } catch { /* ignore */ }
   };
   useEffect(writeSaved, [q, stages, attrs, traits, dlc, sort, page]);

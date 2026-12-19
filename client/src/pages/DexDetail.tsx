@@ -37,7 +37,10 @@ export default function DexDetail() {
   // 返回上次瀏覽的清單位置（含分頁與捲動）
   const backToList = () => {
     let to = "/";
-    try { to = sessionStorage.getItem("dd-dex-url") || "/"; } catch { /* ignore */ }
+    try {
+      const v = sessionStorage.getItem("dd-dex-url");
+      if (v && !v.startsWith("/dex/")) to = v;
+    } catch { /* ignore */ }
     navigate(to);
   };
 
