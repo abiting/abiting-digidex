@@ -94,15 +94,14 @@ export default function DexDetail() {
 
           {mon.traits.length > 0 && (
             <p className="mono text-xs text-muted-foreground mt-2.5" title="社群拆包資料，非官方公布">
-              基礎個性{" "}
               {mon.traits.map((t, i) => (
                 <span key={t.en}>
                   {i > 0 && <span className="opacity-50"> / </span>}
-                  <span className="text-purple-300">{t.zh}</span>
+                  <span className="text-purple-300">{t.zh}</span>{" "}
                   <span className="opacity-50">{t.en}</span>
                 </span>
               ))}
-              <span className="opacity-60">（轉換時約 59% 機率，其餘隨機）</span>
+              <span className="opacity-60">（轉換時約 59% 機率）</span>
             </p>
           )}
 
