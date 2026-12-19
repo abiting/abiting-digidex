@@ -4,7 +4,7 @@
 - 靜態網站（Vite + React 19 + Tailwind 4 + wouter），無伺服器、無資料庫。
 - 資料：`client/src/data/digimon.json`（建置時由拆包資料清洗產生），由 `client/src/lib/data.ts` 載入並推導：
   `FROM`（反向索引）、`ancestors`、`descendants`、`terminalForms`、`buildTree`、`pathsTo`。
-- 圖片：`client/public/digimon/{slug}.webp`（220px，透明背景）。
+- 圖片：`client/public/digimon/{slug}.webp`（256px，透明背景；早期為 220px 遊戲小圖縮圖，現逐步換成 256px 原圖，可用 scripts/import-icons.py 匯入）。
 - 本機狀態：`lib/store.ts` 以 `useSyncExternalStore` + localStorage 實作收藏、比較清單。
 - 路由：`/`、`/dex/:slug`、`/compare`、`/favorites`、`/about`；各頁面 lazy load。
 
