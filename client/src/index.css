@@ -315,3 +315,79 @@ body {
   border: 2px solid rgba(250,204,21,.6); box-shadow: 0 0 18px rgba(250,204,21,.4), inset 0 0 12px rgba(34,211,238,.4);
 }
 @media (prefers-reduced-motion: reduce) { .fw-logo, .fw-flash, .fw-ring { animation: none !important; display: none } }
+
+/* ============ light theme (淡色背景) ============ */
+html.light {
+  color-scheme: light;
+  --background: #f3f7f8;
+  --foreground: #14282f;
+  --card: #ffffff;
+  --card-foreground: #14282f;
+  --popover: #ffffff;
+  --popover-foreground: #14282f;
+  --secondary: #e8eff2;
+  --secondary-foreground: #29464f;
+  --muted: #e9f0f3;
+  --muted-foreground: #4b636b;
+  --accent: #e3eef2;
+  --accent-foreground: #0c1f26;
+  --border: #bfd1d8;
+  --input: #bfd1d8;
+  --ring: #0e7490;
+  --primary: #0e7490;
+  --primary-foreground: #f0fdff;
+  --sidebar: #eaf1f3;
+  --sidebar-border: #bfd1d8;
+  --cy: #0e7490;
+  --mg: #b81f9b;
+  --lm: #4d7c0f;
+  --am: #b45309;
+  --vi: #6d28d9;
+}
+html.light .bg-deck { background:
+  radial-gradient(1200px 600px at 80% -10%, rgba(14,116,144,.08), transparent 60%),
+  radial-gradient(900px 500px at -10% 110%, rgba(184,31,155,.06), transparent 60%),
+  linear-gradient(rgba(14,116,144,.07) 1px, transparent 1px) 0 0/32px 32px,
+  linear-gradient(90deg, rgba(14,116,144,.07) 1px, transparent 1px) 0 0/32px 32px,
+  #f3f7f8; }
+html.light .bg-scan, html.light .bg-flicker { display: none }
+.site-header { background: rgba(5,9,15,.85) }
+html.light .site-header { background: rgba(243,247,248,.9) }
+html.light .panel { background: linear-gradient(180deg, #ffffff, #f7fafb); }
+html.light .panel-hover:hover { border-color: rgba(14,116,144,.55); box-shadow: 0 0 0 1px rgba(14,116,144,.22), 0 10px 24px -14px rgba(14,116,144,.35); }
+html.light .dexframe { background:
+  radial-gradient(circle at 50% 60%, rgba(14,116,144,.12), transparent 70%),
+  repeating-linear-gradient(45deg, rgba(0,0,0,.025) 0 6px, transparent 6px 12px), #eef4f6; }
+html.light .dexframe img { filter: drop-shadow(0 6px 12px rgba(20,40,47,.18)) }
+html.light .sbar { background: #dfe9ed }
+html.light .tree-line { border-left-color: rgba(14,116,144,.3) }
+html.light *::-webkit-scrollbar-track { background: #e6eef1 }
+html.light *::-webkit-scrollbar-thumb { background: #b8ccd3; border-color: #e6eef1 }
+html.light *::-webkit-scrollbar-thumb:hover { background: #8aa7b0 }
+
+/* text contrast */
+html.light .text-white { color: #0b1c22 }
+html.light .text-cyan-50,
+html.light .text-cyan-100,
+html.light .text-cyan-200,
+html.light .text-cyan-300,
+html.light .text-cyan-200\/90,
+html.light .text-cyan-300\/80,
+html.light .text-cyan-300\/70 { color: #0b4a5a }
+html.light .text-cyan-400\/70 { color: #0e7490 }
+html.light .text-fuchsia-200,
+html.light .text-fuchsia-300,
+html.light .text-fuchsia-300\/80 { color: #a11d8b }
+html.light .text-fuchsia-400\/80 { color: #b81f9b }
+html.light .text-purple-300 { color: #6d28d9 }
+html.light .text-violet-300 { color: #5b21b6 }
+html.light .text-sky-300 { color: #0369a1 }
+html.light .text-emerald-300 { color: #047857 }
+html.light .text-amber-300 { color: #92400e }
+html.light .text-yellow-300 { color: #a16207 }
+html.light .bg-black\/40,
+html.light .bg-black\/30 { background-color: rgba(255,255,255,.8) }
+html.light .bg-\[\#0a1119\] { background-color: #ffffff }
+html.light .ring-\[\#0a111a\],
+html.light .bg-\[\#0a111a\] { background-color: #ffffff; --tw-ring-color: #ffffff }
+html.light .glitch::before, html.light .glitch::after { mix-blend-mode: normal; opacity: .35 }

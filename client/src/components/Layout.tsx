@@ -3,6 +3,7 @@ import { asset } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Link, useLocation } from "wouter";
 import { useEffect, type ReactNode } from "react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const NAV = [
   { href: "/", label: "圖鑑", code: "DEX" },
@@ -25,7 +26,7 @@ function Mark() {
       alt=""
       width={117}
       height={128}
-      className="h-9 sm:h-10 w-auto shrink-0 drop-shadow-[0_0_6px_rgba(53,230,255,.45)] transition-transform duration-200 group-hover:scale-105"
+      className="h-8 sm:h-10 w-auto shrink-0 drop-shadow-[0_0_6px_rgba(53,230,255,.45)] transition-transform duration-200 group-hover:scale-105"
     />
   );
 }
@@ -44,12 +45,12 @@ export default function Layout({ children }: { children: ReactNode }) {
       <div className="bg-scan" aria-hidden />
       <div className="bg-flicker" aria-hidden />
 
-      <header className="sticky top-0 z-40 border-b border-border bg-[#05090f]/85 backdrop-blur">
-        <div className="container flex h-14 items-center gap-2 sm:gap-4">
+      <header className="sticky top-0 z-40 site-header border-b border-border backdrop-blur">
+        <div className="container px-3 sm:px-6 lg:px-8 flex h-14 items-center gap-2 sm:gap-4">
           <Link href="/" className="flex items-center gap-2 sm:gap-3 group shrink-0">
             <Mark />
             <span className="leading-none min-w-0">
-              <span className="display block text-[13px] sm:text-[16px] font-bold tracking-[0.04em] sm:tracking-[0.06em] text-cyan-50 group-hover:text-white whitespace-nowrap">
+              <span className="display block text-[11px] min-[360px]:text-[12px] sm:text-[16px] font-bold tracking-[0.04em] sm:tracking-[0.06em] text-cyan-50 group-hover:text-white whitespace-nowrap">
                 Abiting's <span className="text-cyan-300">Digi</span><span className="text-fuchsia-300">Dex</span>
               </span>
               <span className="mono block text-[9px] sm:text-[11px] tracking-[0.12em] sm:tracking-[0.14em] text-muted-foreground mt-1 whitespace-nowrap">
@@ -66,13 +67,13 @@ export default function Layout({ children }: { children: ReactNode }) {
                   key={n.href}
                   href={n.href}
                   className={cn(
-                    "mono relative px-3 py-2 text-xs tracking-widest border transition-colors cut-sm whitespace-nowrap",
+                    "mono relative px-1 min-[360px]:px-1.5 sm:px-3 py-2 text-[11px] sm:text-xs tracking-normal min-[360px]:tracking-wider sm:tracking-widest border transition-colors cut-sm whitespace-nowrap",
                     active
                       ? "border-cyan-400/60 text-cyan-200 bg-cyan-400/10"
                       : "border-transparent text-muted-foreground hover:text-cyan-200 hover:border-border",
                   )}
                 >
-                  <span className="opacity-50 mr-1.5 hidden sm:inline">{n.code}</span>
+                  <span className="opacity-50 mr-1.5 hidden lg:inline">{n.code}</span>
                   {n.label}
                   {badge > 0 && (
                     <span className="ml-1.5 inline-flex min-w-4 h-4 items-center justify-center bg-fuchsia-400 text-[#05090f] text-[10px] px-1">
@@ -83,6 +84,7 @@ export default function Layout({ children }: { children: ReactNode }) {
               );
             })}
           </nav>
+          <ThemeToggle />
         </div>
       </header>
 
