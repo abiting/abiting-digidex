@@ -104,18 +104,30 @@ export default function DexList() {
   const state = { q, stages, attrs, traits, dlc, sort, page };
   const stateRef = useRef(state);
   stateRef.current = state;
+  const scrollRef = useRef(saved.scroll ?? 0);
+  // 點擊前往怪獸頁時先鎖定捲動位置（pushState 後瀏覽器會歸零並觸發捲動事件）
+  const leavingRef = useRef(false);
   const writeSaved = () => {
     try {
-      sessionStorage.setItem(STORE_KEY, JSON.stringify({ ...stateRef.current, scroll: window.scrollY }));
+      sessionStorage.setItem(STORE_KEY, JSON.stringify({ ...stateRef.current, scroll: scrollRef.current }));
       sessionStorage.setItem("dd-dex-url", listUrlRef.current);
     } catch { /* ignore */ }
   };
   useEffect(writeSaved, [q, stages, attrs, traits, dlc, sort, page]);
   useEffect(() => {
     let t = 0;
-    const onScroll = () => { window.clearTimeout(t); t = window.setTimeout(writeSaved, 150); };
+    const onScroll = () => { if (leavingRef.current) return; scrollRef.current = window.scrollY; window.clearTimeout(t); t = window.setTimeout(writeSaved, 150); };
+    const onLinkClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest?.('a[href^="/dex/"]');
+      if (a) { scrollRef.current = window.scrollY; leavingRef.current = true; writeSaved(); }
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => { window.removeEventListener("scroll", onScroll); writeSaved(); };
+    document.addEventListener("click", onLinkClick, true);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("click", onLinkClick, true);
+      writeSaved();
+    };
   }, []);
   useEffect(() => {
     if (!saved.scroll) return;
