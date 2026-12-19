@@ -6,7 +6,7 @@ import { BY_SLUG, MONS, STAT_KEYS, STAT_ZH, STAGE_ORDER, ancestors, descendants,
 import NotFound from "@/pages/NotFound";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect } from "react";
-import { Link, useParams } from "wouter";
+import { Link, useLocation, useParams } from "wouter";
 
 const MAX_STAT = Math.max(...MONS.map(m => Math.max(...STAT_KEYS.map(k => m.stats[k]))));
 
@@ -33,6 +33,13 @@ function sortedByStage(list: Mon[]) {
 export default function DexDetail() {
   const { slug = "" } = useParams<{ slug: string }>();
   const mon = BY_SLUG[slug];
+  const [, navigate] = useLocation();
+  // 返回上次瀏覽的清單位置（含分頁與捲動）
+  const backToList = () => {
+    let to = "/";
+    try { to = sessionStorage.getItem("dd-dex-url") || "/"; } catch { /* ignore */ }
+    navigate(to);
+  };
 
   useEffect(() => {
     if (mon) document.title = `${mon.zh} ${mon.en}｜Abiting's DigiDex 時空異客圖鑑`;
@@ -53,9 +60,9 @@ export default function DexDetail() {
     <div className="container py-8 md:py-10">
       {/* breadcrumb + prev/next */}
       <div className="flex items-center justify-between gap-3 mb-5">
-        <Link href="/" className="mono text-xs text-cyan-300 hover:text-cyan-100 flex items-center gap-1">
+        <button type="button" onClick={backToList} className="mono text-xs text-cyan-300 hover:text-cyan-100 flex items-center gap-1">
           <ArrowLeft className="h-3.5 w-3.5" /> 返回圖鑑
-        </Link>
+        </button>
         <div className="flex items-center gap-2">
           <Link href={`/dex/${prev.slug}`} className="mono text-xs px-2.5 py-1.5 border border-border hover:border-cyan-400/50 text-muted-foreground hover:text-cyan-200 cut-sm max-w-[40vw] truncate">
             ← #{String(prev.num).padStart(3, "0")} {prev.zh}

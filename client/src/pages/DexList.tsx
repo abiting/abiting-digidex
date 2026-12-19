@@ -9,6 +9,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useSearch } from "wouter";
 
 const PAGE_SIZE = 36;
+const STORE_KEY = "dd-dex-list";
+type SavedList = {
+  q: string; stages: string[]; attrs: string[]; traits: string[];
+  dlc: "all" | "hide" | "only"; sort: SortId; page: number; scroll: number;
+};
+function loadSaved(): Partial<SavedList> {
+  try { return JSON.parse(sessionStorage.getItem(STORE_KEY) || "{}"); } catch { return {}; }
+}
 const SORTS = [
   { id: "num", label: "圖鑑編號" },
   { id: "name", label: "英文名 A→Z" },
@@ -55,30 +63,62 @@ export default function DexList() {
   const search = useSearch();
   const [, navigate] = useLocation();
   const params = new URLSearchParams(search);
-  const initialQ = params.get("q") ?? "";
   const initialStage = params.get("stage");
+  // 從怪獸頁返回時，還原上次的篩選、分頁與捲動位置
+  const saved = useRef(loadSaved()).current;
+  const pageParam = params.get("page");
+  const initialPage = pageParam ? Math.max(0, (parseInt(pageParam, 10) || 1) - 1) : (saved.page ?? 0);
+  const firstRun = useRef(true);
 
-  const [q, setQ] = useState(initialQ);
-  const [stages, setStages] = useState<string[]>(initialStage ? [initialStage] : []);
-  const [attrs, setAttrs] = useState<string[]>([]);
-  const [traits, setTraits] = useState<string[]>([]);
-  const [dlc, setDlc] = useState<"all" | "hide" | "only">("all");
-  const [sort, setSort] = useState<SortId>("num");
-  const [page, setPage] = useState(0);
+  const [q, setQ] = useState(params.get("q") ?? saved.q ?? "");
+  const [stages, setStages] = useState<string[]>(initialStage ? [initialStage] : (saved.stages ?? []));
+  const [attrs, setAttrs] = useState<string[]>(saved.attrs ?? []);
+  const [traits, setTraits] = useState<string[]>(saved.traits ?? []);
+  const [dlc, setDlc] = useState<"all" | "hide" | "only">(saved.dlc ?? "all");
+  const [sort, setSort] = useState<SortId>(saved.sort ?? "num");
+  const [page, setPage] = useState(initialPage);
   const [openFilters, setOpenFilters] = useState(false);
 
-  // keep ?q= in the URL so searches can be shared
+  // keep ?q= and ?page= in the URL so the list can be shared and browser back works
   useEffect(() => {
     const p = new URLSearchParams();
     if (q) p.set("q", q);
+    if (page > 0) p.set("page", String(page + 1));
     const next = p.toString();
     const now = window.location.pathname + (next ? "?" + next : "");
     if (window.location.pathname === "/" && now !== window.location.pathname + window.location.search) {
       navigate(now, { replace: true });
     }
-  }, [q, navigate]);
+  }, [q, page, navigate]);
 
-  useEffect(() => setPage(0), [q, stages, attrs, traits, dlc, sort]);
+  // 條件改變時回到第一頁（首次進入還原時不觸發）
+  useEffect(() => {
+    if (firstRun.current) { firstRun.current = false; return; }
+    setPage(0);
+  }, [q, stages, attrs, traits, dlc, sort]);
+
+  // 儲存清單狀態，供返回時還原
+  const state = { q, stages, attrs, traits, dlc, sort, page };
+  const stateRef = useRef(state);
+  stateRef.current = state;
+  const writeSaved = () => {
+    try {
+      sessionStorage.setItem(STORE_KEY, JSON.stringify({ ...stateRef.current, scroll: window.scrollY }));
+      sessionStorage.setItem("dd-dex-url", window.location.pathname + window.location.search);
+    } catch { /* ignore */ }
+  };
+  useEffect(writeSaved, [q, stages, attrs, traits, dlc, sort, page]);
+  useEffect(() => {
+    let t = 0;
+    const onScroll = () => { window.clearTimeout(t); t = window.setTimeout(writeSaved, 150); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); writeSaved(); };
+  }, []);
+  useEffect(() => {
+    if (!saved.scroll) return;
+    const id = window.setTimeout(() => window.scrollTo(0, saved.scroll!), 60);
+    return () => window.clearTimeout(id);
+  }, []);
 
   const list = useMemo(() => {
     let out: Mon[] = MONS.filter(m => {
