@@ -6,19 +6,32 @@ import { useLocation } from "wouter";
 
 const AD_URL = "https://s.shopee.tw/8fUqZtYzs5";
 const SESSION_KEY = "dd-ad-promo";
+const VISIT_KEY = "dd-dex-views";
 
 export default function AdModal() {
   const [loc] = useLocation();
   const [open, setOpen] = useState(false);
 
+  // 看過兩隻數碼獸頁面後，在下一隻（第三隻）數碼獸頁面跳出，同一次瀏覽只跳一次
   useEffect(() => {
-    if (loc !== "/") return;
+    if (!loc.startsWith("/dex/")) return;
+    let seen = 0;
+    let done = false;
     try {
-      if (sessionStorage.getItem(SESSION_KEY)) return;
+      seen = Number(sessionStorage.getItem(VISIT_KEY) || "0");
+      done = !!sessionStorage.getItem(SESSION_KEY);
     } catch {
       /* ignore */
     }
-    const t = setTimeout(() => setOpen(true), 600);
+    if (done) return;
+    seen += 1;
+    try {
+      sessionStorage.setItem(VISIT_KEY, String(seen));
+    } catch {
+      /* ignore */
+    }
+    if (seen < 3) return;
+    const t = setTimeout(() => setOpen(true), 700);
     return () => clearTimeout(t);
   }, [loc]);
 
@@ -75,7 +88,7 @@ export default function AdModal() {
           rel="noopener sponsored"
           className="group block focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
         >
-          <div className="ad-screen relative overflow-hidden bg-[#05090f]">
+          <div className="ad-screen relative overflow-hidden bg-[#05090f] p-3 sm:p-4">
             <img
               src={asset("promo-d3-25th-v2.webp")}
               alt="《數碼寶貝》D-3 怪獸對打機 25 週年彩色進化版"
@@ -85,6 +98,7 @@ export default function AdModal() {
             />
             <div className="ad-shade pointer-events-none absolute inset-0" aria-hidden />
             <div className="ad-scanlines pointer-events-none absolute inset-0" aria-hidden />
+            <div className="ad-glitch-bars pointer-events-none absolute inset-0" aria-hidden />
           </div>
 
           <div className="ad-copy relative px-5 pt-4 pb-5 text-center">
