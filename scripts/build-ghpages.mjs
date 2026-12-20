@@ -51,6 +51,24 @@ const host = new URL(siteUrl).host;
 if (!/\.(github|manus)/.test(host) && !host.endsWith("github.io")) fs.writeFileSync(path.join(out, "CNAME"), host + "\n");
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
 
+// 舊 slug 轉址頁（GitHub Pages 無法送出 301，改用 meta refresh + JS 立即轉址）
+const LEGACY_SLUGS = { andiramon: "antylamon" };
+for (const [from, to] of Object.entries(LEGACY_SLUGS)) {
+  const dir = path.join(out, "dex", from);
+  fs.mkdirSync(dir, { recursive: true });
+  const target = `${siteUrl}dex/${to}/`;
+  fs.writeFileSync(
+    path.join(dir, "index.html"),
+    `<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="robots" content="noindex"><link rel="canonical" href="${target}">
+<meta http-equiv="refresh" content="0; url=${target}">
+<title>${to}</title>
+<script>location.replace("${siteUrl.replace(/\/$/, "")}/dex/${to}/" + location.search + location.hash)</script>
+</head><body><p>已移至 <a href="${target}">${target}</a></p></body></html>\n`,
+  );
+}
+console.log(`> legacy redirects: ${Object.keys(LEGACY_SLUGS).join(", ")}`);
+
 const assets = path.join(out, "assets");
 const png = fs.readdirSync(assets).find(f => f.startsWith("platform") && f.endsWith(".js"));
 console.log(`\nGitHub Pages build ready: ${out}`);
