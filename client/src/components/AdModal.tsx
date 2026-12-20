@@ -77,11 +77,11 @@ export default function AdModal() {
         >
           <div className="ad-screen relative overflow-hidden bg-[#05090f]">
             <img
-              src={asset("promo-d3-25th.webp")}
+              src={asset("promo-d3-25th-v2.webp")}
               alt="《數碼寶貝》D-3 怪獸對打機 25 週年彩色進化版"
               width={1000}
-              height={1000}
-              className="ad-img block w-full h-auto aspect-square object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              height={655}
+              className="ad-img block w-full h-auto aspect-[3/2] object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
             <div className="ad-shade pointer-events-none absolute inset-0" aria-hidden />
             <div className="ad-scanlines pointer-events-none absolute inset-0" aria-hidden />
