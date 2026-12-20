@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 import { Link, useLocation } from "wouter";
 import { useEffect, type ReactNode } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
+import AdModal from "@/components/AdModal";
 
 const NAV = [
   { href: "/", label: "圖鑑", code: "DEX" },
@@ -89,6 +90,8 @@ export default function Layout({ children }: { children: ReactNode }) {
       </header>
 
       <main className="flex-1">{children}</main>
+
+      <AdModal />
 
       <footer className="border-t border-border mt-16">
         <div className="container py-8">
