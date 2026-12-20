@@ -77,7 +77,7 @@ export default function LineageTree({ root }: { root: Mon }) {
             <span className="mono text-[11px] text-muted-foreground inline-flex items-center">
               <RotateCcw className="h-3 w-3 shrink-0 text-cyan-300 mr-1" />
               轉換回
-              <Link href={`/dex/${n.slug}`} className="text-cyan-200 hover:text-cyan-50 underline underline-offset-2 decoration-cyan-400/40">{cm?.zh ?? n.slug}</Link>
+              <Link href={`/dex/${n.slug}`} className="hover:underline underline-offset-2">{cm?.zh ?? n.slug}</Link>
               （已於上方列出）
             </span>
             <ReqChips reqs={n.reqs} max={2} />
