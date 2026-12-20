@@ -78,7 +78,6 @@ export default function LineageTree({ root }: { root: Mon }) {
               <RotateCcw className="h-3 w-3 shrink-0 text-cyan-300 mr-1" />
               轉換回
               <Link href={`/dex/${n.slug}`} className="hover:underline underline-offset-2">{cm?.zh ?? n.slug}</Link>
-              （已於上方列出）
             </span>
             <ReqChips reqs={n.reqs} max={2} />
           </div>
