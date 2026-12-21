@@ -255,6 +255,13 @@ button.pchip { cursor: pointer; transition: border-color .2s, color .2s }
 button.pchip:hover { border-color: rgba(157,123,255,1); color: #e3d9ff }
 html.light .pchip { color: #6d28d9; border-color: rgba(109,40,217,.55); background: rgba(109,40,217,.07) }
 html.light button.pchip:hover { border-color: rgba(109,40,217,.9); color: #4c1d95 }
+@keyframes pchip-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(157,123,255,0); border-color: rgba(157,123,255,.55) } 50% { box-shadow: 0 0 10px 1px rgba(157,123,255,.55); border-color: rgba(157,123,255,.95) } }
+button.pchip { animation: pchip-glow 2.6s ease-in-out infinite }
+button.pchip:hover { animation: none; box-shadow: 0 0 12px 2px rgba(157,123,255,.6) }
+html.light button.pchip { animation-name: pchip-glow-l }
+@keyframes pchip-glow-l { 0%, 100% { box-shadow: 0 0 0 0 rgba(109,40,217,0); border-color: rgba(109,40,217,.5) } 50% { box-shadow: 0 0 10px 1px rgba(109,40,217,.45); border-color: rgba(109,40,217,.95) } }
+html.light button.pchip:hover { box-shadow: 0 0 12px 2px rgba(109,40,217,.4) }
+@media (prefers-reduced-motion: reduce) { button.pchip { animation: none } }
 
 /* pixel-ish image frame */
 .dexframe { position: relative; background:
