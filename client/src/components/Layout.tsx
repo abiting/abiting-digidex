@@ -103,6 +103,15 @@ export default function Layout({ children }: { children: ReactNode }) {
             <a href="https://digi-api.com" rel="noopener" target="_blank" className="text-cyan-300 hover:text-cyan-100 underline underline-offset-2">DAPI</a>
             ，Digimon™ 商標歸屬於日本萬代株式會社。
           </p>
+          <img
+            src={asset("og-image.jpg")}
+            alt="數碼寶貝時空異客 圖鑑"
+            width={1200}
+            height={630}
+            loading="lazy"
+            decoding="async"
+            className="mt-6 block w-full max-w-3xl h-auto border border-border"
+          />
         </div>
       </footer>
     </div>
