@@ -27,3 +27,8 @@
 - **Brand Voice**：「> FIELD GUIDE LOADED」式的狀態訊息。
 - **Signature Brand Color**：時空青 #35e6ff。
 - **Wordmark & Logo**：雙層菱形框內「D」，青＋洋紅描邊（assets/images/icon.png）。
+
+## 待辦：元素抗性（暫緩）
+
+使用者有時間時會截 Grindosaur「Elemental Resistances」給我（每隻 11 種元素：Fire/Water/Plant/Ice/Electricity/Earth/Steel/Wind/Light/Dark/Null，狀態：雙圈＝無效、圈＝抗性、橫線＝普通、紅三角＝弱點、紅叉＝致命弱點）。
+DAPI 沒有此資料；GitHub 公開資料集也沒有。收到截圖後在 digimon.json 加 resist 欄位，並在 DexDetail 顯示；缺資料的標「資料待補」。
