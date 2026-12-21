@@ -19,12 +19,13 @@ function loadSaved(): Partial<SavedList> {
 }
 const SORTS = [
   { id: "num", label: "圖鑑編號" },
-  { id: "name", label: "英文名 A→Z" },
-  { id: "zh", label: "中文名（筆畫）" },
   { id: "HP", label: "HP 最高" },
-  { id: "ATK", label: "攻擊 最高" },
-  { id: "INT", label: "智力 最高" },
-  { id: "SPD", label: "敏捷 最高" },
+  { id: "SP", label: "SP 最高" },
+  { id: "ATK", label: "ATK 攻擊最高" },
+  { id: "DEF", label: "DEF 防禦最高" },
+  { id: "INT", label: "INT 智力最高" },
+  { id: "SPI", label: "SPI 精神最高" },
+  { id: "SPD", label: "SPD 敏捷最高" },
 ] as const;
 type SortId = (typeof SORTS)[number]["id"];
 
@@ -78,7 +79,7 @@ export default function DexList() {
   const [attrs, setAttrs] = useState<string[]>(saved.attrs ?? []);
   const [traits, setTraits] = useState<string[]>(saved.traits ?? []);
   const [dlc, setDlc] = useState<"all" | "hide" | "only">(saved.dlc ?? "all");
-  const [sort, setSort] = useState<SortId>(saved.sort ?? "num");
+  const [sort, setSort] = useState<SortId>(SORTS.some(s => s.id === saved.sort) ? (saved.sort as SortId) : "num");
   const [page, setPage] = useState(initialPage);
   const [openFilters, setOpenFilters] = useState(false);
 
@@ -147,8 +148,6 @@ export default function DexList() {
     });
     out = [...out].sort((a, b) => {
       if (sort === "num") return a.num - b.num;
-      if (sort === "name") return a.en.localeCompare(b.en);
-      if (sort === "zh") return a.zh.localeCompare(b.zh, "zh-Hant");
       return b.stats[sort] - a.stats[sort];
     });
     return out;
