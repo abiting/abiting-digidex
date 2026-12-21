@@ -21,11 +21,11 @@ const SORTS = [
   { id: "num", label: "圖鑑編號" },
   { id: "HP", label: "HP 最高" },
   { id: "SP", label: "SP 最高" },
-  { id: "ATK", label: "ATK 攻擊最高" },
-  { id: "DEF", label: "DEF 防禦最高" },
-  { id: "INT", label: "INT 智力最高" },
-  { id: "SPI", label: "SPI 精神最高" },
-  { id: "SPD", label: "SPD 敏捷最高" },
+  { id: "ATK", label: "攻擊最高" },
+  { id: "DEF", label: "防禦最高" },
+  { id: "INT", label: "智力最高" },
+  { id: "SPI", label: "精神最高" },
+  { id: "SPD", label: "敏捷最高" },
 ] as const;
 type SortId = (typeof SORTS)[number]["id"];
 
