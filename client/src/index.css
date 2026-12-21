@@ -249,6 +249,13 @@ body {
 .a-Variable { color: var(--vi); border-color: rgba(157,123,255,.5); background: rgba(157,123,255,.08) }
 .a-None { color: #7f97a0; border-color: rgba(127,151,160,.35); background: rgba(127,151,160,.06) }
 
+/* 個性標籤（怪獸卡、個性表分組共用） */
+.pchip { font-family: var(--mono); font-size: .72rem; line-height: 1; padding: .32rem .45rem; letter-spacing: .04em; white-space: nowrap; display: inline-flex; gap: .3rem; align-items: center; color: #c9b8ff; border: 1px solid rgba(157,123,255,.7); background: rgba(61,38,110,.35) }
+button.pchip { cursor: pointer; transition: border-color .2s, color .2s }
+button.pchip:hover { border-color: rgba(157,123,255,1); color: #e3d9ff }
+html.light .pchip { color: #6d28d9; border-color: rgba(109,40,217,.55); background: rgba(109,40,217,.07) }
+html.light button.pchip:hover { border-color: rgba(109,40,217,.9); color: #4c1d95 }
+
 /* pixel-ish image frame */
 .dexframe { position: relative; background:
   radial-gradient(circle at 50% 60%, rgba(53,230,255,.14), transparent 70%),
