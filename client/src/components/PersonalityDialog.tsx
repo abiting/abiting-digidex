@@ -56,7 +56,7 @@ export function PersonalityDialogProvider({ children }: { children: ReactNode })
             {CORES.map(core => (
               <div key={core.id} className="mb-3 last:mb-0">
                 <div className="px-2 py-1.5">
-                  <span className="chip a-None">
+                  <span className="chip text-purple-200 border-purple-400/40 bg-purple-400/10">
                     {core.zh}
                     <span className="opacity-45">{core.en}</span>
                   </span>
