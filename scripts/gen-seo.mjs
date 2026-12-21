@@ -17,7 +17,7 @@ const SITE = "Abiting's DigiDex";
 // When set: absolute og:image, canonical, sitemap.xml and robots.txt are generated. Unset: relative URLs, no sitemap.
 const SITE_URL = (process.env.SITE_URL || "").trim() ? process.env.SITE_URL.trim().replace(/\/?$/, "/") : "";
 const abs = p => (SITE_URL ? SITE_URL + String(p).replace(/^\//, "") : p);
-const DESC = `歡迎來到 Abiting's DigiDex，這是電玩遊戲《數碼寶貝物語：時空異客》的繁中圖鑑資料庫，共收錄 ${data.length} 隻數碼獸。每隻數碼獸都提供中英雙語名稱，方便與遊戲、攻略、官方資料互相查證。進化關係以分層路線圖呈現，進化條件與能力值完整且一目瞭然。`;
+const DESC = `歡迎來到 Abiting's DigiDex，這是電玩遊戲《數碼寶貝物語：時空異客》的繁中圖鑑資料庫，共收錄 ${data.length} 隻數碼獸。每隻數碼獸都提供中英雙語名稱，方便與遊戲、攻略、官方資料互相查證。進化關係以分層路線圖呈現，進化條件、能力值、個性加成完整且一目瞭然。`;
 
 const graph = {
   "@context": "https://schema.org",
