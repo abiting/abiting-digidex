@@ -1,5 +1,5 @@
 import { useCompare, useFav } from "@/lib/store";
-import { asset } from "@/lib/data";
+import { asset, MONS } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Link, useLocation } from "wouter";
 import { useEffect, type ReactNode } from "react";
@@ -13,9 +13,10 @@ const NAV = [
   { href: "/compare", label: "比較", code: "CMP" },
 ];
 
+
 const SITE = "Abiting's DigiDex";
 const PAGE_TITLE: Record<string, string> = {
-  "/": "《數碼寶貝物語：時空異客》全圖鑑｜475 隻數碼獸・完整進化路線與條件",
+  "/": `《數碼寶貝物語：時空異客》全圖鑑｜${MONS.length} 隻數碼獸・完整進化路線與條件`,
   "/compare": "數碼獸能力值比較｜Abiting's DigiDex 時空異客圖鑑",
   "/favorites": "我的收藏｜Abiting's DigiDex 時空異客圖鑑",
   "/about": "資料來源與說明｜Abiting's DigiDex 時空異客圖鑑",
