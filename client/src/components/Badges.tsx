@@ -1,6 +1,7 @@
 import { imgUrl, reqShort, type Mon, type Req } from "@/lib/data";
 import { favStore, compareStore, useFav, useCompare } from "@/lib/store";
 import { cn } from "@/lib/utils";
+import { usePersonality } from "@/components/PersonalityDialog";
 
 export function AttrChip({ m, className }: { m: Mon; className?: string }) {
   const key = m.attr ?? "None";
@@ -22,11 +23,17 @@ export function StageChip({ m, className }: { m: Mon; className?: string }) {
 }
 
 export function TraitChip({ t }: { t: { en: string; zh: string } }) {
+  const { open } = usePersonality();
   return (
-    <span className="chip a-Variable" title={`基礎個性 Base Personality：${t.en}`}>
+    <button
+      type="button"
+      onClick={() => open(t.en)}
+      className="chip a-Variable cursor-pointer hover:brightness-125"
+      title={`基礎個性 ${t.zh} ${t.en}：點擊查看個性加成表`}
+    >
       {t.zh}
       <span className="opacity-45">{t.en}</span>
-    </span>
+    </button>
   );
 }
 
@@ -48,6 +55,7 @@ export function MonThumb({ m, size = 96, className }: { m: Mon; size?: number; c
 }
 
 export function ReqChips({ reqs, max = 99, className }: { reqs: Req[]; max?: number; className?: string }) {
+  const persona = usePersonality();
   if (!reqs.length) return null;
   const shown = reqs.slice(0, max);
   const rest = reqs.length - shown.length;
@@ -63,7 +71,7 @@ export function ReqChips({ reqs, max = 99, className }: { reqs: Req[]; max?: num
             {r.parts.map((pt, j) => (
               <span key={j} className="inline-flex items-center gap-1">
                 {j > 0 && <span className="text-fuchsia-300/70">＋</span>}
-                <span className="px-1 text-[9px] leading-[1.35] text-purple-200 bg-purple-400/15 border border-purple-400/40" title={`個性 ${pt.pen}`}>{pt.pzh}</span>
+                <button type="button" onClick={e => { e.preventDefault(); e.stopPropagation(); persona.open(pt.pen); }} className="px-1 text-[9px] leading-[1.35] text-purple-200 bg-purple-400/15 border border-purple-400/40 cursor-pointer hover:border-purple-300" title={`個性 ${pt.pzh} ${pt.pen}：點擊查看個性加成表`}>{pt.pzh}</button>
                 <span>{pt.zh}</span>
               </span>
             ))}

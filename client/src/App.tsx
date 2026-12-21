@@ -1,4 +1,5 @@
 import Layout from "@/components/Layout";
+import { PersonalityDialogProvider } from "@/components/PersonalityDialog";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
@@ -55,9 +56,11 @@ export default function App() {
     <TooltipProvider>
       <Toaster />
       <WRouter base={ROUTER_BASE} hook={useTrailingSlash} hrefs={(h) => trail(h)}>
-        <Layout>
-          <Routes />
-        </Layout>
+        <PersonalityDialogProvider>
+          <Layout>
+            <Routes />
+          </Layout>
+        </PersonalityDialogProvider>
       </WRouter>
     </TooltipProvider>
   );

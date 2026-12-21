@@ -391,6 +391,10 @@ html.light .bg-black\/30 { background-color: rgba(255,255,255,.8) }
 html.light .bg-\[\#0a1119\] { background-color: #ffffff }
 html.light .ring-\[\#0a111a\],
 html.light .bg-\[\#0a111a\] { background-color: #ffffff; --tw-ring-color: #ffffff }
+html.light .persona-dialog { background: #ffffff; border-color: rgba(14,116,144,.45); color: #0b1c22 }
+html.light .persona-dialog .text-muted-foreground, html.light .persona-dialog .text-muted-foreground\/70 { color: #4b6670 }
+html.light .persona-dialog .text-cyan-200 { color: #0e7490 }
+html.light .persona-dialog .text-cyan-300 { color: #0b4a5a }
 html.light .glitch::before, html.light .glitch::after { mix-blend-mode: normal; opacity: .35 }
 
 /* ============ 首頁推廣彈窗 ============ */
