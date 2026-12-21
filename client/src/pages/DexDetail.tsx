@@ -103,16 +103,15 @@ export default function DexDetail() {
           </div>
 
           {mon.traits.length > 0 && (
-            <p className="mono text-xs text-muted-foreground mt-2.5" title="社群拆包資料，非官方公布">
-              {mon.traits.map((t, i) => (
-                <span key={t.en}>
-                  {i > 0 && <span className="opacity-50"> / </span>}
-                  <span className="text-purple-300">{t.zh}</span>{" "}
+            <div className="flex flex-wrap items-center gap-1.5 mt-3" title="社群拆包資料，非官方公布">
+              {mon.traits.map(t => (
+                <span key={t.en} className="chip text-purple-200 border-purple-400/40 bg-purple-400/10" title={t.en}>
+                  {t.zh}
                   <span className="opacity-50">{t.en}</span>
                 </span>
               ))}
-              <span className="opacity-60">（轉換時約 59% 機率）</span>
-            </p>
+              <span className="mono text-[11px] text-muted-foreground/70">轉換時約 59% 機率</span>
+            </div>
           )}
 
           <div className="flex flex-wrap gap-2 mt-5">

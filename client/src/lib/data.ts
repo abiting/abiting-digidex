@@ -1,6 +1,7 @@
 import raw from "@/data/digimon.json";
 
-export type Req = { k: string; zh: string; raw: string; v?: number; stat?: string };
+export type DnaPart = { en: string; zh: string; pzh: string; pen: string };
+export type Req = { k: string; zh: string; raw: string; v?: number; stat?: string; parts?: DnaPart[] };
 export type Edge = { slug: string; zh: string; en: string; reqs: Req[] };
 export type Stats = { HP: number; SP: number; ATK: number; DEF: number; INT: number; SPI: number; SPD: number };
 export type Mon = {

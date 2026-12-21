@@ -53,7 +53,23 @@ export function ReqChips({ reqs, max = 99, className }: { reqs: Req[]; max?: num
   const rest = reqs.length - shown.length;
   return (
     <div className={cn("flex flex-wrap gap-1", className)}>
-      {shown.map((r, i) => (
+      {shown.map((r, i) =>
+        r.k === "dna" && r.parts ? (
+          <span
+            key={i}
+            title={`原文：${r.raw}\n${r.zh}`}
+            className="mono text-[11px] px-1.5 py-0.5 border text-fuchsia-300 border-fuchsia-400/30 bg-black/30 inline-flex items-center gap-1 flex-wrap"
+          >
+            DNA
+            {r.parts.map((pt, j) => (
+              <span key={j} className="inline-flex items-center gap-1">
+                {j > 0 && <span className="text-fuchsia-300/70">＋</span>}
+                <span className="px-1 text-purple-200 bg-purple-400/15 border border-purple-400/40" title={`個性 ${pt.pen}`}>{pt.pzh}</span>
+                <span>{pt.zh}</span>
+              </span>
+            ))}
+          </span>
+        ) : (
         <span
           key={i}
           title={`原文：${r.raw}\n${r.zh}`}
@@ -61,7 +77,6 @@ export function ReqChips({ reqs, max = 99, className }: { reqs: Req[]; max?: num
             "mono text-[11px] px-1.5 py-0.5 border bg-black/30 whitespace-nowrap",
             r.k === "rank" && "text-cyan-300 border-cyan-400/30",
             r.k === "stat" && "text-emerald-300 border-emerald-400/30",
-            r.k === "dna" && "text-fuchsia-300 border-fuchsia-400/30",
             r.k === "mode" && "text-violet-300 border-violet-400/30",
             r.k === "bonds" && "text-sky-300 border-sky-400/30",
             (r.k === "item" || r.k === "raw" || r.k === "talent") && "text-amber-300 border-amber-400/30",
@@ -70,7 +85,8 @@ export function ReqChips({ reqs, max = 99, className }: { reqs: Req[]; max?: num
           {r.k === "rank" ? "AR" : null}
           {reqShort(r).replace(/^幹員 LV/, "")}
         </span>
-      ))}
+        ),
+      )}
       {rest > 0 && <span className="mono text-[11px] text-muted-foreground">+{rest}</span>}
     </div>
   );
