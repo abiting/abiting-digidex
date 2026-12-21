@@ -8,13 +8,6 @@ const PersonalityCtx = createContext<Ctx>({ open: () => {} });
 
 export const usePersonality = () => useContext(PersonalityCtx);
 
-const CORE_COLOR: Record<CoreId, string> = {
-  valor: "text-fuchsia-300",
-  amicability: "text-emerald-300",
-  philanthropy: "text-cyan-300",
-  wisdom: "text-violet-300",
-};
-
 function Growth({ growth }: { growth: Partial<Record<StatKey, number>> }) {
   const items = (Object.entries(growth) as [StatKey, number][]).sort((a, b) => b[1] - a[1]);
   return (
@@ -56,16 +49,17 @@ export function PersonalityDialogProvider({ children }: { children: ReactNode })
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
         <DialogContent className="persona-dialog bg-[#0a1119] border-cyan-400/40 p-0 gap-0 max-w-[min(640px,94vw)] max-h-[88vh] overflow-hidden flex flex-col text-cyan-50">
           <div className="px-5 pt-5 pb-3 border-b border-cyan-400/20">
-            <p className="mono text-[11px] tracking-[0.25em] text-fuchsia-300">PERSONALITY MATRIX</p>
-            <DialogTitle className="mt-1 text-xl font-bold text-cyan-50">個性加成表</DialogTitle>
+            <DialogTitle className="text-xl font-bold text-white">個性加成表</DialogTitle>
           </div>
 
           <div ref={listRef} className="overflow-y-auto px-3 py-3 border-t border-cyan-400/20">
             {CORES.map(core => (
               <div key={core.id} className="mb-3 last:mb-0">
-                <div className="flex items-baseline gap-2 px-2 py-1.5">
-                  <span className={cn("mono text-sm font-bold", CORE_COLOR[core.id])}>{core.zh}</span>
-                  <span className="mono text-[11px] text-muted-foreground">{core.en}</span>
+                <div className="px-2 py-1.5">
+                  <span className="chip a-None">
+                    {core.zh}
+                    <span className="opacity-45">{core.en}</span>
+                  </span>
                 </div>
                 <ul className="space-y-1">
                   {PERSONALITIES.filter(p => p.core === core.id).map(p => (
@@ -80,7 +74,7 @@ export function PersonalityDialogProvider({ children }: { children: ReactNode })
                           : "border-transparent hover:border-cyan-400/30 hover:bg-cyan-400/5",
                       )}
                     >
-                      <span className="min-w-[6.5rem] text-purple-200">
+                      <span className="min-w-[6.5rem] text-white">
                         {p.zh}
                         <span className="mono text-[11px] text-muted-foreground ml-1.5">{p.en}</span>
                       </span>
