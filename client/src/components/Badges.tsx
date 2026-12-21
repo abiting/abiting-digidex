@@ -63,7 +63,7 @@ export function ReqChips({ reqs, max = 99, className }: { reqs: Req[]; max?: num
             {r.parts.map((pt, j) => (
               <span key={j} className="inline-flex items-center gap-1">
                 {j > 0 && <span className="text-fuchsia-300/70">＋</span>}
-                <span className="px-1 text-purple-200 bg-purple-400/15 border border-purple-400/40" title={`個性 ${pt.pen}`}>{pt.pzh}</span>
+                <span className="px-1 text-[9px] leading-[1.35] text-purple-200 bg-purple-400/15 border border-purple-400/40" title={`個性 ${pt.pen}`}>{pt.pzh}</span>
                 <span>{pt.zh}</span>
               </span>
             ))}
