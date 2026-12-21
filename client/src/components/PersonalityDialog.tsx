@@ -1,5 +1,5 @@
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { CORES, PERSONALITIES, STAT_ZH, personalityByEn, type CoreId, type StatKey } from "@/data/personalities";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { CORES, PERSONALITIES, STAT_ZH, type CoreId, type StatKey } from "@/data/personalities";
 import { cn } from "@/lib/utils";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -41,7 +41,6 @@ export function PersonalityDialogProvider({ children }: { children: ReactNode })
     setEn(next ?? null);
     setIsOpen(true);
   }, []);
-  const current = en ? personalityByEn(en) : undefined;
   const listRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!isOpen || !en) return;
@@ -59,24 +58,14 @@ export function PersonalityDialogProvider({ children }: { children: ReactNode })
           <div className="px-5 pt-5 pb-3 border-b border-cyan-400/20">
             <p className="mono text-[11px] tracking-[0.25em] text-fuchsia-300">PERSONALITY MATRIX</p>
             <DialogTitle className="mt-1 text-xl font-bold text-cyan-50">個性加成表</DialogTitle>
-            <DialogDescription className="mt-1.5 text-sm text-muted-foreground">
-              基礎個性決定升級時哪些能力長得比較快，每種個性一個主能力、一個副能力
-            </DialogDescription>
-            {current && (
-              <p className="mt-2 text-sm">
-                目前檢視：<span className="text-purple-200 font-medium">{current.zh}</span>
-                <span className="mono text-muted-foreground ml-1.5">{current.en}</span>
-              </p>
-            )}
           </div>
 
-          <div ref={listRef} className="overflow-y-auto px-3 py-3">
+          <div ref={listRef} className="overflow-y-auto px-3 py-3 border-t border-cyan-400/20">
             {CORES.map(core => (
               <div key={core.id} className="mb-3 last:mb-0">
                 <div className="flex items-baseline gap-2 px-2 py-1.5">
                   <span className={cn("mono text-sm font-bold", CORE_COLOR[core.id])}>{core.zh}</span>
-                  <span className="mono text-[11px] text-muted-foreground">{core.en} · 主 {STAT_ZH[core.stat]}</span>
-                  <span className="mono text-[11px] text-muted-foreground/70 ml-auto">{core.bond}</span>
+                  <span className="mono text-[11px] text-muted-foreground">{core.en}</span>
                 </div>
                 <ul className="space-y-1">
                   {PERSONALITIES.filter(p => p.core === core.id).map(p => (
@@ -103,9 +92,7 @@ export function PersonalityDialogProvider({ children }: { children: ReactNode })
             ))}
           </div>
 
-          <p className="px-5 py-3 border-t border-cyan-400/20 mono text-[11px] leading-relaxed text-muted-foreground">
-            數值為每次升級時加在成長量上的加成（社群測試）・羈絆技能「極致」可再加成該個性的主副能力
-          </p>
+
         </DialogContent>
       </Dialog>
     </PersonalityCtx.Provider>
