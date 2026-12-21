@@ -442,10 +442,10 @@ html.light .glitch::before, html.light .glitch::after { mix-blend-mode: normal; 
 @media (prefers-reduced-motion: reduce) { .ad-img, .ad-glitch-bars { animation: none !important } }
 
 /* ============ 官網 Abiting 像素 logo（頁尾） ============ */
-.abi-pxl, .abi-pxl:hover, .abi-pxl:focus, .abi-pxl:visited { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 8px; text-decoration: none !important; border: 0; background: none }
+.abi-pxl, .abi-pxl:hover, .abi-pxl:focus, .abi-pxl:visited { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 6px 4px; text-decoration: none !important; border: 0; background: none }
 .abi-pxl:focus-visible { outline: 2px solid #8b5cf6; outline-offset: 2px; border-radius: 6px }
-.abi-pxl-row { display: flex; gap: 10px; perspective: 400px }
-.abi-pxl-row span { display: inline-block; font-family: "Press Start 2P", monospace; font-size: 18px; line-height: 1; font-weight: 400; color: #dff6ff; -webkit-font-smoothing: none; animation: abi-pxl-spin 3s ease-in-out infinite, abi-pxl-glow 6s ease-in-out infinite }
+.abi-pxl-row { display: flex; gap: 7px; perspective: 400px }
+.abi-pxl-row span { display: inline-block; font-family: "Press Start 2P", monospace; font-size: 14px; line-height: 1; font-weight: 400; color: #dff6ff; -webkit-font-smoothing: none; animation: abi-pxl-spin 3s ease-in-out infinite, abi-pxl-glow 6s ease-in-out infinite }
 .abi-pxl-row span:nth-child(1) { animation-delay: 0s, 0s }
 .abi-pxl-row span:nth-child(2) { animation-delay: .15s, -.8s }
 .abi-pxl-row span:nth-child(3) { animation-delay: .3s, -1.6s }
@@ -461,5 +461,5 @@ html.light .glitch::before, html.light .glitch::after { mix-blend-mode: normal; 
   33% { text-shadow: 0 0 4px rgba(139,92,246,.9), 0 0 10px rgba(192,132,252,.7), 0 0 18px rgba(192,132,252,.45) }
   66% { text-shadow: 0 0 4px rgba(34,211,238,.85), 0 0 10px rgba(59,130,246,.7), 0 0 18px rgba(59,130,246,.45) }
 }
-@media (max-width: 600px) { .abi-pxl { gap: 4px; padding: 6px 4px } .abi-pxl-row { gap: 6px } .abi-pxl-row span { font-size: 12px } .abi-pxl-sub { font-size: 12px; letter-spacing: 3px } }
+@media (max-width: 600px) { .abi-pxl-row { gap: 5px } .abi-pxl-row span { font-size: 11px } }
 @media (prefers-reduced-motion: reduce) { .abi-pxl-row span { animation: none; text-shadow: 0 0 4px rgba(99,102,241,.9), 0 0 10px rgba(139,92,246,.6) } }

@@ -15,9 +15,6 @@ export default function AbitingLogo() {
           <span key={i}>{c}</span>
         ))}
       </span>
-      <span className="abi-pxl-sub" aria-hidden>
-        阿比丁的第二個家
-      </span>
     </a>
   );
 }
