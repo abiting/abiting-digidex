@@ -21,7 +21,7 @@ if (!siteUrl) {
 const data = JSON.parse(fs.readFileSync(path.join(root, "client/src/data/digimon.json"), "utf8"));
 const bySlug = Object.fromEntries(data.map(m => [m.slug, m]));
 const SITE = "Abiting's DigiDex";
-const GAME = "《數碼寶貝物語：時空異客》";
+const GAME = "《數碼寶貝物語 時空異客》";
 
 const esc = s =>
   String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -137,7 +137,7 @@ const compareHtml = simplePage("compare/", {
 const aboutHtml = simplePage("about/", {
   title: `資料來源與說明｜${SITE} 時空異客圖鑑`,
   description: clamp(`Abiting's DigiDex 的資料來源（玩家社群資料、DAPI、繁體中文數碼寶貝維基）、名稱與譯名說明、已知限制與版權聲明。`),
-  body: `        <h1>資料來源與說明</h1>\n        <p>${SITE} 的資料來自玩家社群整理的《數碼寶貝物語：時空異客》數碼獸資料、DAPI（digi-api.com）與繁體中文數碼寶貝維基。中文名以社群譯名為準，英文名為官方本地化名稱；個別 DLC 角色譯名可能與遊戲內不同。</p>\n        <p><a href="${esc(url(""))}">回到全圖鑑</a></p>`,
+  body: `        <h1>資料來源與說明</h1>\n        <p>${SITE} 的資料來自玩家社群整理的《數碼寶貝物語 時空異客》數碼獸資料、DAPI（digi-api.com）與繁體中文數碼寶貝維基。中文名以社群譯名為準，英文名為官方本地化名稱；個別 DLC 角色譯名可能與遊戲內不同。</p>\n        <p><a href="${esc(url(""))}">回到全圖鑑</a></p>`,
 });
 
 const favoritesHtml = simplePage("favorites/", {
