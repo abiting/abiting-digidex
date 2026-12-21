@@ -60,7 +60,6 @@ export function ReqChips({ reqs, max = 99, className }: { reqs: Req[]; max?: num
             title={`原文：${r.raw}\n${r.zh}`}
             className="mono text-[11px] px-1.5 py-0.5 border text-fuchsia-300 border-fuchsia-400/30 bg-black/30 inline-flex items-center gap-1 flex-wrap"
           >
-            DNA
             {r.parts.map((pt, j) => (
               <span key={j} className="inline-flex items-center gap-1">
                 {j > 0 && <span className="text-fuchsia-300/70">＋</span>}

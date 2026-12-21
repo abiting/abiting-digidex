@@ -89,7 +89,8 @@ export function reqShort(r: Req): string {
   if (r.k === "stat" && r.v != null) return `${STAT_ZH[r.stat ?? ""] ?? r.stat} ${r.v}`;
   if (r.k === "rank" && r.v != null) return `幹員 LV${r.v}`;
   if (r.k === "talent" && r.v != null) return `才能 ${r.v}`;
-  if (r.k === "bonds" && r.v != null) return r.zh;
+  if (r.k === "item") return r.zh.replace(/^需要道具：\s*/, "");
+  if (r.k === "dna") return r.zh.replace(/^DNA 合體進化：\s*/, "");
   return r.zh;
 }
 
