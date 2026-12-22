@@ -1,4 +1,5 @@
 import { BY_SLUG, FROM, STAGE_ORDER, type Edge, type Mon } from "@/lib/data";
+import { enSub } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Link } from "wouter";
 import { AttrChip, MonThumb, ReqChips, StageChip } from "./Badges";
@@ -25,7 +26,7 @@ function MiniCard({ m, reqs, caption }: { m: Mon; reqs?: Edge["reqs"]; caption?:
         <MonThumb m={m} size={52} />
         <div className="min-w-0">
           <div className="display text-[13px] font-semibold text-cyan-50 truncate group-hover:text-white leading-tight">{m.zh}</div>
-          <div className="mono text-[10px] text-muted-foreground truncate">{m.en}</div>
+          {enSub(m.zh, m.en) && <div className="mono text-[10px] text-muted-foreground truncate">{m.en}</div>}
         </div>
       </div>
       <div className="flex flex-wrap gap-1">
@@ -98,7 +99,7 @@ export default function RouteBoard({ mon }: { mon: Mon }) {
           <MonThumb m={mon} size={132} />
         </div>
         <div className="display mt-3 text-lg font-bold text-white leading-tight">{mon.zh}</div>
-        <div className="mono text-[11px] text-muted-foreground">{mon.en}</div>
+        {enSub(mon.zh, mon.en) && <div className="mono text-[11px] text-muted-foreground">{mon.en}</div>}
         <div className="flex flex-wrap justify-center gap-1 mt-2">
           <StageChip m={mon} className="!text-[10px] !px-1.5 !py-1" />
           <AttrChip m={mon} className="!text-[10px] !px-1.5 !py-1" />

@@ -3,6 +3,7 @@ import LineageTree from "@/components/LineageTree";
 import EndingsPanel from "@/components/EndingsPanel";
 import RouteBoard from "@/components/RouteBoard";
 import { BY_SLUG, MONS, STAT_KEYS, STAT_ZH, STAGE_ORDER, ancestors, descendants, terminalForms, type Mon } from "@/lib/data";
+import { enSub } from "@/lib/data";
 import NotFound from "@/pages/NotFound";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect } from "react";
@@ -45,7 +46,7 @@ export default function DexDetail() {
   };
 
   useEffect(() => {
-    if (mon) document.title = `${mon.zh} ${mon.en}｜Abiting's DigiDex 時空異客圖鑑`;
+    if (mon) document.title = `${mon.zh}${enSub(mon.zh, mon.en) ? " " + mon.en : ""}｜Abiting's DigiDex 時空異客圖鑑`;
     // 離開時不清除標題，由 Layout 依下一個頁面設定
   }, [mon]);
 
@@ -89,7 +90,7 @@ export default function DexDetail() {
             <div className="min-w-0">
               <p className="mono text-[11px] tracking-[0.25em] text-fuchsia-300">FIELD GUIDE ENTRY #{String(mon.num).padStart(3, "0")}</p>
               <h1 className="display text-4xl md:text-5xl font-bold text-cyan-50 leading-tight mt-1">{mon.zh}</h1>
-              <p className="mono text-lg md:text-xl text-cyan-200/90 mt-1 break-words">{mon.en}</p>
+              {enSub(mon.zh, mon.en) && <p className="mono text-lg md:text-xl text-cyan-200/90 mt-1 break-words">{mon.en}</p>}
             </div>
           </div>
 

@@ -1,4 +1,5 @@
 import { BY_SLUG, buildTree, type Mon, type TreeNode } from "@/lib/data";
+import { enSub } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { ChevronDown, ChevronRight, RotateCcw } from "lucide-react";
 import { useMemo, useState } from "react";
@@ -28,7 +29,7 @@ function Row({ node, current, open, onToggle, childrenCount }: { node: TreeNode;
           <MonThumb m={m} size={44} />
           <span className="min-w-0">
             <span className="display block text-sm font-semibold text-cyan-50 truncate group-hover:text-white">{m.zh}</span>
-            <span className="mono block text-[10px] text-muted-foreground truncate">{m.en}</span>
+            {enSub(m.zh, m.en) && <span className="mono block text-[10px] text-muted-foreground truncate">{m.en}</span>}
           </span>
         </Link>
       </div>

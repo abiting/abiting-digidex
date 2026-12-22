@@ -82,6 +82,9 @@ export function matches(m: Mon, q: string) {
 /** Vite base URL (ends with "/"); "/" on Manus, "/<repo>/" on GitHub Pages project sites. */
 export const BASE: string = import.meta.env.BASE_URL || "/";
 export const asset = (path: string) => BASE + path.replace(/^\//, "");
+/** 遊戲內名稱為英文時，不重複顯示英文 */
+export const enSub = (zh: string, en: string) => (en === zh ? null : en);
+
 export const imgUrl = (m: Mon) => (m.img ? asset(`digimon/${m.slug}.webp`) : null);
 
 /** Minimal requirement summary for compact chips. */

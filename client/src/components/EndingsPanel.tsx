@@ -1,4 +1,5 @@
 import { BY_SLUG, pathsTo, terminalForms, type Mon } from "@/lib/data";
+import { enSub } from "@/lib/data";
 import { useMemo, useState } from "react";
 import { Link } from "wouter";
 import { MonThumb } from "./Badges";
@@ -28,7 +29,7 @@ export default function EndingsPanel({ root }: { root: Mon }) {
         </span>
         <span className="flex -space-x-2 ml-auto">
           {ends.slice(0, 6).map(t => (
-            <span key={t.slug} className="ring-2 ring-[#0a111a] bg-[#0a111a]" title={`${t.zh} ${t.en}`}>
+            <span key={t.slug} className="ring-2 ring-[#0a111a] bg-[#0a111a]" title={enSub(t.zh, t.en) ?? t.zh}>
               <MonThumb m={t} size={34} />
             </span>
           ))}

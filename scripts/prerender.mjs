@@ -77,9 +77,9 @@ function monPage(m) {
   const parents = parentsOf(m.slug);
   const descs = m.into.map(e => bySlug[e.slug]).filter(Boolean);
   const desc = clamp(
-    `${m.zh}（${m.en}）是${GAME}的${m.stageZh}・${m.attrZh ?? "無屬性"}數碼獸。收錄 Lv.99 能力值、進化條件，可由 ${parents.length} 隻數碼獸進化而來，可進化成 ${m.into.length} 隻。`,
+    `${m.zh}${m.zh === m.en ? "" : `（${m.en}）`}是${GAME}的${m.stageZh}・${m.attrZh ?? "無屬性"}數碼獸。收錄 Lv.99 能力值、進化條件，可由 ${parents.length} 隻數碼獸進化而來，可進化成 ${m.into.length} 隻。`,
   );
-  const title = clamp(`${m.zh} ${m.en}｜${m.stageZh}・${m.attrZh ?? "無屬性"}｜${SITE} 時空異客圖鑑`, 60 + 40);
+  const title = clamp(`${m.zh}${m.zh === m.en ? "" : " " + m.en}｜${m.stageZh}・${m.attrZh ?? "無屬性"}｜${SITE} 時空異客圖鑑`, 60 + 40);
   const canonical = url(`dex/${m.slug}/`);
 
   const stats = Object.entries(m.stats)

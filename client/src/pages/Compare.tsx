@@ -1,5 +1,6 @@
 import { AttrChip, MonThumb, StageChip, TraitChip } from "@/components/Badges";
 import { BY_SLUG, MONS, STAT_KEYS, STAT_ZH, matches, type Mon } from "@/lib/data";
+import { enSub } from "@/lib/data";
 import { compareStore, useCompare } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { Plus, X } from "lucide-react";
@@ -29,7 +30,7 @@ function Picker({ onPick }: { onPick: (m: Mon) => void }) {
                 <MonThumb m={m} size={36} />
                 <span className="min-w-0 flex-1">
                   <span className="display block text-sm text-cyan-50 truncate">{m.zh}</span>
-                  <span className="mono block text-[10px] text-muted-foreground truncate">{m.en} · #{String(m.num).padStart(3, "0")}</span>
+                  <span className="mono block text-[10px] text-muted-foreground truncate">{enSub(m.zh, m.en) ? m.en + " · " : ""}#{String(m.num).padStart(3, "0")}</span>
                 </span>
                 <Plus className="h-4 w-4 text-cyan-300" />
               </button>
@@ -77,7 +78,7 @@ export default function Compare() {
                   <MonThumb m={m} size={64} />
                   <span className="min-w-0">
                     <span className="display block font-semibold text-cyan-50 truncate" style={{ color: COLORS[i] }}>{m.zh}</span>
-                    <span className="mono block text-[10px] text-muted-foreground truncate">{m.en}</span>
+                    {enSub(m.zh, m.en) && <span className="mono block text-[10px] text-muted-foreground truncate">{m.en}</span>}
                     <span className="flex gap-1 mt-1">
                       <StageChip m={m} className="!text-[10px] !px-1.5 !py-1" />
                       <AttrChip m={m} className="!text-[10px] !px-1.5 !py-1" />

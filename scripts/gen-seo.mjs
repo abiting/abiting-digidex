@@ -85,7 +85,7 @@ const graph = {
       itemListElement: data.map(m => ({
         "@type": "ListItem",
         position: m.num,
-        name: `${m.zh} ${m.en}`,
+        name: m.zh === m.en ? m.zh : `${m.zh} ${m.en}`,
         url: abs(`/dex/${m.slug}`),
       })),
     },
@@ -99,7 +99,7 @@ ${JSON.stringify(graph, null, 2)}
 const links = data
   .map(
     m =>
-      `        <li><a href="/dex/${m.slug}">${esc(m.zh)} ${esc(m.en)}</a>（${esc(m.stageZh)}・${esc(m.attrZh ?? "無屬性")}）</li>`,
+      `        <li><a href="/dex/${m.slug}">${esc(m.zh)}${m.zh === m.en ? "" : " " + esc(m.en)}</a>（${esc(m.stageZh)}・${esc(m.attrZh ?? "無屬性")}）</li>`,
   )
   .join("\n");
 
