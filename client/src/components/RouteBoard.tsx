@@ -74,9 +74,9 @@ export default function RouteBoard({ mon }: { mon: Mon }) {
     <div className="grid gap-4 lg:gap-5 lg:grid-cols-[minmax(0,0.9fr)_auto_minmax(0,1.7fr)] items-start">
       {/* parents */}
       <div className="route-col">
-        <div className="slabel mb-3">可由以下進化而來 · {parents.length}</div>
+        <div className="slabel mb-3">可由以下進化而來</div>
         {parents.length === 0 ? (
-          <div className="panel p-4 mono text-xs text-muted-foreground">本作資料中沒有「進化成這隻」的前置數碼獸</div>
+          <div className="panel p-4 mono text-xs text-muted-foreground">這是進化路線的起點</div>
         ) : (
           <div className="space-y-4">
             {parentGroups.map(([stage, items]) => (
@@ -111,7 +111,7 @@ export default function RouteBoard({ mon }: { mon: Mon }) {
 
       {/* children */}
       <div className="route-col">
-        <div className="slabel mb-3">可進化成 · {kids.length}</div>
+        <div className="slabel mb-3">可進化成</div>
         {kids.length === 0 ? (
           <div className="panel p-4 mono text-xs text-muted-foreground">這是進化路線的終點</div>
         ) : (

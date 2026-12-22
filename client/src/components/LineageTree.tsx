@@ -57,7 +57,7 @@ export default function LineageTree({ root }: { root: Mon }) {
   });
 
   if (!nodes.length) {
-    return <p className="mono text-xs text-muted-foreground p-4 panel">本作資料中，這隻數碼獸沒有可進化的路線</p>;
+    return <p className="mono text-xs text-muted-foreground p-4 panel">已經無法再進化了</p>;
   }
 
   const allOpen = (on: boolean) => {

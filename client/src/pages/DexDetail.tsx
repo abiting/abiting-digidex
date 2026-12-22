@@ -144,7 +144,7 @@ export default function DexDetail() {
       {/* route board */}
       <section className="mb-10">
         <div className="mb-4">
-          <div className="slabel">EVOLUTION ROUTE · 進化路線圖</div>
+          <div className="slabel">進化路線圖</div>
         </div>
         <RouteBoard mon={mon} />
       </section>
@@ -154,24 +154,11 @@ export default function DexDetail() {
 
       {/* lineage tree */}
       <section className="mb-10">
-        <div className="slabel mb-3">FULL LINEAGE · 完整進化血脈</div>
+        <div className="slabel mb-3">完整進化血脈</div>
         <LineageTree root={mon} />
       </section>
 
-      {/* ancestors */}
-      {anc.length > 0 && (
-        <section className="mb-6">
-          <div className="slabel mb-3">ANCESTRY · 可進化成這隻的來源路線 · {anc.length}</div>
-          <div className="flex flex-wrap gap-2">
-            {anc.map(a => (
-              <Link key={a.slug} href={`/dex/${a.slug}`} className="mono text-[11px] px-2 py-1.5 border border-border hover:border-cyan-400/50 text-muted-foreground hover:text-cyan-200 cut-sm">
-                <span className="text-cyan-300/80">#{String(a.num).padStart(3, "0")}</span> {a.zh}
-                <span className="opacity-50 ml-1">{a.stageZh}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
+      {/* ancestors — 暫時隱藏，資料（anc）保留 */}
     </div>
   );
 }
