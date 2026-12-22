@@ -1,6 +1,6 @@
 import { asset } from "@/lib/data";
 import { cn } from "@/lib/utils";
-import { Pause, Play, X } from "lucide-react";
+import { Pause, Play, Repeat, X } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
@@ -31,18 +31,25 @@ export default function MusicPlayer({ children }: { children: ReactNode }) {
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [dur, setDur] = useState(0);
+  const [loop, setLoop] = useState(true);
+  const loopRef = useRef(true);
+  useEffect(() => {
+    loopRef.current = loop;
+    if (audio.current) audio.current.loop = loop;
+  }, [loop]);
 
   const getAudio = useCallback(() => {
     if (!audio.current) {
       const a = new Audio(SRC);
       a.preload = "metadata";
+      a.loop = loopRef.current;
       a.addEventListener("timeupdate", () => setTime(a.currentTime));
       a.addEventListener("loadedmetadata", () => setDur(a.duration));
       a.addEventListener("play", () => setPlaying(true));
       a.addEventListener("pause", () => setPlaying(false));
       a.addEventListener("ended", () => {
         a.currentTime = 0;
-        setOpen(false);
+        if (!loopRef.current) setPlaying(false);
       });
       audio.current = a;
     }
@@ -61,14 +68,8 @@ export default function MusicPlayer({ children }: { children: ReactNode }) {
     if (a.paused) a.play().catch(() => undefined);
   }, [getAudio]);
 
-  const close = useCallback(() => {
-    setOpen(false);
-    const a = audio.current;
-    if (a) {
-      a.pause();
-      a.currentTime = 0;
-    }
-  }, []);
+  // 關閉面板時繼續播放，要暫停就再進面板按暫停
+  const close = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
     if (!open) return;
@@ -123,7 +124,7 @@ export default function MusicPlayer({ children }: { children: ReactNode }) {
             </div>
 
             <div className="ad-copy relative px-5 pt-4 pb-5">
-              <div className="slabel mb-2">片尾曲 // 數碼寶貝 04</div>
+              <div className="slabel mb-2">數碼寶貝 04 // 片尾曲</div>
               <div className="mt-1 flex gap-4 items-start">
                 <div className="min-w-0 flex-1">
                   <p className="display text-xl sm:text-2xl font-bold text-cyan-50">an Endless tale</p>
@@ -172,11 +173,29 @@ export default function MusicPlayer({ children }: { children: ReactNode }) {
                   onClick={toggle}
                   aria-label={playing ? "暫停" : "播放"}
                   className={cn(
-                    "h-12 w-12 shrink-0 flex items-center justify-center rounded-full border transition-colors",
-                    "bg-cyan-400/15 border-cyan-300/70 text-cyan-100 hover:bg-cyan-400/30",
+                    "relative h-12 w-12 shrink-0 flex items-center justify-center rounded-full border transition-colors",
+                    playing
+                      ? "bg-emerald-400/20 border-emerald-300/80 text-emerald-50 shadow-[0_0_14px_rgba(52,211,153,.45)]"
+                      : "bg-cyan-400/10 border-cyan-300/40 text-cyan-100/70 hover:bg-cyan-400/25",
                   )}
                 >
                   {playing ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 translate-x-[1px]" />}
+                  <span className={cn("mp-led", playing ? "on" : "off")} aria-hidden />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setLoop(v => !v)}
+                  aria-label={loop ? "關閉重複播放" : "開啟重複播放"}
+                  aria-pressed={loop}
+                  title={loop ? "重複播放：開" : "重複播放：關"}
+                  className={cn(
+                    "h-9 w-9 shrink-0 flex items-center justify-center rounded-full border transition-colors",
+                    loop
+                      ? "bg-fuchsia-400/20 border-fuchsia-300/70 text-fuchsia-100 shadow-[0_0_10px_rgba(232,121,249,.4)]"
+                      : "border-cyan-300/30 text-cyan-100/50 hover:text-cyan-100",
+                  )}
+                >
+                  <Repeat className="h-4 w-4" />
                 </button>
                 <span className="mono text-xs text-cyan-200/80 tabular-nums">
                   {fmt(time)} / {fmt(dur)}

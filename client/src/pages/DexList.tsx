@@ -177,7 +177,7 @@ export default function DexList() {
           onClick={player.open}
           aria-label="播放 an Endless tale"
           title="播放 an Endless tale"
-          className="xl:hidden absolute right-0 top-4 h-14 w-14 rounded-full overflow-hidden ring-1 ring-cyan-300/50 shadow-[0_0_14px_rgba(53,230,255,.35)]"
+          className="xl:hidden absolute right-3 top-5 h-12 w-12 rounded-full overflow-hidden ring-1 ring-cyan-300/50 shadow-[0_0_14px_rgba(53,230,255,.35)]"
         >
           <span className="disc block h-full w-full" data-on={player.playing ? "1" : "0"}>
             <img src={asset("hero-04-cd.webp")} alt="" width={400} height={400} className="h-full w-full object-cover" />

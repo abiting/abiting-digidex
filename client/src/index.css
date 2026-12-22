@@ -589,3 +589,10 @@ a:hover > .album-cover img { transform: scale(1.04) }
   animation: disc-spin 3s linear infinite; animation-play-state: paused;
 }
 .cd[data-on="1"] { animation-play-state: running }
+.mp-led {
+  position: absolute; right: -2px; top: -2px; width: 9px; height: 9px; border-radius: 9999px;
+  background: #22c55e; box-shadow: 0 0 8px 2px rgba(34,197,94,.85), 0 0 0 1.5px #05090f;
+}
+.mp-led.on { animation: mp-led 1.6s ease-in-out infinite }
+.mp-led.off { background: #1e3a2f; box-shadow: 0 0 0 1.5px #05090f }
+@keyframes mp-led { 50% { opacity: .55 } }
