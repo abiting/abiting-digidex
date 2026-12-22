@@ -76,8 +76,8 @@ export default function Layout({ children }: { children: ReactNode }) {
                       : "border-transparent text-muted-foreground hover:text-cyan-200 hover:border-border",
                   )}
                 >
-                  <span className="opacity-50 mr-1.5 hidden lg:inline">{n.code}</span>
                   {n.label}
+                  <span className="opacity-50 ml-1.5 hidden lg:inline">{n.code}</span>
                   {badge > 0 && (
                     <span className="ml-1.5 inline-flex min-w-4 h-4 items-center justify-center bg-fuchsia-400 text-[#05090f] text-[10px] px-1">
                       {badge}
