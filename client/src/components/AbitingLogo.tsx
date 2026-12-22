@@ -8,7 +8,7 @@ export default function AbitingLogo() {
       href="https://abiting.cc"
       target="_blank"
       rel="me noopener"
-      aria-label="ABITING 阿比丁的第二個家 首頁"
+      aria-label="阿比丁官網 abiting.cc"
     >
       <span className="abi-pxl-row" aria-hidden>
         {LETTERS.map((c, i) => (
