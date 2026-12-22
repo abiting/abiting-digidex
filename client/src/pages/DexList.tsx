@@ -251,21 +251,25 @@ export default function DexList() {
             href="https://manus.im/invitation/TWNEAQT6C9EW6?utm_source=invitation&utm_medium=social&utm_campaign=copy_link"
             target="_blank"
             rel="noopener noreferrer"
-            className="manus-banner hidden lg:block cut-sm overflow-hidden"
+            className="manus-banner relative hidden lg:block cut-sm overflow-hidden"
           >
+            <span className="ad-badge">廣告</span>
             <img src={asset("manus-banner.webp")} alt="數碼寶貝圖鑑" width={480} height={640} loading="lazy" className="block w-full h-auto" />
+          </a>
+
+          <a
+            href="https://manus.im/invitation/TWNEAQT6C9EW6?utm_source=invitation&utm_medium=social&utm_campaign=copy_link"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="manus-banner relative block lg:hidden cut-sm overflow-hidden"
+          >
+            <span className="ad-badge">廣告</span>
+            <img src={asset("manus-banner-m.webp")} alt="數碼寶貝圖鑑" width={1100} height={619} loading="lazy" className="block w-full h-auto" />
           </a>
         </aside>
 
         {/* results */}
-        <a
-          href="https://manus.im/invitation/TWNEAQT6C9EW6?utm_source=invitation&utm_medium=social&utm_campaign=copy_link"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="manus-banner cut-sm overflow-hidden lg:hidden mx-auto block w-[245px] -mt-1 mb-1"
-        >
-          <img src={asset("manus-banner.webp")} alt="數碼寶貝圖鑑" width={480} height={640} loading="lazy" className="block w-full h-auto" />
-        </a>
+
         <section>
           <div className="flex items-center justify-between mb-3">
             <span className="mono text-xs text-muted-foreground">

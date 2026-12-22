@@ -96,6 +96,7 @@ export default function AdModal() {
               height={655}
               className="ad-img block w-full h-auto aspect-[3/2] object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             />
+            <span className="ad-badge">廣告</span>
             <div className="ad-shade pointer-events-none absolute inset-0" aria-hidden />
             <div className="ad-scanlines pointer-events-none absolute inset-0" aria-hidden />
             <div className="ad-glitch-bars pointer-events-none absolute inset-0" aria-hidden />
