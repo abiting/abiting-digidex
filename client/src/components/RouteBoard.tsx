@@ -78,15 +78,17 @@ export default function RouteBoard({ mon }: { mon: Mon }) {
         {parents.length === 0 ? (
           <div className="panel p-4 mono text-xs text-muted-foreground">這是進化路線的起點</div>
         ) : (
-          <div className="space-y-4">
-            {parentGroups.map(([stage, items]) => (
-              <div key={stage}>
-                <StageLabel zh={stage} n={items.length} />
-                <div className="space-y-2">
-                  {items.map(({ m, reqs }) => <MiniCard key={m.slug} m={m} reqs={reqs} caption="成為本體所需條件" />)}
+          <div className="overflow-x-auto no-scrollbar -mx-1 px-1 pb-2">
+            <div className="flex gap-4 min-w-max">
+              {parentGroups.map(([stage, items]) => (
+                <div key={stage} className="w-[230px] shrink-0">
+                  <StageLabel zh={stage} n={items.length} />
+                  <div className="space-y-2">
+                    {items.map(({ m, reqs }) => <MiniCard key={m.slug} m={m} reqs={reqs} caption="成為本體所需條件" />)}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         )}
       </div>
