@@ -13,18 +13,18 @@ by = {}
 for m in mons:
     by[norm(m["en"])] = m["slug"]; by[norm(m["slug"])] = m["slug"]
 ALIASES = {
-    "bacchusmon-dm": "bacchusmon-drunk-mode", "beelzemon-bm": "beelzebumon-blast-mode",
+    "bacchusmon-dm": "bacchusmon-drunk-mode", "beelzemon-bm": "beelzemon-blast-mode",
     "belphemon-rm": "belphemon-rage-mode", "belphemon-sm": "belphemon-sleep-mode",
     "chronomon-dm": "chronomon-destroy-mode", "chronomon-hm": "chronomon-holy-mode",
-    "craniamon-plus-enbarrmon": "enbarrmon-craniummon", "gallantmon-cm": "dukemon-crimson-mode",
+    "craniamon-plus-enbarrmon": "craniamon-enbarrmon", "gallantmon-cm": "gallantmon-crimson-mode",
     "imperialdramon-dm": "imperialdramon-dragon-mode", "imperialdramon-fm": "imperialdramon-fighter-mode",
     "imperialdramon-pm": "imperialdramon-paladin-mode", "junomon-hm": "junomon-hysteric-mode",
-    "jupitermon-wm": "jupitermon-wrath-mode", "leopardmon-lm": "duftmon-leopard-mode",
+    "jupitermon-wm": "jupitermon-wrath-mode", "leopardmon-lm": "leopardmon-leopard-mode",
     "lucemon-cm": "lucemon-falldown-mode", "lucemon-sm": "lucemon-satan-mode",
-    "miragegaogamon-bm": "mirage-gaogamon-burst-mode", "omnimon-mm": "omnimon-merciful-mode",
-    "ravemon-bm": "ravmon-burst-mode", "rosemon-bm": "rosemon-burst-mode",
-    "shinegreymon-bm": "shine-greymon-burst-mode", "titamon-plus-skullbaluchimon": "titamon-skull-baluchimon",
-    "cerberusmon-wm": "cerberumon-werewolf-mode",
+    "miragegaogamon-bm": "miragegaogamon-burst-mode", "omnimon-mm": "omnimon-merciful-mode",
+    "ravemon-bm": "ravemon-burst-mode", "rosemon-bm": "rosemon-burst-mode",
+    "shinegreymon-bm": "shinegreymon-burst-mode", "titamon-plus-skullbaluchimon": "titamon-skullbaluchimon",
+    "cerberusmon-wm": "cerberusmon-werewolf-mode",
 }
 src = sys.argv[1]; dry = "--dry" in sys.argv
 files = [f for f in glob.glob(f"{src}/**/*", recursive=True) if os.path.isfile(f) and "/__MACOSX/" not in f and not os.path.basename(f).startswith("._")]
