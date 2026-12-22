@@ -78,10 +78,10 @@ export default function RouteBoard({ mon }: { mon: Mon }) {
         {parents.length === 0 ? (
           <div className="panel p-4 mono text-xs text-muted-foreground">這是進化路線的起點</div>
         ) : (
-          <div className="overflow-x-auto no-scrollbar -mx-1 px-1 pb-2">
-            <div className="flex gap-4 min-w-max">
+          <div className="lg:overflow-x-auto no-scrollbar lg:-mx-1 lg:px-1 pb-2">
+            <div className="flex flex-col lg:flex-row gap-4 lg:min-w-max">
               {parentGroups.map(([stage, items]) => (
-                <div key={stage} className="w-[260px] shrink-0">
+                <div key={stage} className="w-full lg:w-[260px] shrink-0">
                   <StageLabel zh={stage} n={items.length} />
                   <div className="space-y-2">
                     {items.map(({ m, reqs }) => <MiniCard key={m.slug} m={m} reqs={reqs} caption="成為本體所需條件" />)}
@@ -113,10 +113,10 @@ export default function RouteBoard({ mon }: { mon: Mon }) {
         {kids.length === 0 ? (
           <div className="panel p-4 mono text-xs text-muted-foreground">這是進化路線的終點</div>
         ) : (
-          <div className="overflow-x-auto no-scrollbar -mx-1 px-1 pb-2">
-            <div className="flex gap-4 min-w-max">
+          <div className="lg:overflow-x-auto no-scrollbar lg:-mx-1 lg:px-1 pb-2">
+            <div className="flex flex-col lg:flex-row gap-4 lg:min-w-max">
               {kidGroups.map(([stage, items]) => (
-                <div key={stage} className="w-[260px] shrink-0">
+                <div key={stage} className="w-full lg:w-[260px] shrink-0">
                   <StageLabel zh={stage} n={items.length} />
                   <div className="space-y-2">
                     {items.map(({ m, reqs }) => <MiniCard key={m.slug} m={m} reqs={reqs} caption="進化條件" />)}
