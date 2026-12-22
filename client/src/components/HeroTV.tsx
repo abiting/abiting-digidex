@@ -6,7 +6,7 @@ import type { RefObject } from "react";
  */
 export default function HeroTV({ tvRef }: { tvRef: RefObject<HTMLDivElement | null> }) {
   return (
-    <div ref={tvRef} className="tv04 hidden xl:block absolute right-[200px] min-[1360px]:right-[240px] top-8 w-[260px] min-[1360px]:w-[290px]">
+    <div ref={tvRef} className="tv04 hidden xl:block absolute right-[120px] min-[1360px]:right-[150px] top-8 w-[260px] min-[1360px]:w-[290px]">
       <div className="tv04-screen">
         <img src={asset("hero-04.webp")} alt="數碼寶貝物語時空異客進化路線" width={760} height={519} loading="eager" draggable={false} className="tv04-img" />
         <span className="tv04-sweep" />
