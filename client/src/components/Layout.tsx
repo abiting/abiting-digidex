@@ -16,7 +16,7 @@ const NAV = [
 
 const SITE = "Abiting's DigiDex";
 const PAGE_TITLE: Record<string, string> = {
-  "/": `《數碼寶貝物語 時空異客》圖鑑｜${MONS.length} 隻數碼獸·進化條件·個性加成`,
+  "/": `《數碼寶貝物語 時空異客》圖鑑｜${MONS.length} 隻數碼獸・進化條件・個性加成`,
   "/compare": "數碼獸能力值比較｜Abiting's DigiDex 時空異客圖鑑",
   "/favorites": "我的收藏｜Abiting's DigiDex 時空異客圖鑑",
   "/about": "資料來源與說明｜Abiting's DigiDex 時空異客圖鑑",
