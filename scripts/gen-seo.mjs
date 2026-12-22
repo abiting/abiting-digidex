@@ -23,6 +23,15 @@ const graph = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": (SITE_URL ? SITE_URL : "/") + "#website",
+      name: SITE,
+      alternateName: "Abiting's DigiDex 時空異客圖鑑",
+      url: SITE_URL ? SITE_URL : "/",
+      inLanguage: "zh-Hant",
+      publisher: { "@id": "https://abiting.cc/#person" },
+    },
+    {
       "@type": "Person",
       "@id": "https://abiting.cc/#person",
       name: "阿比丁",
