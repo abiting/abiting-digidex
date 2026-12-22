@@ -532,3 +532,10 @@ html.light .glitch::before, html.light .glitch::after { mix-blend-mode: normal; 
   .tv04-screen, .tv04-img, .tv04-sweep { animation: none }
   .tv04-sweep { display: none }
 }
+
+/* ---------- Manus banner（與個性標籤相同的呼吸發光） ---------- */
+.manus-banner { border: 1px solid rgba(157,123,255,.55); animation: pchip-glow 2.6s ease-in-out infinite }
+.manus-banner:hover { animation: none; box-shadow: 0 0 12px 2px rgba(157,123,255,.6); border-color: rgba(157,123,255,1) }
+html.light .manus-banner { animation-name: pchip-glow-l }
+html.light .manus-banner:hover { animation: none; box-shadow: 0 0 12px 2px rgba(109,40,217,.4); border-color: rgba(109,40,217,.95) }
+@media (prefers-reduced-motion: reduce) { .manus-banner { animation: none } }
