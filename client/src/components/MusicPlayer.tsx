@@ -1,16 +1,14 @@
 import { asset } from "@/lib/data";
 import { cn } from "@/lib/utils";
-import { Pause, Play, Repeat, X } from "lucide-react";
+import { Pause, Play, X } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
 // 官方 Apple Music 試聽（約 30 秒）。每次開播放器時向 iTunes 查詢最新試聽網址，失敗就用預設網址。
 const PREVIEW_FALLBACK =
   "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview71/v4/2c/6f/13/2c6f13e6-36e1-25c9-4213-3893d4bd042d/mzaf_2138379014407926828.plus.aac.p.m4a";
-const COVER = "hero-04.webp";
 const ALBUM_URL = "https://music.apple.com/jp/album/an-endless-tale-ep/520581366";
 const LOOKUP = "https://itunes.apple.com/lookup?id=520581539&country=jp";
-const SONG_URL = "https://music.apple.com/jp/song/an-endless-tale/520581539";
 let previewUrl: string | null = null;
 async function getPreview() {
   if (previewUrl) return previewUrl;
@@ -49,25 +47,18 @@ export default function MusicPlayer({ children }: { children: ReactNode }) {
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
   const [dur, setDur] = useState(0);
-  const [loop, setLoop] = useState(true);
-  const loopRef = useRef(true);
-  useEffect(() => {
-    loopRef.current = loop;
-    if (audio.current) audio.current.loop = loop;
-  }, [loop]);
 
   const getAudio = useCallback(() => {
     if (!audio.current) {
       const a = new Audio();
       a.preload = "metadata";
-      a.loop = loopRef.current;
       a.addEventListener("timeupdate", () => setTime(a.currentTime));
       a.addEventListener("loadedmetadata", () => setDur(a.duration));
       a.addEventListener("play", () => setPlaying(true));
       a.addEventListener("pause", () => setPlaying(false));
       a.addEventListener("ended", () => {
         a.currentTime = 0;
-        if (!loopRef.current) setPlaying(false);
+        setPlaying(false);
       });
       audio.current = a;
     }
@@ -133,21 +124,7 @@ export default function MusicPlayer({ children }: { children: ReactNode }) {
               <X className="h-4 w-4" />
             </button>
 
-            <div className="ad-screen relative overflow-hidden bg-[#05090f] p-3 sm:p-4">
-              <img
-                src={asset(COVER)}
-                alt="數碼寶貝物語時空異客進化路線"
-                width={760}
-                height={519}
-                className="ad-img block w-full h-auto aspect-[3/2] object-cover"
-              />
-              <div className="ad-shade pointer-events-none absolute inset-0" aria-hidden />
-              <div className="pointer-events-none absolute inset-3 sm:inset-4 bg-black/35" aria-hidden />
-              <div className="ad-scanlines pointer-events-none absolute inset-0" aria-hidden />
-              <span className="mp-label">NOW PLAYING</span>
-            </div>
-
-            <div className="ad-copy relative px-5 pt-4 pb-5">
+            <div className="ad-copy relative px-5 pt-6 pb-5">
               <div className="slabel mb-2">數碼寶貝 04 // 片尾曲</div>
               <div className="mt-1 flex gap-4 items-start">
                 <div className="min-w-0 flex-1">
@@ -207,35 +184,19 @@ export default function MusicPlayer({ children }: { children: ReactNode }) {
 
 
                 </button>
-                <button
-                  type="button"
-                  onClick={() => setLoop(v => !v)}
-                  aria-label={loop ? "關閉重複播放" : "開啟重複播放"}
-                  aria-pressed={loop}
-                  title={loop ? "重複播放：開" : "重複播放：關"}
-                  className={cn(
-                    "h-9 w-9 shrink-0 flex items-center justify-center rounded-full border transition-colors",
-                    loop
-                      ? "bg-fuchsia-400/20 border-fuchsia-300/70 text-fuchsia-100 shadow-[0_0_10px_rgba(232,121,249,.4)]"
-                      : "border-cyan-300/30 text-cyan-100/50 hover:text-cyan-100",
-                  )}
-                >
-                  <Repeat className="h-4 w-4" />
-                </button>
                 <span className="mono text-xs text-cyan-200/80 tabular-nums">
                   {fmt(time)} / {fmt(dur)}
                   <span className="block whitespace-nowrap text-[10px] tracking-[0.08em] text-cyan-200/50">官方試聽 30 秒</span>
                 </span>
                 <a
-                  href={SONG_URL}
+                  href={ALBUM_URL}
                   target="_blank"
                   rel="noopener"
-                  className="ml-auto mono text-[10px] tracking-[0.08em] text-fuchsia-300/80 hover:text-fuchsia-200 transition-colors whitespace-nowrap"
+                  className="ml-auto mono text-[11px] tracking-[0.08em] text-fuchsia-300/80 hover:text-fuchsia-200 transition-colors whitespace-nowrap"
                 >
-                  完整收聽 ↗
+                  請支持正版音樂 ↗
                 </a>
-                <span className="cd" data-on={playing ? "1" : "0"} aria-hidden />
-              </div>
+                            </div>
             </div>
           </div>
         </div>
