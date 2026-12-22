@@ -4,9 +4,27 @@ import { Pause, Play, Repeat, X } from "lucide-react";
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 
-const SRC = asset("audio/an-endless-tale.mp3");
+// 官方 Apple Music 試聽（約 30 秒）。每次開播放器時向 iTunes 查詢最新試聽網址，失敗就用預設網址。
+const PREVIEW_FALLBACK =
+  "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview71/v4/2c/6f/13/2c6f13e6-36e1-25c9-4213-3893d4bd042d/mzaf_2138379014407926828.plus.aac.p.m4a";
 const COVER = "hero-04.webp";
 const ALBUM_URL = "https://music.apple.com/jp/album/an-endless-tale-ep/520581366";
+const LOOKUP = "https://itunes.apple.com/lookup?id=520581539&country=jp";
+const SONG_URL = "https://music.apple.com/jp/song/an-endless-tale/520581539";
+let previewUrl: string | null = null;
+async function getPreview() {
+  if (previewUrl) return previewUrl;
+  try {
+    const r = await fetch(LOOKUP);
+    const j = await r.json();
+    const u = j?.results?.[0]?.previewUrl;
+    previewUrl = typeof u === "string" && u.startsWith("https://") ? u : PREVIEW_FALLBACK;
+  } catch {
+    previewUrl = PREVIEW_FALLBACK;
+  }
+  return previewUrl;
+}
+
 
 type Ctx = { open: () => void; playing: boolean; toggle: () => void };
 const PlayerCtx = createContext<Ctx | null>(null);
@@ -40,7 +58,7 @@ export default function MusicPlayer({ children }: { children: ReactNode }) {
 
   const getAudio = useCallback(() => {
     if (!audio.current) {
-      const a = new Audio(SRC);
+      const a = new Audio();
       a.preload = "metadata";
       a.loop = loopRef.current;
       a.addEventListener("timeupdate", () => setTime(a.currentTime));
@@ -56,17 +74,23 @@ export default function MusicPlayer({ children }: { children: ReactNode }) {
     return audio.current;
   }, []);
 
+  const start = useCallback(async () => {
+    const a = getAudio();
+    if (!a.src) a.src = await getPreview();
+    a.play().catch(() => setPlaying(false));
+  }, [getAudio]);
+
   const toggle = useCallback(() => {
     const a = getAudio();
-    if (a.paused) a.play().catch(() => setPlaying(false));
+    if (a.paused) start();
     else a.pause();
-  }, [getAudio]);
+  }, [getAudio, start]);
 
   const openPlayer = useCallback(() => {
     setOpen(true);
     const a = getAudio();
-    if (a.paused) a.play().catch(() => undefined);
-  }, [getAudio]);
+    if (a.paused) start();
+  }, [getAudio, start]);
 
   // 關閉面板時繼續播放，要暫停就再進面板按暫停
   const close = useCallback(() => setOpen(false), []);
@@ -200,8 +224,17 @@ export default function MusicPlayer({ children }: { children: ReactNode }) {
                 </button>
                 <span className="mono text-xs text-cyan-200/80 tabular-nums">
                   {fmt(time)} / {fmt(dur)}
+                  <span className="block whitespace-nowrap text-[10px] tracking-[0.08em] text-cyan-200/50">官方試聽 30 秒</span>
                 </span>
-                <span className="cd ml-auto" data-on={playing ? "1" : "0"} aria-hidden />
+                <a
+                  href={SONG_URL}
+                  target="_blank"
+                  rel="noopener"
+                  className="ml-auto mono text-[10px] tracking-[0.08em] text-fuchsia-300/80 hover:text-fuchsia-200 transition-colors whitespace-nowrap"
+                >
+                  完整收聽 ↗
+                </a>
+                <span className="cd" data-on={playing ? "1" : "0"} aria-hidden />
               </div>
             </div>
           </div>
