@@ -34,7 +34,7 @@ const fallbackRe = /<!--seo:fallback-->[\s\S]*?<!--\/seo:fallback-->/;
 if (!fallbackRe.test(template)) throw new Error("seo:fallback marker missing in index.html");
 const HEAD_START = template.slice(0, template.indexOf("    <!--seo:schema-->"));
 
-function page({ title, description, canonical, ogType = "website", body, jsonld, noindex = false }) {
+function page({ title, description, canonical, ogType = "website", body, jsonld, noindex = false, preload = [] }) {
   let html = template;
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>`);
   html = html.replace(/(<meta\s+name="description"\s+content=")[^"]*(")/, `$1${esc(description)}$2`);
@@ -52,6 +52,10 @@ function page({ title, description, canonical, ogType = "website", body, jsonld,
     `$1\n    <meta property="og:url" content="${esc(canonical)}" />` +
       (noindex ? `\n    <meta name="robots" content="noindex" />` : ""),
   );
+  if (preload.length) {
+    const tags = preload.map(u => `    <link rel="preload" as="image" href="${esc(u)}" />`).join("\n");
+    html = html.replace("</head>", `${tags}\n  </head>`);
+  }
   if (jsonld) html = html.replace("</head>", `    <script type="application/ld+json">${JSON.stringify(jsonld)}</script>\n  </head>`);
   html = html.replace(fallbackRe, body.trim());
   html = html.replace(/\s*<script src="[^"]*\/api\/platform\/config\.js"><\/script>/, "");
@@ -143,7 +147,13 @@ function monPage(m) {
       { "@type": "ListItem", position: 2, name: m.zh, item: canonical },
     ],
   };
-  return page({ title, description: desc, canonical, ogType: "article", body, jsonld });
+  const preloadImgs = [...new Set([
+    m.img ? siteUrl + `digimon/${m.slug}.webp` : null,
+    ...descs.slice(0, 6).map(d => (d.img ? siteUrl + `digimon/${d.slug}.webp` : null)),
+    ...parents.slice(0, 4).map(x => (x.from.img ? siteUrl + `digimon/${x.from.slug}.webp` : null)),
+  ].filter(Boolean))];
+
+  return page({ title, description: desc, canonical, ogType: "article", body, jsonld, preload: preloadImgs });
 }
 
 // ---------- simple pages ----------
