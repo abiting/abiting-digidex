@@ -101,7 +101,7 @@ function monPage(m) {
   const descs = m.into.map(e => bySlug[e.slug]).filter(Boolean);
   const desc = clamp(monDesc(m, parents));
 
-  const title = clamp(`${m.zh}${m.zh === m.en ? "" : " " + m.en}｜${m.stageZh}・${m.attrZh ?? "無屬性"}｜${SITE} 時空異客圖鑑`, 60 + 40);
+  const title = clamp(`${m.zh}${m.zh === m.en || m.zh.includes("（") ? "" : " " + m.en}｜${m.stageZh}・${m.attrZh ?? "無屬性"}｜${SITE} 時空異客圖鑑`, 60 + 40);
   const canonical = url(`dex/${m.slug}/`);
 
   const stats = Object.entries(m.stats)
