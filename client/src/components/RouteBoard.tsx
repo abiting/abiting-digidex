@@ -71,9 +71,9 @@ export default function RouteBoard({ mon }: { mon: Mon }) {
   const kidGroups = groupByStage(kids);
 
   return (
-    <div className="grid gap-4 lg:gap-5 lg:grid-cols-[minmax(0,0.9fr)_auto_minmax(0,1.7fr)] items-start">
+    <div className="grid gap-4 lg:gap-5 lg:grid-cols-[minmax(0,0.9fr)_auto_minmax(0,1.7fr)] items-start min-w-0 [&>*]:min-w-0">
       {/* parents */}
-      <div className="route-col">
+      <div className="route-col min-w-0">
         <div className="slabel mb-3">可退化成</div>
         {parents.length === 0 ? (
           <div className="panel p-4 mono text-xs text-muted-foreground">這是進化路線的起點</div>
@@ -94,7 +94,7 @@ export default function RouteBoard({ mon }: { mon: Mon }) {
       </div>
 
       {/* current */}
-      <div className="panel p-4 text-center lg:w-[220px] lg:sticky lg:top-20 order-first lg:order-none hl border-cyan-400/50">
+      <div className="panel p-4 text-center w-full lg:w-[220px] lg:sticky lg:top-20 order-first lg:order-none hl border-cyan-400/50">
         <div className="mono text-[10px] tracking-[0.25em] text-fuchsia-300 mb-2">CURRENT TARGET</div>
         <div className="flex justify-center">
           <MonThumb m={mon} size={132} />
@@ -108,7 +108,7 @@ export default function RouteBoard({ mon }: { mon: Mon }) {
       </div>
 
       {/* children */}
-      <div className="route-col">
+      <div className="route-col min-w-0">
         <div className="slabel mb-3">可進化成</div>
         {kids.length === 0 ? (
           <div className="panel p-4 mono text-xs text-muted-foreground">這是進化路線的終點</div>
