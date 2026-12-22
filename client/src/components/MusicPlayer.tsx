@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 
 const SRC = asset("audio/an-endless-tale.mp3");
 const COVER = "hero-04.webp";
+const ALBUM_URL = "https://music.apple.com/jp/album/an-endless-tale-ep/520581366";
 
 type Ctx = { open: () => void; playing: boolean; toggle: () => void };
 const PlayerCtx = createContext<Ctx | null>(null);
@@ -122,16 +123,32 @@ export default function MusicPlayer({ children }: { children: ReactNode }) {
             </div>
 
             <div className="ad-copy relative px-5 pt-4 pb-5">
-              <div className="slabel mb-2">ED // DIGIMON FRONTIER</div>
-              <p className="display text-xl sm:text-2xl font-bold text-cyan-50">an Endless tale</p>
-              <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[13px]">
-                <dt className="text-cyan-300/80">演唱</dt>
-                <dd className="text-cyan-50">和田光司、前田愛</dd>
-                <dt className="text-cyan-300/80">作曲</dt>
-                <dd className="text-cyan-50">太田美知彥</dd>
-                <dt className="text-cyan-300/80">作詞</dt>
-                <dd className="text-cyan-50">山田弘志</dd>
-              </dl>
+              <div className="slabel mb-2">片尾曲 // 數碼寶貝 04</div>
+              <div className="mt-1 flex gap-4 items-start">
+                <div className="min-w-0 flex-1">
+                  <p className="display text-xl sm:text-2xl font-bold text-cyan-50">an Endless tale</p>
+                  <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[13px]">
+                    <dt className="text-cyan-300/80">演唱</dt>
+                    <dd className="text-cyan-50">和田光司、前田愛</dd>
+                    <dt className="text-cyan-300/80">作曲</dt>
+                    <dd className="text-cyan-50">太田美知彥</dd>
+                    <dt className="text-cyan-300/80">作詞</dt>
+                    <dd className="text-cyan-50">山田弘志</dd>
+                  </dl>
+                </div>
+                <a
+                  href={ALBUM_URL}
+                  target="_blank"
+                  rel="noopener"
+                  title="在 Apple Music 收聽 an Endless tale - EP"
+                  className="group shrink-0 w-[112px] sm:w-[128px]"
+                >
+                  <span className="album-cover block">
+                    <img src={asset("an-endless-tale-cover.webp")} alt="an Endless tale - EP 專輯封面" width={600} height={600} className="block w-full h-auto aspect-square object-cover" />
+                  </span>
+                  <span className="mono mt-1.5 block text-[10px] tracking-[0.08em] text-fuchsia-300/80 group-hover:text-fuchsia-200 transition-colors">APPLE MUSIC ↗</span>
+                </a>
+              </div>
 
               <button
                 type="button"
@@ -164,9 +181,7 @@ export default function MusicPlayer({ children }: { children: ReactNode }) {
                 <span className="mono text-xs text-cyan-200/80 tabular-nums">
                   {fmt(time)} / {fmt(dur)}
                 </span>
-                <span className="disc disc-sm ml-auto" data-on={playing ? "1" : "0"}>
-                  <img src={asset(COVER)} alt="" width={400} height={400} />
-                </span>
+                <span className="cd ml-auto" data-on={playing ? "1" : "0"} aria-hidden />
               </div>
             </div>
           </div>
