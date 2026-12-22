@@ -71,14 +71,43 @@ const STYLE = `max-width:960px;margin:0 auto;padding:32px 16px;color:#c9f3ff;bac
 const wrap = inner => `      <div id="seo-fallback" style="${STYLE}">\n${inner}\n      </div>`;
 
 // ---------- per-Digimon pages ----------
+const dName = x => `${x.zh}${x.zh === x.en ? "" : `（${x.en}）`}`;
+const stageGroups = list => {
+  const g = new Map();
+  for (const x of [...list].sort((a, b) => a.num - b.num)) {
+    if (!g.has(x.stageZh)) g.set(x.stageZh, []);
+    g.get(x.stageZh).push(x);
+  }
+  return [...g.values()];
+};
+const evoText = (verb, list, head) => {
+  const [first, ...rest] = stageGroups(list);
+  const st0 = `${first[0].stageZh}${/[A-Za-z0-9]$/.test(first[0].stageZh) ? " " : ""}數碼獸`;
+  const short = `${verb}${dName(first[0])}等 ${first.length} 種${st0}，共 ${list.length} 種數碼獸。`;
+  if (!rest.length) return `${verb}${dName(first[0])}等 ${first.length} 種${st0}。`;
+  const st = a => `${a[0].stageZh}${/[A-Za-z0-9]$/.test(a[0].stageZh) ? " " : ""}數碼獸`;
+  const full = `${verb}${dName(first[0])}等 ${first.length} 種${st(first)}${rest
+    .map(a => `、${dName(a[0])}等 ${a.length} 種${st(a)}`)
+    .join("")}。`;
+  return head.length + full.length <= 150 ? full : short;
+};
+function monDesc(m, parents) {
+  const t = m.traits[0];
+  const trait = t ? `，基礎性格為${t.zh}${t.zh === t.en ? "" : `（${t.en}）`}` : "";
+  const head = `${dName(m)}是在${GAME}登場的${m.stageZh}、${m.attrZh ?? "無屬性"}數碼獸${trait}`;
+  if (m.into.length) return `${head}，可進化成${evoText("", m.into.map(e => bySlug[e.slug]).filter(Boolean), head)}`;
+  const ps = parents.map(p => p.from);
+  if (ps.length) return `${head}，可退化成${evoText("", ps, head)}`;
+  return `${head}。`;
+}
+
 const parentsOf = slug => data.flatMap(m => m.into.filter(e => e.slug === slug).map(e => ({ ...e, from: m })));
 
 function monPage(m) {
   const parents = parentsOf(m.slug);
   const descs = m.into.map(e => bySlug[e.slug]).filter(Boolean);
-  const desc = clamp(
-    `${m.zh}${m.zh === m.en ? "" : `（${m.en}）`}是${GAME}的${m.stageZh}・${m.attrZh ?? "無屬性"}數碼獸。收錄 Lv.99 能力值、進化條件，可由 ${parents.length} 隻數碼獸進化而來，可進化成 ${m.into.length} 隻。`,
-  );
+  const desc = clamp(monDesc(m, parents));
+
   const title = clamp(`${m.zh}${m.zh === m.en ? "" : " " + m.en}｜${m.stageZh}・${m.attrZh ?? "無屬性"}｜${SITE} 時空異客圖鑑`, 60 + 40);
   const canonical = url(`dex/${m.slug}/`);
 
