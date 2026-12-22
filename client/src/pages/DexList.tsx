@@ -262,7 +262,7 @@ export default function DexList() {
           href="https://manus.im/invitation/TWNEAQT6C9EW6?utm_source=invitation&utm_medium=social&utm_campaign=copy_link"
           target="_blank"
           rel="noopener noreferrer"
-          className="manus-banner cut-sm overflow-hidden lg:hidden mx-auto block w-[170px] -mt-2"
+          className="manus-banner cut-sm overflow-hidden lg:hidden mx-auto block w-[210px] -mt-1 mb-1"
         >
           <img src={asset("manus-banner.webp")} alt="Manus：一個 AI 完成整套創作，文案、簡報、影片、網站，免費探索" width={480} height={640} loading="lazy" className="block w-full h-auto" />
         </a>
