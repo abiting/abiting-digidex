@@ -99,7 +99,7 @@ export default function DexDetail() {
             <AttrChip m={mon} />
             {mon.dlc && <span className="chip a-Free">DLC</span>}
             {mon.typeZh && (
-              <span className="chip a-None" title={mon.type ?? undefined}>{mon.typeZh}<span className="opacity-45">{mon.type}</span></span>
+              <span className="chip a-None">{mon.typeZh}<span className="opacity-45">{mon.type}</span></span>
             )}
           </div>
 
