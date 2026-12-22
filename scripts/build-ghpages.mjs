@@ -58,6 +58,14 @@ const LEGACY_SLUGS = {
   "agumon-yuki-no-kizuna": "agumon-bond-of-bravery",
   "gabumon-yujo-no-kizuna": "gabumon-bond-of-friendship",
   yukidarumon: "frigimon",
+  "chronomon": "chronomon-holy-mode",
+  "chronomon-destroy": "chronomon-destroy-mode",
+  "bacchusmon-drunk": "bacchusmon-drunk-mode",
+  "cherubimon-vice": "cherubimon-black",
+  "cherubimon-virtue": "cherubimon-good",
+  "magna-garurumon-separation": "magna-garurumon-detached",
+  "omnimon-mm-merciful-mode": "omnimon-merciful-mode",
+  "skull-baluchimon-titamon": "titamon-skull-baluchimon",
 };
 for (const [from, to] of Object.entries(LEGACY_SLUGS)) {
   const dir = path.join(out, "dex", from);
