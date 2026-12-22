@@ -80,24 +80,17 @@ const stageGroups = list => {
   }
   return [...g.values()];
 };
-const evoText = (verb, list, head) => {
-  const [first, ...rest] = stageGroups(list);
-  const st0 = `${first[0].stageZh}${/[A-Za-z0-9]$/.test(first[0].stageZh) ? " " : ""}數碼獸`;
-  const short = `${verb}${dName(first[0])}等 ${first.length} 種${st0}，共 ${list.length} 種數碼獸。`;
-  if (!rest.length) return `${verb}${dName(first[0])}等 ${first.length} 種${st0}。`;
-  const st = a => `${a[0].stageZh}${/[A-Za-z0-9]$/.test(a[0].stageZh) ? " " : ""}數碼獸`;
-  const full = `${verb}${dName(first[0])}等 ${first.length} 種${st(first)}${rest
-    .map(a => `、${dName(a[0])}等 ${a.length} 種${st(a)}`)
-    .join("")}。`;
-  return head.length + full.length <= 150 ? full : short;
+const evoText = (verb, list) => {
+  const [first] = stageGroups(list);
+  return `${verb}${dName(first[0])}等 ${first.length} 種${first[0].stageZh}${/[A-Za-z0-9]$/.test(first[0].stageZh) ? " " : ""}數碼獸。`;
 };
 function monDesc(m, parents) {
   const t = m.traits[0];
   const trait = t ? `，基礎性格為${t.zh}${t.zh === t.en ? "" : `（${t.en}）`}` : "";
   const head = `${dName(m)}是在${GAME}登場的${m.stageZh}、${m.attrZh ?? "無屬性"}數碼獸${trait}`;
-  if (m.into.length) return `${head}，可進化成${evoText("", m.into.map(e => bySlug[e.slug]).filter(Boolean), head)}`;
+  if (m.into.length) return `${head}，可進化成${evoText("", m.into.map(e => bySlug[e.slug]).filter(Boolean))}`;
   const ps = parents.map(p => p.from);
-  if (ps.length) return `${head}，可退化成${evoText("", ps, head)}`;
+  if (ps.length) return `${head}，可退化成${evoText("", ps)}`;
   return `${head}。`;
 }
 
