@@ -5,6 +5,7 @@ import { Link, useLocation } from "wouter";
 import { useEffect, type ReactNode } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
 import AdModal from "@/components/AdModal";
+import MusicPlayer from "@/components/MusicPlayer";
 import AbitingLogo from "@/components/AbitingLogo";
 
 const NAV = [
@@ -91,7 +92,9 @@ export default function Layout({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main className="flex-1">{children}</main>
+      <main className="flex-1">
+        <MusicPlayer>{children}</MusicPlayer>
+      </main>
 
       <AdModal />
 

@@ -1,6 +1,7 @@
 import Fireworks from "@/components/Fireworks";
 import { asset } from "@/lib/data";
 import HeroTV from "@/components/HeroTV";
+import { useMusicPlayer } from "@/components/MusicPlayer";
 import { MonCard } from "@/components/MonCard";
 import {
   ATTR_LIST, MONS, STAGE_LIST, matches, type Mon,
@@ -164,12 +165,24 @@ export default function DexList() {
   const heroRef = useRef<HTMLElement>(null);
   const h1Ref = useRef<HTMLHeadingElement>(null);
   const tvRef = useRef<HTMLDivElement>(null);
+  const player = useMusicPlayer();
 
   return (
     <div className="container py-8 md:py-10">
       {/* hero */}
       <section ref={heroRef} className="relative mb-8 md:mb-10">
         <HeroTV tvRef={tvRef} />
+        <button
+          type="button"
+          onClick={player.open}
+          aria-label="播放 an Endless tale"
+          title="播放 an Endless tale"
+          className="xl:hidden absolute right-0 top-4 h-14 w-14 rounded-full overflow-hidden ring-1 ring-cyan-300/50 shadow-[0_0_14px_rgba(53,230,255,.35)]"
+        >
+          <span className="disc block h-full w-full" data-on={player.playing ? "1" : "0"}>
+            <img src={asset("hero-04-cd.webp")} alt="" width={400} height={400} className="h-full w-full object-cover" />
+          </span>
+        </button>
         <Fireworks anchorRef={h1Ref} boxRef={heroRef} avoidRef={tvRef} />
         <p className="mono text-[11px] tracking-[0.08em] text-fuchsia-300 mb-3">
           https://digidex.abiting.cc

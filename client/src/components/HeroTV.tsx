@@ -1,4 +1,6 @@
 import { asset } from "@/lib/data";
+import { useMusicPlayer } from "@/components/MusicPlayer";
+import { Play } from "lucide-react";
 import { useEffect } from "react";
 import type { RefObject } from "react";
 
@@ -23,6 +25,7 @@ export default function HeroTV({ tvRef }: { tvRef: RefObject<HTMLDivElement | nu
     return () => window.removeEventListener("resize", align);
   }, [tvRef]);
 
+  const { open } = useMusicPlayer();
   return (
     <div ref={tvRef} className="tv04 hidden xl:block absolute right-[110px] min-[1360px]:right-[80px] w-[260px] min-[1360px]:w-[290px]">
       <div className="tv04-screen">
@@ -30,6 +33,15 @@ export default function HeroTV({ tvRef }: { tvRef: RefObject<HTMLDivElement | nu
         <span className="tv04-sweep" />
         <span className="tv04-lines" />
         <span className="tv04-vig" />
+        <button
+          type="button"
+          onClick={open}
+          aria-label="播放 an Endless tale"
+          title="播放 an Endless tale"
+          className="tv04-play"
+        >
+          <Play className="h-4 w-4 translate-x-[1px]" />
+        </button>
       </div>
     </div>
   );
