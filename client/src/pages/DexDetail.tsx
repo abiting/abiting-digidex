@@ -104,7 +104,7 @@ export default function DexDetail() {
           </div>
 
           {mon.traits.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5 mt-3" title="社群拆包資料，非官方公布">
+            <div className="flex flex-wrap items-center gap-1.5 mt-3">
               {mon.traits.map(t => <TraitChip key={t.en} t={t} />)}
               <span className="mono text-[11px] text-muted-foreground/70">轉換時約 59% 機率</span>
             </div>
