@@ -180,7 +180,8 @@ export default function MusicPlayer({ children }: { children: ReactNode }) {
                   )}
                 >
                   {playing ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 translate-x-[1px]" />}
-                  <span className={cn("mp-led", playing ? "on" : "off")} aria-hidden />
+
+
                 </button>
                 <button
                   type="button"
