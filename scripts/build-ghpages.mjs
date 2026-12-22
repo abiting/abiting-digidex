@@ -46,7 +46,12 @@ fs.writeFileSync(idxPath, html);
 console.log(`> prerender (SITE_URL=${siteUrl})`);
 execSync("node scripts/prerender.mjs", { cwd: root, stdio: "inherit", env: { ...process.env, PRERENDER_OUT: outDir, SITE_URL: siteUrl } });
 html = fs.readFileSync(idxPath, "utf8");
-fs.writeFileSync(path.join(out, "404.html"), html);
+// 404 回退頁：不讓搜尋引擎收錄，也不指向首頁 canonical（避免被當成首頁重複內容）
+const notFound = html
+  .replace(/<title>[^<]*<\/title>/, "<title>找不到頁面｜Abiting's DigiDex</title>")
+  .replace(/<link\s+rel="canonical"[^>]*>/i, "")
+  .replace(/<meta\s+name="description"[^>]*>/i, '<meta name="robots" content="noindex">');
+fs.writeFileSync(path.join(out, "404.html"), notFound);
 const host = new URL(siteUrl).host;
 if (!/\.(github|manus)/.test(host) && !host.endsWith("github.io")) fs.writeFileSync(path.join(out, "CNAME"), host + "\n");
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
