@@ -225,7 +225,7 @@ body {
 
 /* section label */
 .slabel { font-family: var(--mono); font-size: .72rem; letter-spacing: .18em; color: var(--cy); text-transform: uppercase; display: flex; align-items: center; gap: .5rem }
-.slabel::before { content: "▸"; color: var(--mg) }
+.slabel::before { content: ""; flex: 0 0 18px; height: 1px; background: linear-gradient(270deg, rgba(53,230,255,.9), rgba(53,230,255,.25)) }
 .slabel::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(53,230,255,.45), transparent) }
 
 /* cut corners */

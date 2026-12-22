@@ -74,7 +74,7 @@ export default function RouteBoard({ mon }: { mon: Mon }) {
     <div className="grid gap-4 lg:gap-5 lg:grid-cols-[minmax(0,0.9fr)_auto_minmax(0,1.7fr)] items-start">
       {/* parents */}
       <div className="route-col">
-        <div className="slabel mb-3">可由以下進化而來</div>
+        <div className="slabel mb-3">可退化成</div>
         {parents.length === 0 ? (
           <div className="panel p-4 mono text-xs text-muted-foreground">這是進化路線的起點</div>
         ) : (
