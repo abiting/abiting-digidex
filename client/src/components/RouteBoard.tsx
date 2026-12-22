@@ -81,7 +81,7 @@ export default function RouteBoard({ mon }: { mon: Mon }) {
           <div className="overflow-x-auto no-scrollbar -mx-1 px-1 pb-2">
             <div className="flex gap-4 min-w-max">
               {parentGroups.map(([stage, items]) => (
-                <div key={stage} className="w-[230px] shrink-0">
+                <div key={stage} className="w-[260px] shrink-0">
                   <StageLabel zh={stage} n={items.length} />
                   <div className="space-y-2">
                     {items.map(({ m, reqs }) => <MiniCard key={m.slug} m={m} reqs={reqs} caption="成為本體所需條件" />)}
@@ -116,7 +116,7 @@ export default function RouteBoard({ mon }: { mon: Mon }) {
           <div className="overflow-x-auto no-scrollbar -mx-1 px-1 pb-2">
             <div className="flex gap-4 min-w-max">
               {kidGroups.map(([stage, items]) => (
-                <div key={stage} className="w-[210px] shrink-0">
+                <div key={stage} className="w-[260px] shrink-0">
                   <StageLabel zh={stage} n={items.length} />
                   <div className="space-y-2">
                     {items.map(({ m, reqs }) => <MiniCard key={m.slug} m={m} reqs={reqs} caption="進化條件" />)}
