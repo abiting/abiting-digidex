@@ -1,4 +1,5 @@
 import Fireworks from "@/components/Fireworks";
+import HeroTV from "@/components/HeroTV";
 import { MonCard } from "@/components/MonCard";
 import {
   ATTR_LIST, MONS, STAGE_LIST, matches, type Mon,
@@ -161,12 +162,14 @@ export default function DexList() {
 
   const heroRef = useRef<HTMLElement>(null);
   const h1Ref = useRef<HTMLHeadingElement>(null);
+  const tvRef = useRef<HTMLDivElement>(null);
 
   return (
     <div className="container py-8 md:py-10">
       {/* hero */}
       <section ref={heroRef} className="relative mb-8 md:mb-10">
-        <Fireworks anchorRef={h1Ref} boxRef={heroRef} />
+        <HeroTV tvRef={tvRef} />
+        <Fireworks anchorRef={h1Ref} boxRef={heroRef} avoidRef={tvRef} />
         <p className="mono text-[11px] tracking-[0.08em] text-fuchsia-300 mb-3">
           https://digidex.abiting.cc
         </p>

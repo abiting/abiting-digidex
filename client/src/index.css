@@ -482,3 +482,53 @@ html.light .glitch::before, html.light .glitch::after { mix-blend-mode: normal; 
 }
 @media (max-width: 600px) { .abi-pxl-row { gap: 5px } .abi-pxl-row span { font-size: 11px } }
 @media (prefers-reduced-motion: reduce) { .abi-pxl-row span { animation: none; text-shadow: 0 0 4px rgba(99,102,241,.9), 0 0 10px rgba(139,92,246,.6) } }
+
+/* ---------- 首頁：《數碼寶貝 04》劇照 CRT 電視 ---------- */
+.tv04 { pointer-events: none }
+.tv04-screen {
+  position: relative; overflow: hidden; border-radius: 8px; background: #000;
+  box-shadow: 0 0 0 1px rgba(34,211,238,.35), 0 0 22px rgba(34,211,238,.18), inset 0 0 26px rgba(0,0,0,.7);
+  animation: tv04-flicker 3.4s steps(1) infinite;
+}
+.tv04-img {
+  display: block; width: 100%; height: auto;
+  filter: saturate(1.12) contrast(1.06) drop-shadow(1.5px 0 rgba(255,0,70,.28)) drop-shadow(-1.5px 0 rgba(0,200,255,.28));
+  animation: tv04-jitter 4.2s steps(1) infinite;
+}
+.tv04-lines, .tv04-sweep, .tv04-vig, .tv04-tag { position: absolute; pointer-events: none }
+.tv04-lines { inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.26) 0 1px, transparent 1px 3px);
+}
+.tv04-sweep { left: 0; right: 0; top: 0; height: 28%;
+  background: linear-gradient(180deg, transparent, rgba(170,255,255,.09), transparent);
+  animation: tv04-sweep 5.5s linear infinite;
+}
+.tv04-vig { inset: 0;
+  background: radial-gradient(ellipse at center, transparent 52%, rgba(0,0,0,.55) 100%), linear-gradient(0deg, rgba(30,64,175,.12), rgba(30,64,175,.12));
+}
+.tv04-tag {
+  left: 8px; bottom: 7px; font-family: ui-monospace, monospace; font-size: 10px; letter-spacing: .12em;
+  color: rgba(207,250,254,.9); text-shadow: 0 0 6px rgba(34,211,238,.8);
+}
+@keyframes tv04-flicker {
+  0%, 100% { opacity: 1 }
+  41% { opacity: 1 }
+  42% { opacity: .93 }
+  43% { opacity: 1 }
+  77% { opacity: 1 }
+  78% { opacity: .95 }
+  79% { opacity: 1 }
+}
+@keyframes tv04-jitter {
+  0%, 100% { transform: none }
+  18% { transform: translateX(1px) }
+  19% { transform: translateX(-1px) }
+  20% { transform: none }
+  63% { transform: translateX(-1px) }
+  64% { transform: none }
+}
+@keyframes tv04-sweep { 0% { transform: translateY(-100%) } 100% { transform: translateY(360%) } }
+@media (prefers-reduced-motion: reduce) {
+  .tv04-screen, .tv04-img, .tv04-sweep { animation: none }
+  .tv04-sweep { display: none }
+}

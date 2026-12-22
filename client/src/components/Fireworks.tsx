@@ -13,10 +13,12 @@ const RISE = 0.7; // 秒
 export default function Fireworks({
   anchorRef,
   boxRef,
+  avoidRef,
   interval = 5000,
 }: {
   anchorRef: RefObject<HTMLElement | null>;
   boxRef: RefObject<HTMLElement | null>;
+  avoidRef?: RefObject<HTMLElement | null>;
   interval?: number;
 }) {
   const [burst, setBurst] = useState<{ id: number; x: number; y: number; rise: number; size: number } | null>(null);
@@ -33,8 +35,10 @@ export default function Fireworks({
       const b = box.getBoundingClientRect();
       const a = anchor.getBoundingClientRect();
       let x: number, y: number, size: number, rise: number;
-      if (window.innerWidth >= 1024 && a.right - b.left + 140 < b.width) {
-        x = a.right - b.left + 90;
+      const tv = avoidRef?.current?.getBoundingClientRect();
+      const tvLeft = tv && tv.width ? tv.left - b.left : Infinity;
+      if (window.innerWidth >= 1280 && Math.min(tvLeft, b.width) - (a.right - b.left) > 190) {
+        x = Math.min(a.right - b.left + 90, tvLeft - 90);
         y = a.top - b.top + a.height * 0.42;
         size = 112;
         rise = Math.min(b.height - y - 8, 170);
@@ -56,7 +60,7 @@ export default function Fireworks({
       window.clearTimeout(first);
       if (timer) window.clearInterval(timer);
     };
-  }, [anchorRef, boxRef, interval]);
+  }, [anchorRef, boxRef, avoidRef, interval]);
 
   // 一輪播完後清掉，避免 DOM 越積越多
   useEffect(() => {
