@@ -182,9 +182,7 @@ export default function DexList() {
           </span>
         </h1>
         <p className="mt-4 max-w-2xl text-sm md:text-base text-muted-foreground leading-relaxed">
-          歡迎來到 Abiting's DigiDex，這是電玩遊戲《數碼寶貝物語 時空異客》的繁中圖鑑資料庫，共收錄 {MONS.length} 隻數碼獸。每隻數碼獸都提供<strong className="text-cyan-200 font-medium">中英雙語名稱</strong>，方便與遊戲、攻略、官方資料互相查證。
-          進化關係以分層路線圖呈現，並完整收錄每隻數碼獸的進化條件、能力值、個性加成。
-        </p>
+          歡迎來到 Abiting's DigiDex！這是一款專屬《數碼寶貝物語 時空異客》的繁中圖鑑，共收錄 {MONS.length} 隻數碼獸的<strong className="text-cyan-200 font-medium">中英名稱</strong>、進化路線、進化條件、能力值、個性加成。</p>
       </section>
 
       {/* search bar */}
