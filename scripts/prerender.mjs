@@ -71,7 +71,7 @@ const STYLE = `max-width:960px;margin:0 auto;padding:32px 16px;color:#c9f3ff;bac
 const wrap = inner => `      <div id="seo-fallback" style="${STYLE}">\n${inner}\n      </div>`;
 
 // ---------- per-Digimon pages ----------
-const dName = x => `${x.zh}${x.zh === x.en ? "" : `（${x.en.replace(/ \(([^)]*)\)$/, " $1")}）`}`;
+const dName = x => `${x.zh}${x.zh === x.en || x.zh.includes("（") ? "" : `（${x.en}）`}`;
 const stageGroups = list => {
   const g = new Map();
   for (const x of [...list].sort((a, b) => a.num - b.num)) {
