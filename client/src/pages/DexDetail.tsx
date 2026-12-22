@@ -120,7 +120,7 @@ export default function DexDetail() {
 
           {/* stats */}
           <div className="mt-6">
-            <div className="slabel mb-3">STATS · Lv.99 能力值</div>
+            <div className="slabel mb-3">LV.99 能力值</div>
             <div className="space-y-2.5">
               {STAT_KEYS.map(k => <StatRow key={k} code={k} label={STAT_ZH[k]} v={mon.stats[k]} />)}
             </div>
