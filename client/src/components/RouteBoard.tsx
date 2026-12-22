@@ -89,7 +89,6 @@ export default function RouteBoard({ mon }: { mon: Mon }) {
             ))}
           </div>
         )}
-        <Arrow dir="r" className="hidden lg:flex mt-4" />
       </div>
 
       {/* current */}
@@ -103,9 +102,6 @@ export default function RouteBoard({ mon }: { mon: Mon }) {
         <div className="flex flex-wrap justify-center gap-1 mt-2">
           <StageChip m={mon} className="!text-[10px] !px-1.5 !py-1" />
           <AttrChip m={mon} className="!text-[10px] !px-1.5 !py-1" />
-        </div>
-        <div className="mono text-[10px] text-muted-foreground mt-3">
-          ▲ {parents.length} 條來源 · ▼ {kids.length} 條進化
         </div>
       </div>
 
