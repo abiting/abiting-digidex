@@ -52,7 +52,13 @@ if (!/\.(github|manus)/.test(host) && !host.endsWith("github.io")) fs.writeFileS
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
 
 // 舊 slug 轉址頁（GitHub Pages 無法送出 301，改用 meta refresh + JS 立即轉址）
-const LEGACY_SLUGS = { andiramon: "antylamon", "tonosama-gekomon": "shogungekomon" };
+const LEGACY_SLUGS = {
+  andiramon: "antylamon",
+  "tonosama-gekomon": "shogungekomon",
+  "agumon-yuki-no-kizuna": "agumon-bond-of-bravery",
+  "gabumon-yujo-no-kizuna": "gabumon-bond-of-friendship",
+  yukidarumon: "frigimon",
+};
 for (const [from, to] of Object.entries(LEGACY_SLUGS)) {
   const dir = path.join(out, "dex", from);
   fs.mkdirSync(dir, { recursive: true });
