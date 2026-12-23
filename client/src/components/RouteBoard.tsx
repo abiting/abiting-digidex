@@ -78,8 +78,8 @@ export default function RouteBoard({ mon }: { mon: Mon }) {
         {parents.length === 0 ? (
           <div className="panel p-4 mono text-xs text-muted-foreground">這是進化路線的起點</div>
         ) : (
-          <div className="lg:overflow-x-auto no-scrollbar lg:-mx-1 lg:px-1 pb-2">
-            <div className="flex flex-col lg:flex-row gap-4 lg:min-w-max">
+          <div className="pb-2">
+            <div className="flex flex-col gap-4">
               {parentGroups.map(([stage, items]) => (
                 <div key={stage} className="w-full lg:w-[260px] shrink-0">
                   <StageLabel zh={stage} n={items.length} />
