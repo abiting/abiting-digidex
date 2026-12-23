@@ -47,8 +47,8 @@ export function PersonalityDialogProvider({ children }: { children: ReactNode })
     <PersonalityCtx.Provider value={{ open }}>
       {children}
       <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="persona-dialog bg-[#0a1119] border-cyan-400/40 p-0 gap-0 max-w-[min(640px,94vw)] max-h-[88vh] overflow-hidden flex flex-col text-cyan-50">
-          <div className="px-5 pt-5 pb-3 border-b border-cyan-400/20">
+        <DialogContent className="persona-dialog bg-[#0a1119] border-cyan-400/40 p-0 gap-0 max-w-[min(640px,94vw)] max-h-[88svh] overflow-hidden flex flex-col text-cyan-50">
+          <div className="px-5 pt-5 pb-3 border-b border-cyan-400/20 shrink-0 pr-12">
             <DialogTitle className="text-xl font-bold text-white">個性加成表</DialogTitle>
           </div>
 
