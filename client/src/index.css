@@ -596,3 +596,11 @@ a:hover > .album-cover img { transform: scale(1.04) }
 .mp-led.on { animation: mp-led 1.6s ease-in-out infinite }
 .mp-led.off { background: #1e3a2f; box-shadow: 0 0 0 1.5px #05090f }
 @keyframes mp-led { 50% { opacity: .55 } }
+
+/* ---------- 特殊分類標籤 ---------- */
+.gchip {
+  display: inline-block; white-space: nowrap; font-size: 11px; line-height: 1; padding: 4px 6px;
+  border: 1px solid rgba(250,204,21,.55); color: #fde68a; background: rgba(250,204,21,.08);
+  box-shadow: 0 0 8px rgba(250,204,21,.15);
+}
+html.light .gchip { color: #92400e; border-color: rgba(180,83,9,.5); background: rgba(250,204,21,.15); box-shadow: none }

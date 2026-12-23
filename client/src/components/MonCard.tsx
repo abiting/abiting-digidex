@@ -2,7 +2,7 @@ import type { Mon } from "@/lib/data";
 import { enSub } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Link } from "wouter";
-import { AttrChip, FavButton, MonThumb, StageChip } from "./Badges";
+import { AttrChip, FavButton, GroupChips, MonThumb, StageChip } from "./Badges";
 
 export function MonCard({ m, className }: { m: Mon; className?: string }) {
   return (
@@ -19,6 +19,7 @@ export function MonCard({ m, className }: { m: Mon; className?: string }) {
         <div className="display font-semibold text-[15px] text-cyan-50 truncate group-hover:text-white">{m.zh}</div>
         {enSub(m.zh, m.en) && <div className="mono text-[11px] text-muted-foreground truncate" title={m.en}>{m.en}</div>}
         <div className="flex flex-wrap gap-1 mt-1.5">
+          <GroupChips slug={m.slug} />
           <StageChip m={m} className="!text-[10px] !px-1.5 !py-1" />
           <AttrChip m={m} className="!text-[10px] !px-1.5 !py-1" />
         </div>

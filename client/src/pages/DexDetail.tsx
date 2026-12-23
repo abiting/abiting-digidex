@@ -1,4 +1,4 @@
-import { AttrChip, CompareButton, FavButton, MonThumb, StageChip, TraitChip } from "@/components/Badges";
+import { AttrChip, CompareButton, FavButton, GroupChips, MonThumb, StageChip, TraitChip } from "@/components/Badges";
 import LineageTree from "@/components/LineageTree";
 import EndingsPanel from "@/components/EndingsPanel";
 import RouteBoard from "@/components/RouteBoard";
@@ -89,7 +89,10 @@ export default function DexDetail() {
           <div className="flex flex-wrap items-start gap-3">
             <div className="min-w-0">
               <p className="mono text-[11px] tracking-[0.25em] text-fuchsia-300">FIELD GUIDE ENTRY #{String(mon.num).padStart(3, "0")}</p>
-              <h1 className="display text-4xl md:text-5xl font-bold text-cyan-50 leading-tight mt-1">{mon.zh}</h1>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mt-1">
+                <h1 className="display text-4xl md:text-5xl font-bold text-cyan-50 leading-tight">{mon.zh}</h1>
+                <GroupChips slug={mon.slug} />
+              </div>
               {enSub(mon.zh, mon.en) && <p className="mono text-lg md:text-xl text-cyan-200/90 mt-1 break-words">{mon.en}</p>}
             </div>
           </div>

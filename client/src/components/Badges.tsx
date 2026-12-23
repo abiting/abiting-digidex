@@ -1,4 +1,4 @@
-import { imgUrl, reqShort, type Mon, type Req } from "@/lib/data";
+import { groupsOf, imgUrl, reqShort, type Mon, type Req } from "@/lib/data";
 import { favStore, compareStore, useFav, useCompare } from "@/lib/store";
 import { cn } from "@/lib/utils";
 import { usePersonality } from "@/components/PersonalityDialog";
@@ -34,6 +34,18 @@ export function TraitChip({ t }: { t: { en: string; zh: string } }) {
       {t.zh}
       <span className="opacity-45">{t.en}</span>
     </button>
+  );
+}
+
+export function GroupChips({ slug, className }: { slug: string; className?: string }) {
+  const g = groupsOf(slug);
+  if (!g.length) return null;
+  return (
+    <span className={cn("inline-flex flex-wrap gap-1 align-middle", className)}>
+      {g.map(x => (
+        <span key={x} className="gchip">{x}</span>
+      ))}
+    </span>
   );
 }
 

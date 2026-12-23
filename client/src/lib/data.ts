@@ -1,4 +1,9 @@
 import raw from "@/data/digimon.json";
+import groupsRaw from "@/data/groups.json";
+
+const GROUPS = groupsRaw as Record<string, string[]>;
+/** 特殊分類（皇家騎士團、七大魔王、奧林匹斯十二神等） */
+export const groupsOf = (slug: string): string[] => GROUPS[slug] ?? [];
 
 export type DnaPart = { en: string; zh: string; pzh: string; pen: string };
 export type Req = { k: string; zh: string; raw: string; v?: number; stat?: string; parts?: DnaPart[] };
