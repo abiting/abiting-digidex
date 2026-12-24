@@ -106,7 +106,7 @@ export default function Layout({ children }: { children: ReactNode }) {
             <a href="https://abiting.cc" rel="me noopener" target="_blank" className="text-cyan-300 hover:text-cyan-100 underline underline-offset-2">Abiting</a>
             {" "}製作的非官方、非商業向遊戲圖鑑，資料來自玩家社群與{" "}
             <a href="https://digi-api.com" rel="noopener" target="_blank" className="text-cyan-300 hover:text-cyan-100 underline underline-offset-2">DAPI</a>
-            ，Digimon™ 商標歸屬於日本萬代株式會社。
+            ，<a href="https://digimon.net" rel="noopener" target="_blank" className="text-cyan-300 hover:text-cyan-100 underline underline-offset-2">Digimon™</a> 商標歸屬於日本萬代株式會社。
           </p>
           <div className="flex justify-center md:justify-end">
             <AbitingLogo />
