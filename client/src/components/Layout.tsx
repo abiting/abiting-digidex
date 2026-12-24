@@ -6,7 +6,6 @@ import { useEffect, type ReactNode } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
 import AdModal from "@/components/AdModal";
 import MusicPlayer from "@/components/MusicPlayer";
-import AbitingLogo from "@/components/AbitingLogo";
 
 const NAV = [
   { href: "/", label: "圖鑑", code: "DEX" },
@@ -99,18 +98,15 @@ export default function Layout({ children }: { children: ReactNode }) {
       <AdModal />
 
       <footer className="border-t border-border mt-16">
-        <div className="container py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="container py-8">
           <p className="mono text-xs leading-relaxed max-w-4xl text-muted-foreground">
             <span className="text-yellow-300">// NOTICE //</span>{" "}
             {SITE} 為{" "}
             <a href="https://abiting.cc" rel="me noopener" target="_blank" className="text-cyan-300 hover:text-cyan-100 underline underline-offset-2">Abiting</a>
             {" "}製作的非官方、非商業向遊戲圖鑑，資料來自玩家社群與{" "}
-            <a href="https://digi-api.com" rel="noopener" target="_blank" className="text-cyan-300 hover:text-cyan-100 underline underline-offset-2">DAPI</a>
+            DAPI
             ，<a href="https://digimon.net" rel="noopener" target="_blank" className="text-cyan-300 hover:text-cyan-100 underline underline-offset-2">Digimon™</a> 商標歸屬於日本萬代株式會社。
           </p>
-          <div className="flex justify-center md:justify-end">
-            <AbitingLogo />
-          </div>
         </div>
       </footer>
     </div>
