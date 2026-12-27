@@ -44,7 +44,7 @@ function SkillChip({ s }: { s: PersonaSkill }) {
 function SkillRow({ label, skills }: { label: string; skills: PersonaSkill[] }) {
   return (
     <div className="flex items-start gap-2">
-      <span className="mono text-[10px] tracking-widest text-muted-foreground w-[2.6rem] shrink-0 pt-1">{label}</span>
+      <span className="mono text-[10px] tracking-wide text-muted-foreground shrink-0 pt-1">{label}</span>
       <span className="inline-flex flex-wrap gap-1.5">
         {skills.map(s => <SkillChip key={label + s.en} s={s} />)}
       </span>
@@ -107,8 +107,8 @@ export function PersonalityDialogProvider({ children }: { children: ReactNode })
                       <Growth growth={p.growth} />
                       {p.en === en && (
                         <div className="w-full mt-2 pt-2 border-t border-dashed border-cyan-400/25 space-y-1.5 cursor-default">
-                          <SkillRow label="通用" skills={CORE_COMMON_SKILLS[p.core]} />
-                          <SkillRow label="稀有" skills={RARE_SKILLS[p.en] ?? []} />
+                          <SkillRow label="通用個性技能" skills={CORE_COMMON_SKILLS[p.core]} />
+                          <SkillRow label="稀有個性技能" skills={RARE_SKILLS[p.en] ?? []} />
                         </div>
                       )}
                     </li>
