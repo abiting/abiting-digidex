@@ -604,3 +604,11 @@ a:hover > .album-cover img { transform: scale(1.04) }
   box-shadow: 0 0 8px rgba(250,204,21,.15);
 }
 html.light .gchip { color: #92400e; border-color: rgba(180,83,9,.5); background: rgba(250,204,21,.15); box-shadow: none }
+/* 個性技能標籤 */
+@keyframes persona-gold { 0%, 100% { box-shadow: 0 0 0 0 rgba(251,191,36,0); border-color: rgba(251,191,36,.5) } 50% { box-shadow: 0 0 9px 1px rgba(251,191,36,.45); border-color: rgba(251,191,36,.95) } }
+.persona-gold { animation: persona-gold 2.6s ease-in-out infinite }
+html.light .persona-dialog .text-cyan-100 { color: #155e75 }
+html.light .persona-dialog .persona-gold { color: #92400e }
+html.light .persona-dialog .text-amber-200 { color: #92400e }
+html.light .persona-dialog .bg-amber-400\/10 { background: rgba(245,158,11,.12) }
+html.light .persona-dialog .bg-cyan-400\/5 { background: rgba(14,116,144,.06) }
