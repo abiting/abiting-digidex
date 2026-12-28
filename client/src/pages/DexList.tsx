@@ -4,7 +4,7 @@ import HeroTV from "@/components/HeroTV";
 import { useMusicPlayer } from "@/components/MusicPlayer";
 import { MonCard } from "@/components/MonCard";
 import {
-  ATTR_LIST, MONS, STAGE_LIST, matches, type Mon,
+  ATTR_LIST, GROUP_LIST, MONS, STAGE_LIST, groupsOf, matches, type Mon,
 } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { Search, SlidersHorizontal, X } from "lucide-react";
@@ -14,7 +14,7 @@ import { useLocation, useSearch } from "wouter";
 const PAGE_SIZE = 36;
 const STORE_KEY = "dd-dex-list";
 type SavedList = {
-  q: string; stages: string[]; attrs: string[]; traits: string[];
+  q: string; stages: string[]; attrs: string[]; traits: string[]; groups: string[];
   dlc: "all" | "hide" | "only"; sort: SortId; page: number; scroll: number;
 };
 function loadSaved(): Partial<SavedList> {
@@ -81,6 +81,7 @@ export default function DexList() {
   const [stages, setStages] = useState<string[]>(initialStage ? [initialStage] : (saved.stages ?? []));
   const [attrs, setAttrs] = useState<string[]>(saved.attrs ?? []);
   const [traits, setTraits] = useState<string[]>(saved.traits ?? []);
+  const [groups, setGroups] = useState<string[]>(saved.groups ?? []);
   const [dlc, setDlc] = useState<"all" | "hide" | "only">(saved.dlc ?? "all");
   const [sort, setSort] = useState<SortId>(SORTS.some(s => s.id === saved.sort) ? (saved.sort as SortId) : "num");
   const [page, setPage] = useState(initialPage);
@@ -102,10 +103,10 @@ export default function DexList() {
   useEffect(() => {
     if (firstRun.current) { firstRun.current = false; return; }
     setPage(0);
-  }, [q, stages, attrs, traits, dlc, sort]);
+  }, [q, stages, attrs, traits, groups, dlc, sort]);
 
   // 儲存清單狀態，供返回時還原
-  const state = { q, stages, attrs, traits, dlc, sort, page };
+  const state = { q, stages, attrs, traits, groups, dlc, sort, page };
   const stateRef = useRef(state);
   stateRef.current = state;
   const scrollRef = useRef(saved.scroll ?? 0);
@@ -117,7 +118,7 @@ export default function DexList() {
       sessionStorage.setItem("dd-dex-url", listUrlRef.current);
     } catch { /* ignore */ }
   };
-  useEffect(writeSaved, [q, stages, attrs, traits, dlc, sort, page]);
+  useEffect(writeSaved, [q, stages, attrs, traits, groups, dlc, sort, page]);
   useEffect(() => {
     let t = 0;
     const onScroll = () => { if (leavingRef.current) return; scrollRef.current = window.scrollY; window.clearTimeout(t); t = window.setTimeout(writeSaved, 150); };
@@ -145,6 +146,7 @@ export default function DexList() {
       if (stages.length && !stages.includes(m.stageZh)) return false;
       if (attrs.length && !attrs.includes(m.attrZh ?? "無屬性")) return false;
       if (traits.length && !m.traits.some(t => traits.includes(t.zh))) return false;
+      if (groups.length && !groupsOf(m.slug).some(g => groups.includes(g))) return false;
       if (dlc === "hide" && m.dlc) return false;
       if (dlc === "only" && !m.dlc) return false;
       return true;
@@ -154,11 +156,11 @@ export default function DexList() {
       return b.stats[sort] - a.stats[sort];
     });
     return out;
-  }, [q, stages, attrs, traits, dlc, sort]);
+  }, [q, stages, attrs, traits, groups, dlc, sort]);
 
   const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
   const slice = list.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
-  const activeCount = stages.length + attrs.length + traits.length + (dlc !== "all" ? 1 : 0);
+  const activeCount = stages.length + attrs.length + traits.length + groups.length + (dlc !== "all" ? 1 : 0);
 
   const attrItems = [...ATTR_LIST, "無屬性"];
 
@@ -242,15 +244,16 @@ export default function DexList() {
           <div className="flex items-center justify-between">
             <span className="slabel">FILTER</span>
             {activeCount > 0 && (
-              <button type="button" onClick={() => { setStages([]); setAttrs([]); setTraits([]); setDlc("all"); }} className="mono text-[10px] text-fuchsia-300 hover:text-fuchsia-200">
+              <button type="button" onClick={() => { setStages([]); setAttrs([]); setTraits([]); setGroups([]); setDlc("all"); }} className="mono text-[10px] text-fuchsia-300 hover:text-fuchsia-200">
                 重置
               </button>
             )}
           </div>
-          <FilterGroup title="成長期 STAGE" items={STAGE_LIST} active={stages} onToggle={v => setStages(toggleIn(stages, v))} />
-          <FilterGroup title="屬性 ATTRIBUTE" items={attrItems} active={attrs} onToggle={v => setAttrs(toggleIn(attrs, v))} />
+          <FilterGroup title="等級" items={STAGE_LIST} active={stages} onToggle={v => setStages(toggleIn(stages, v))} />
+          <FilterGroup title="屬性" items={attrItems} active={attrs} onToggle={v => setAttrs(toggleIn(attrs, v))} />
+          <FilterGroup title="特殊分類" items={GROUP_LIST} active={groups} onToggle={v => setGroups(toggleIn(groups, v))} />
           <div>
-            <div className="mono text-[10px] tracking-[0.2em] text-muted-foreground mb-2">DLC</div>
+            <div className="mono text-[10px] tracking-[0.2em] text-muted-foreground mb-2">版本</div>
             <div className="flex gap-1.5">
               {([["all", "全部"], ["hide", "排除 DLC"], ["only", "只看 DLC"]] as const).map(([k, l]) => (
                 <button key={k} type="button" onClick={() => setDlc(k)} className={cn("mono text-[11px] px-2 py-1 border cut-sm", dlc === k ? "border-cyan-400/70 bg-cyan-400/15 text-cyan-100" : "border-border text-muted-foreground")}>

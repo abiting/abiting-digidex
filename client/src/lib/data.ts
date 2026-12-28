@@ -4,6 +4,12 @@ import groupsRaw from "@/data/groups.json";
 const GROUPS = groupsRaw as Record<string, string[]>;
 /** 特殊分類（皇家騎士團、七大魔王、奧林匹斯十二神等） */
 export const groupsOf = (slug: string): string[] => GROUPS[slug] ?? [];
+/** 篩選用的特殊分類清單（依隻數排序） */
+export const GROUP_LIST: string[] = Object.values(GROUPS)
+  .flat()
+  .reduce<[string, number][]>((acc, g) => { const i = acc.findIndex(x => x[0] === g); if (i < 0) acc.push([g, 1]); else acc[i][1]++; return acc; }, [])
+  .sort((a, b) => b[1] - a[1])
+  .map(x => x[0]);
 
 export type DnaPart = { en: string; zh: string; pzh: string; pen: string };
 export type Req = { k: string; zh: string; raw: string; v?: number; stat?: string; parts?: DnaPart[] };
