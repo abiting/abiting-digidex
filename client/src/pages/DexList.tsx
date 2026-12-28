@@ -251,7 +251,7 @@ export default function DexList() {
           </div>
           <FilterGroup title="等級" items={STAGE_LIST} active={stages} onToggle={v => setStages(toggleIn(stages, v))} />
           <FilterGroup title="屬性" items={attrItems} active={attrs} onToggle={v => setAttrs(toggleIn(attrs, v))} />
-          <FilterGroup title="特殊分類" items={GROUP_LIST} active={groups} onToggle={v => setGroups(toggleIn(groups, v))} />
+          <FilterGroup title="團體" items={GROUP_LIST} active={groups} onToggle={v => setGroups(toggleIn(groups, v))} />
           <div>
             <div className="mono text-[10px] tracking-[0.2em] text-muted-foreground mb-2">版本</div>
             <div className="flex gap-1.5">
