@@ -75,7 +75,7 @@ export function PersonalityDialogProvider({ children }: { children: ReactNode })
         <DialogContent className="persona-dialog bg-[#0a1119] border-cyan-400/40 p-0 gap-0 max-w-[min(640px,94vw)] max-h-[88svh] overflow-hidden flex flex-col text-cyan-50">
           <div className="px-5 pt-5 pb-3 border-b border-cyan-400/20 shrink-0 pr-12">
             <DialogTitle className="text-xl font-bold text-white">個性加成表</DialogTitle>
-            <p className="mt-1 text-[12px] text-muted-foreground">點擊個性，查看可取得的個性技能</p>
+            <p className="mt-1 text-[12px] text-muted-foreground">點擊查看可取得的個性技能</p>
           </div>
 
           <div ref={listRef} className="overflow-y-auto px-3 py-3 border-t border-cyan-400/20">
