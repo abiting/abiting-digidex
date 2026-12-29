@@ -68,7 +68,7 @@ export const STAGE_ORDER = [
 export const STAGE_LIST = Array.from(new Set(MONS.map(m => m.stageZh))).sort(
   (a, b) => STAGE_ORDER.indexOf(a) - STAGE_ORDER.indexOf(b),
 );
-export const ATTR_LIST = ["疫苗種", "資料種", "病毒種", "自由種", "可變種", "不明種"];
+export const ATTR_LIST = ["疫苗種", "數據種", "病毒種", "自由種", "可變種", "不明種"];
 export const TRAIT_LIST = Array.from(
   new Map(
     MONS.flatMap(m => m.traits)
