@@ -123,7 +123,7 @@ export default function DexDetail() {
 
           {/* stats */}
           <div className="mt-6">
-            <div className="slabel major mb-3">LV.99 能力值<span className="ml-1.5 font-normal tracking-normal opacity-70">（不包含藍字累積值）</span></div>
+            <div className="slabel major mb-3">LV.99 能力值<span className="ml-1.5 font-normal tracking-normal opacity-70">（不包含特訓與藍字累積值）</span></div>
             <div className="space-y-2.5">
               {STAT_KEYS.map(k => <StatRow key={k} code={k} label={STAT_ZH[k]} v={mon.stats[k]} />)}
             </div>
