@@ -14,7 +14,7 @@ export function MonCard({ m, className }: { m: Mon; className?: string }) {
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <span className="mono text-[11px] text-cyan-300/80">#{String(m.num).padStart(3, "0")}</span>
-          {m.dlc && <span className="mono text-[10px] px-1 border border-amber-400/40 text-amber-300">DLC</span>}
+          {m.dlc && <span className="mono text-[10px] px-1 border border-slate-500/40 text-muted-foreground">DLC</span>}
         </div>
         <div className="display font-semibold text-[15px] text-cyan-50 truncate group-hover:text-white">{m.zh}</div>
         {enSub(m.zh, m.en) && <div className="mono text-[11px] text-muted-foreground truncate" title={m.en}>{m.en}</div>}
