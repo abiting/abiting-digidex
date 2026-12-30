@@ -62,8 +62,8 @@ for (const k of Object.keys(FROM)) {
 }
 
 export const STAGE_ORDER = [
-  "幼年期 I", "幼年期 II", "成長期", "裝甲體", "黃金裝甲體", "混合體（人型）", "混合體（獸型）",
-  "成熟期", "完全體", "混合體（融合）", "究極體", "混合體（超越）", "超究極體",
+  "幼年期 I", "幼年期 II", "成長期", "裝甲體", "混合體",
+  "成熟期", "完全體", "究極體", "超究極體",
 ];
 export const STAGE_LIST = Array.from(new Set(MONS.map(m => m.stageZh))).sort(
   (a, b) => STAGE_ORDER.indexOf(a) - STAGE_ORDER.indexOf(b),
