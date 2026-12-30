@@ -249,11 +249,11 @@ export default function DexList() {
               </button>
             )}
           </div>
-          <FilterGroup title="等級" items={STAGE_LIST} active={stages} onToggle={v => setStages(toggleIn(stages, v))} />
-          <FilterGroup title="屬性" items={attrItems} active={attrs} onToggle={v => setAttrs(toggleIn(attrs, v))} />
-          <FilterGroup title="團體" items={GROUP_LIST} active={groups} onToggle={v => setGroups(toggleIn(groups, v))} />
+          <FilterGroup title="GENERATION" items={STAGE_LIST} active={stages} onToggle={v => setStages(toggleIn(stages, v))} />
+          <FilterGroup title="ATTRIBUTE" items={attrItems} active={attrs} onToggle={v => setAttrs(toggleIn(attrs, v))} />
+          <FilterGroup title="GROUP" items={GROUP_LIST} active={groups} onToggle={v => setGroups(toggleIn(groups, v))} />
           <div>
-            <div className="mono text-[10px] tracking-[0.2em] text-muted-foreground mb-2">版本</div>
+            <div className="mono text-[10px] tracking-[0.2em] text-muted-foreground mb-2">VERSION</div>
             <div className="flex gap-1.5">
               {([["all", "全部"], ["hide", "排除 DLC"], ["only", "只看 DLC"]] as const).map(([k, l]) => (
                 <button key={k} type="button" onClick={() => setDlc(k)} className={cn("mono text-[11px] px-2 py-1 border cut-sm", dlc === k ? "border-cyan-400/70 bg-cyan-400/15 text-cyan-100" : "border-border text-muted-foreground")}>
