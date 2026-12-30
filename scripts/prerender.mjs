@@ -75,7 +75,7 @@ const STYLE = `max-width:960px;margin:0 auto;padding:32px 16px;color:#c9f3ff;bac
 const wrap = inner => `      <div id="seo-fallback" style="${STYLE}">\n${inner}\n      </div>`;
 
 // ---------- per-Digimon pages ----------
-const dName = x => `${x.zh}${x.zh === x.en ? "" : `（${x.en}）`}`;
+const dName = x => `${x.zh}${x.zh === x.en || x.zh.includes("（") ? "" : `（${x.en}）`}`;
 const stageGroups = list => {
   const g = new Map();
   for (const x of [...list].sort((a, b) => a.num - b.num)) {
@@ -105,7 +105,7 @@ function monPage(m) {
   const descs = m.into.map(e => bySlug[e.slug]).filter(Boolean);
   const desc = clamp(monDesc(m, parents));
 
-  const title = clamp(`${m.zh}${m.zh === m.en ? "" : " " + m.en}｜${SITE} 時空異客圖鑑`, 60 + 40);
+  const title = clamp(`${m.zh}${m.zh === m.en || m.zh.includes("（") ? "" : " " + m.en}｜${SITE} 時空異客圖鑑`, 60 + 40);
   const canonical = url(`dex/${m.slug}/`);
 
   const stats = Object.entries(m.stats)
