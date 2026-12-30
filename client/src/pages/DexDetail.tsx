@@ -100,10 +100,10 @@ export default function DexDetail() {
           <div className="flex flex-wrap gap-1.5 mt-4">
             <StageChip m={mon} />
             <AttrChip m={mon} />
-            {mon.dlc && <span className="chip a-Free">DLC</span>}
             {mon.typeZh && (
               <span className="chip a-None">{mon.typeZh}<span className="opacity-45">{mon.type}</span></span>
             )}
+            {mon.dlc && <span className="chip a-None">DLC</span>}
           </div>
 
           {mon.traits.length > 0 && (

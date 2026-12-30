@@ -50,7 +50,7 @@ export function GroupChips({ slug, className }: { slug: string; className?: stri
 }
 
 export function DlcChip() {
-  return <span className="chip a-Free">DLC</span>;
+  return <span className="chip a-None">DLC</span>;
 }
 
 export function MonThumb({ m, size = 96, className }: { m: Mon; size?: number; className?: string }) {
