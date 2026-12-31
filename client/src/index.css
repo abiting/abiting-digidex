@@ -618,3 +618,6 @@ html.light .persona-dialog .bg-cyan-400\/5 { background: rgba(14,116,144,.06) }
 @media (min-width: 640px) { .resbar { gap: .5rem 1rem; padding: .5rem .9rem .45rem } }
 html.light .resbar { background: linear-gradient(90deg, rgba(14,116,144,.05), rgba(255,255,255,.9) 40%); border-color: rgba(14,116,144,.22) }
 html.light .resbar { color: #334155 }
+/* 淺色版元素抗性符號 */
+html.light .resbar svg path[fill="#0b1620"] { fill: none }
+html.light .resbar .h-4 { color: #94a3b8 }
