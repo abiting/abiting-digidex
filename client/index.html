@@ -3011,6 +3011,16 @@
       <!-- 給爬蟲／無 JS 使用者的靜態內容：預設隱藏，等 React 掛載；停用 JS 時才顯示 -->
     <style>#seo-fallback{display:none}</style>
     <noscript><style>#seo-fallback{display:block!important}</style></noscript>
+    <!-- AdSense 自動廣告（僅正式網域） -->
+    <script>
+      if (/(^|\.)abiting\.cc$/.test(location.hostname)) {
+        var a = document.createElement("script");
+        a.async = true;
+        a.crossOrigin = "anonymous";
+        a.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2648968341090496";
+        document.head.appendChild(a);
+      }
+    </script>
   </head>
   <body>
     <div id="root">
