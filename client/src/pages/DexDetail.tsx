@@ -84,10 +84,13 @@ export default function DexDetail() {
         <div className="relative">
           <MonThumb m={mon} size={300} className="mx-auto !w-full max-w-[300px] aspect-square !h-auto" />
           <div className="absolute top-2 left-2 mono text-[10px] tracking-[0.2em] text-cyan-300/70">SPECIMEN</div>
-    {/* 廣告（僅桌面版，圖片下方空白） */}
-    <div className="hidden">
+    {/* 廣告（僅桌面版） */}
+    <div className="hidden lg:block mt-8 max-w-[300px] mx-auto">
       <div className="relative">
         <span className="absolute -top-2 left-0 z-10 mono text-[9px] tracking-[0.15em] px-1 border border-slate-500/40 bg-[#08111a] text-muted-foreground">廣告</span>
+        <a href="https://www.cloudways.com/en/?id=1714681" target="_blank" rel="sponsored noopener" className="block">
+          <img src="/cloudways.webp" alt="Cloudways 管理式雲端主機" width={300} height={600} loading="lazy" className="w-full h-auto" />
+        </a>
         {/* 廣告暫停顯示：<AdSlot />（client ca-pub-2648968341090496 / slot 3000272541） */}
       </div>
     </div>
