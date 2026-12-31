@@ -83,7 +83,6 @@ export default function DexDetail() {
         <div className="relative">
           <MonThumb m={mon} size={300} className="mx-auto !w-full max-w-[300px] aspect-square !h-auto" />
           <div className="absolute top-2 left-2 mono text-[10px] tracking-[0.2em] text-cyan-300/70">SPECIMEN</div>
-          <div className="absolute bottom-2 right-2 mono text-[10px] tracking-[0.2em] text-fuchsia-300/80">#{String(mon.num).padStart(3, "0")}</div>
         </div>
 
         <div className="flex flex-col">
