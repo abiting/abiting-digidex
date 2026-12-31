@@ -19,7 +19,7 @@ export default function ElementResist({ slug }: { slug: string }) {
         const tip = `${ZH[k]}：${imm ? "無效" : weak ? `${v} 倍傷害` : res ? "傷害減半" : "正常"}`;
         return (
           <div key={k} className="relative flex justify-center sm:flex-1" title={tip}>
-            <img src={`/elements/${k}.webp`} alt={ZH[k]} width={32} height={32} className="block w-[26px] h-[26px] sm:w-8 sm:h-8 shrink-0 object-contain select-none" draggable={false}
+            <img src={`/elements/${k}.webp`} alt={ZH[k]} width={32} height={32} className="block w-[23px] h-[23px] sm:w-8 sm:h-8 shrink-0 object-contain select-none" draggable={false}
               style={{ opacity: weak || res || imm ? 1 : 0.45, filter: weak || res || imm ? `drop-shadow(0 0 6px ${weak ? "#5ab4ff" : res ? "#ff5a5a" : "#c3ccd4"}99)` : undefined }} />
             {weak && <span className="er-mark" style={{ color: "#5ab4ff" }}>○</span>}
             {res && <span className="er-mark" style={{ color: "#ff5a5a" }}>△</span>}
