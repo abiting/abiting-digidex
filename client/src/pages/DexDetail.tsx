@@ -87,7 +87,7 @@ export default function DexDetail() {
     {/* 廣告（僅桌面版） */}
     <div className="hidden lg:block mt-8 max-w-[300px] mx-auto">
       <div className="relative">
-        <span className="absolute -top-2 left-0 z-10 mono text-[9px] tracking-[0.15em] px-1 border border-slate-500/40 bg-[#08111a] text-muted-foreground">廣告</span>
+        <span className="absolute top-0 left-0 z-10 mono text-[9px] leading-tight py-0.5 px-1 border-r border-b border-slate-500/50 bg-[#08111a] text-muted-foreground">廣告</span>
         <a href="https://www.cloudways.com/en/?id=1714681" target="_blank" rel="sponsored noopener" className="manus-banner block overflow-hidden">
           <img src="/cloudways.webp" alt="Cloudways 管理式雲端主機" width={300} height={300} loading="lazy" className="w-full h-auto" />
         </a>
