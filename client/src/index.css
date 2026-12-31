@@ -614,7 +614,8 @@ html.light .persona-dialog .bg-amber-400\/10 { background: rgba(245,158,11,.12) 
 html.light .persona-dialog .bg-cyan-400\/5 { background: rgba(14,116,144,.06) }
 
 /* 元素抗性橫條 */
-.resbar { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .55rem .9rem .75rem; border: 1px solid rgba(53,230,255,.16); background: linear-gradient(90deg, rgba(53,230,255,.04), rgba(8,14,22,.6) 40%, rgba(255,63,216,.03)); position: relative; }
+.resbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem .25rem; padding: .55rem .5rem .75rem; border: 1px solid rgba(53,230,255,.16); background: linear-gradient(90deg, rgba(53,230,255,.04), rgba(8,14,22,.6) 40%, rgba(255,63,216,.03)); position: relative; }
 .resbar::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: rgba(53,230,255,.5); }
 .er-mark { position: absolute; bottom: -7px; right: -5px; font-size: 11px; line-height: 1; font-weight: 700; text-shadow: 0 0 4px currentColor; }
+@media (min-width: 640px) { .resbar { gap: .5rem 1rem; padding: .55rem .9rem .75rem } }
 html.light .resbar { background: linear-gradient(90deg, rgba(14,116,144,.05), rgba(255,255,255,.9) 40%); border-color: rgba(14,116,144,.22) }

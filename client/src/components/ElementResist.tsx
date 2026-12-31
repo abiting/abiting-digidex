@@ -18,11 +18,11 @@ export default function ElementResist({ slug }: { slug: string }) {
         const weak = v > 1, res = v < 1 && v > 0, imm = v === 0;
         const tip = `${ZH[k]}：${imm ? "無效" : weak ? `${v} 倍傷害` : res ? "傷害減半" : "正常"}`;
         return (
-          <div key={k} className="relative shrink-0" title={tip}>
-            <img src={`/elements/${k}.webp`} alt={ZH[k]} width={32} height={32} className="w-8 h-8 select-none" draggable={false}
-              style={{ opacity: weak || res || imm ? 1 : 0.45, filter: weak || res || imm ? `drop-shadow(0 0 6px ${weak ? "#ff5a5a" : res ? "#5ab4ff" : "#c3ccd4"}99)` : undefined }} />
-            {weak && <span className="er-mark" style={{ color: "#ff5a5a" }}>▲</span>}
-            {res && <span className="er-mark" style={{ color: "#5ab4ff" }}>△</span>}
+          <div key={k} className="relative flex-1 min-w-0 flex justify-center" title={tip}>
+            <img src={`/elements/${k}.webp`} alt={ZH[k]} width={32} height={32} className="w-[30px] h-[30px] sm:w-8 sm:h-8 select-none" draggable={false}
+              style={{ opacity: weak || res || imm ? 1 : 0.45, filter: weak || res || imm ? `drop-shadow(0 0 6px ${weak ? "#5ab4ff" : res ? "#ff5a5a" : "#c3ccd4"}99)` : undefined }} />
+            {weak && <span className="er-mark" style={{ color: "#5ab4ff" }}>○</span>}
+            {res && <span className="er-mark" style={{ color: "#ff5a5a" }}>△</span>}
             {imm && <span className="er-mark" style={{ color: "#c3ccd4" }}>×</span>}
           </div>
         );
