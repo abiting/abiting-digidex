@@ -103,7 +103,7 @@ export default function AdModal() {
           </div>
 
           <div className="ad-copy relative px-5 pt-4 pb-5 text-center">
-            <div className="slabel justify-center mb-2">PROMO // 25TH ANNIVERSARY</div>
+            <div className="h-px w-full mb-3 bg-gradient-to-r from-transparent via-cyan-300/50 to-transparent" />
             <p className="display text-[17px] sm:text-lg font-bold leading-snug text-cyan-50">
               《數碼寶貝》<span className="text-cyan-300">D-3</span> 怪獸對打機
             </p>
