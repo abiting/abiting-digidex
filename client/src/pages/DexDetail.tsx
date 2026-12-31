@@ -1,4 +1,5 @@
 import { AttrChip, CompareButton, FavButton, GroupChips, MonThumb, StageChip, TraitChip } from "@/components/Badges";
+import ElementResist from "@/components/ElementResist";
 import LineageTree from "@/components/LineageTree";
 import EndingsPanel from "@/components/EndingsPanel";
 import RouteBoard from "@/components/RouteBoard";
@@ -127,6 +128,7 @@ export default function DexDetail() {
             <div className="space-y-2.5">
               {STAT_KEYS.map(k => <StatRow key={k} code={k} label={STAT_ZH[k]} v={mon.stats[k]} />)}
             </div>
+            <ElementResist slug={mon.slug} />
           </div>
 
           <div className="grid grid-cols-3 gap-2 mt-5 mono text-xs">
