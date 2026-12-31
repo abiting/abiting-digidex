@@ -14,7 +14,7 @@ const SYM: Record<"w2" | "w15" | "res" | "imm" | "n", ReactNode> = {
   w15: <svg viewBox="0 0 14 14" className="w-3.5 h-3.5"><circle cx="7" cy="7" r="5.2" fill="none" stroke="#1fc6ff" strokeWidth="1.8" /></svg>,
   res: <svg viewBox="0 0 14 14" className="w-3.5 h-3.5"><path d="M7 1.6 12.8 12H1.2z" fill="#0b1620" stroke="#ff4d5e" strokeWidth="1.6" strokeLinejoin="round" /></svg>,
   imm: <svg viewBox="0 0 14 14" className="w-3.5 h-3.5"><path d="M3 3l8 8M11 3l-8 8" stroke="#ff4d5e" strokeWidth="2" strokeLinecap="round" /></svg>,
-  n: <span className="block w-3 h-[3px] bg-white/85 rounded-[1px]" />,
+  n: <svg viewBox="0 0 14 14" className="w-3.5 h-3.5"><path d="M3.5 7h7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>,
 };
 
 export default function ElementResist({ slug }: { slug: string }) {
