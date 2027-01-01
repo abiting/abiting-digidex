@@ -82,5 +82,5 @@ export const RARE_SKILLS: Record<string, [PersonaSkill, PersonaSkill]> = {
   Enlightened: [S("Haymaker", "竭盡全力的一擊", "爆擊傷害提升 20%。"), S("Intense Focus", "短期專注", "前三輪提升智力（輪數越早，智力越高）。", true)],
   Sly: [S("Combo Magic", "連續魔法", "使用魔法技能時，有一定機率發動相同技能（HP 越低機率越高）。"), S("Meditation", "悠哉冥想", "第四輪後提升智力（輪數越多越高）。", true)],
   Astute: [S("Magic Theft", "魔力搶奪", "將魔法攻擊技能造成傷害的 10% 轉為 SP 恢復自己。"), S("Steadfast Emotion", "不屈的意念", "HP 低於 90% 時提升智力（HP 越少越高）。")],
-  Strategic: [S("Follow-Up", "跟隨在後", "行動順序維持在最後一位。"), S("Soothing Song", "安寧之歌", "每一輪開始時，微幅恢復我方全體 SP。", true)],
+  Strategic: [S("Follow-Up", "跟隨在後", "行動順序維持在最後一位。"), S("Soothing Song", "安寧之歌", "每一輪開始時，微幅恢復我方全體 SP。")],
 };
